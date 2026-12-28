@@ -1,5 +1,20 @@
+import fs from 'fs';
 import path from 'path';
 import { getResponsiveSrcsetAndSizes } from './images.js';
+
+// Entities show as they do in a notebook, in code and in output alike: common name, then type.
+// data/entity-names.json holds what Wolfram calls each one; anything missing is worked out from the expression.
+const ENTITY = /Entity\s*\[\s*"([A-Za-z]+)"\s*,\s*(?:"([^"]*)"|\{\s*"([^"]*)"[^{}]*\})\s*\]/g;
+let entityNames = null;
+function entityChip(expr, type, name) {
+  if (!entityNames) {
+    try { entityNames = JSON.parse(fs.readFileSync('./data/entity-names.json', 'utf8')); } catch (err) { entityNames = {}; }
+  }
+  const words = (t) => t.replace(/::.*$/, '').replace(/([a-z])([A-Z])/g, '$1 $2');
+  const [label, kind] = entityNames[expr.replace(/\s+/g, '')] || [words(name), words(type).toLowerCase()];
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return `<span class="wl-entity-container"><span class="wl-entity-pill" title="Click to copy: ${esc(expr)}"><span class="wl-entity-label">${esc(label)}</span><span class="wl-entity-type">${esc(kind)}</span></span><span class="wl-entity-text" style="display: none !important;">${esc(expr)}</span></span>`;
+}
 
 function processWolframCode(rawCode) {
   let code = rawCode;
@@ -11,18 +26,16 @@ function processWolframCode(rawCode) {
     const safe = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     widgets.push({
       id,
-      html: `<span class="wl-assoc-container"><span class="wl-assoc-pill" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">${safe(label)}[\u2026]</span><span class="wl-assoc-divider"></span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">${safe(content)}</span><span class="wl-assoc-text" style="display: none !important;">${safe(content)}</span></span>`
+      // A list shows as {\u2026} in a notebook, anything else as Head[\u2026]
+      html: `<span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">${label === 'List' ? '{\u2026}' : `${safe(label)}[\u2026]`}</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed${content.includes('\n') ? ' is-block' : ''}" style="display:none;">${safe(content)}</span><span class="wl-assoc-text" style="display: none !important;">${safe(content)}</span></span>`
     });
     return id;
   });
 
   // 1. Entities
-  code = code.replace(/Entity\s*\[\s*"([^"]+)"\s*,\s*"([^"]+)"\s*\]/g, (match, type, name) => {
+  code = code.replace(ENTITY, (match, type, name, first) => {
     const id = `__WIDGET_ENTITY_${widgets.length}__`;
-    widgets.push({
-      id,
-      html: `<span class="wl-entity-container"><span class="wl-entity-pill" title="Click to copy Wolfram expression: ${match.replace(/"/g, '&quot;')}"><span class="wl-entity-label">${name}</span></span><span class="wl-entity-text" style="display: none !important;">${match}</span></span>`
-    });
+    widgets.push({ id, html: entityChip(match, type, name ?? first) });
     return id;
   });
 
@@ -105,6 +118,25 @@ function processWolframCode(rawCode) {
   }
   code = result;
 
+  // A list of chips on its own line flows like text, with every wrapped line indented to the
+  // list's starting column. No line breaks are typed into it, so it fits any screen width.
+  code = code.replace(/^([ \t]*)(\{(?:__WIDGET_(?:ENTITY|ICON)_\d+__(?:, )?){4,}\}.*)$/gm, (match, indent, rest) => {
+    const open = `__WIDGET_FLOW_${widgets.length}__`;
+    widgets.push({ id: open, html: `<span class="wl-flow" style="width:calc(100% - ${indent.length}ch)">` });
+    const close = `__WIDGET_FLOW_${widgets.length}__`;
+    widgets.push({ id: close, html: '</span>' });
+    return `${indent}${open}${rest}${close}`;
+  });
+
+  // A comma or closing bracket never drops to the next line away from its chip
+  code = code.replace(/(__WIDGET_(?:ENTITY|ICON|COLOR)_\d+__)([,;\]})]+)/g, (match, chip, punctuation) => {
+    const open = `__WIDGET_KEEP_${widgets.length}__`;
+    widgets.push({ id: open, html: '<span class="wl-keep">' });
+    const close = `__WIDGET_KEEP_${widgets.length}__`;
+    widgets.push({ id: close, html: '</span>' });
+    return `${open}${chip}${punctuation}${close}`;
+  });
+
   // Escape the rest of the string to avoid HTML injection
   code = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -124,7 +156,10 @@ function processWolframCode(rawCode) {
 function renderResult(lang, file, flag, lines) {
   const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   let body;
-  if (lang === 'wolfram-objects') {
+  if (lang === 'wolfram-entities') {
+    const chips = lines.filter((l) => l.trim()).map((l) => l.trim().replace(ENTITY, (m, type, name, first) => entityChip(m, type, name ?? first))).join('');
+    body = `<div class="wl-objects wl-entities${flag === 'list' ? ' is-list' : ''}">${chips}</div>`;
+  } else if (lang === 'wolfram-objects') {
     const boxes = lines.filter((l) => l.trim()).map((l) => {
       const parts = l.split('|').map((p) => p.trim());
       if (parts.length < 2) return `<span class="wl-more">\u2026 ${esc(parts[0])}</span>`;
@@ -319,7 +354,7 @@ export function parseMarkdown(md) {
     // Check for code blocks
     if (line.trim().startsWith('```')) {
       flushParagraph();
-      if (inCodeBlock && /^wolfram-(output|objects)\b/.test(codeBlockLang)) {
+      if (inCodeBlock && /^wolfram-(output|objects|entities)\b/.test(codeBlockLang)) {
         const [lang, file, flag] = codeBlockLang.split(/\s+/);
         if (cell && !cell.output) { // a data output is a cell's output like any picture
           result.push('<div class="wl-out">');

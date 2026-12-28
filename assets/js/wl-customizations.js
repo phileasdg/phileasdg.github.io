@@ -43,6 +43,9 @@
         const pill = container.querySelector('.wl-entity-pill, .wl-color-swatch, .wl-assoc-pill');
         const textWrapper = container.querySelector('.wl-color-text, .wl-entity-text, .wl-assoc-text');
         if (pill) pill.remove();
+        // An opened pill holds the same code twice (shown and hidden): keep one
+        const shown = container.querySelector('.wl-assoc-content');
+        if (shown && textWrapper) shown.remove();
         if (textWrapper) {
           textWrapper.style.display = 'inline';
         }
@@ -58,6 +61,13 @@
       }
     } catch (err) {
       console.error('Error handling selection copy: ', err);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.wl-assoc-pill')) {
+      e.preventDefault();
+      e.target.click();
     }
   });
 
@@ -94,13 +104,17 @@
       if (content.classList.contains('wl-assoc-collapsed')) {
         content.classList.remove('wl-assoc-collapsed');
         content.classList.add('wl-assoc-expanded');
-        content.style.display = 'inline';
-        toggle.textContent = '-';
+        content.style.display = '';
+        toggle.textContent = '\u2212';
+        assocPill.classList.add('is-expanded');
+        assocPill.setAttribute('aria-expanded', 'true');
       } else {
         content.classList.remove('wl-assoc-expanded');
         content.classList.add('wl-assoc-collapsed');
         content.style.display = 'none';
         toggle.textContent = '+';
+        assocPill.classList.remove('is-expanded');
+        assocPill.setAttribute('aria-expanded', 'false');
       }
     }
   });

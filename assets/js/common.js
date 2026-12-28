@@ -455,21 +455,22 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${months[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
   };
 
-  const getResponsiveSrcset = (thumbPath, prefix) => {
-    if (!thumbPath || thumbPath.endsWith('.gif')) return '';
+  // Resized copies exist only below the original's width; above that the original serves.
+  const getResponsiveSrcset = (thumbPath, prefix, width) => {
+    if (!thumbPath || !width || thumbPath.endsWith('.gif')) return '';
     const lastSlash = thumbPath.lastIndexOf('/');
     const dir = thumbPath.substring(0, lastSlash + 1);
     const filename = thumbPath.substring(lastSlash + 1);
     const dotIdx = filename.lastIndexOf('.');
     const base = filename.substring(0, dotIdx);
     const ext = filename.substring(dotIdx);
-    
-    const xs = `${prefix}${dir}responsive/${base}-xs${ext}`;
-    const sm = `${prefix}${dir}responsive/${base}-sm${ext}`;
-    const md = `${prefix}${dir}responsive/${base}-md${ext}`;
-    const lg = `${prefix}${dir}responsive/${base}-lg${ext}`;
-    
-    return `srcset="${xs} 300w, ${sm} 480w, ${md} 768w, ${lg} 1200w"`;
+
+    const sizes = [['xs', 300], ['sm', 480], ['md', 768], ['lg', 1200]]
+      .filter(([, w]) => w < width)
+      .map(([suffix, w]) => `${prefix}${dir}responsive/${base}-${suffix}${ext} ${w}w`);
+    if (sizes.length === 0) return '';
+    if (width <= 1200) sizes.push(`${prefix}${thumbPath} ${width}w`);
+    return `srcset="${sizes.join(', ')}"`;
   };
 
   const renderCard = (post, prefix = '', showTag = true, showGlyph = false) => {
@@ -492,7 +493,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </a>
         `;
       } else {
-        const srcsetHtml = getResponsiveSrcset(post.thumbnail, prefix);
+        const srcsetHtml = getResponsiveSrcset(post.thumbnail, prefix, post.thumbWidth);
         const widthAttr = post.thumbWidth ? `width="${post.thumbWidth}"` : '';
         const heightAttr = post.thumbHeight ? `height="${post.thumbHeight}"` : '';
         imageHtml = `
@@ -1369,7 +1370,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let imageHtml = '';
     if (postMeta.thumbnail) {
       const prefix = basePath ? basePath + '/' : '/';
-      const srcsetHtml = getResponsiveSrcset(postMeta.thumbnail, prefix);
+      const srcsetHtml = getResponsiveSrcset(postMeta.thumbnail, prefix, postMeta.thumbWidth);
       const widthAttr = postMeta.thumbWidth ? `width="${postMeta.thumbWidth}"` : '';
       const heightAttr = postMeta.thumbHeight ? `height="${postMeta.thumbHeight}"` : '';
       imageHtml = `

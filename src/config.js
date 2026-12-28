@@ -37,7 +37,7 @@ export function initConfig() {
       if (fs.existsSync(asset)) {
         const content = fs.readFileSync(asset);
         const hash = crypto.createHash('md5').update(content).digest('hex').substring(0, 8);
-        const regex = new RegExp(asset.replace(/\./g, '\\\\.') + '\\\\?v=[a-zA-Z0-9_.-]+', 'g');
+        const regex = new RegExp(asset.replace(/\./g, '\\.') + '\\?v=[a-zA-Z0-9_.-]+', 'g');
         const newString = `${asset}?v=${hash}`;
         
         const before = indexHtmlTemplate;
@@ -45,7 +45,7 @@ export function initConfig() {
         
         if (indexHtmlTemplate === before) {
           // Handle case without query param
-          const regexNoQuery = new RegExp('"' + asset.replace(/\./g, '\\\\.') + '"', 'g');
+          const regexNoQuery = new RegExp('"' + asset.replace(/\./g, '\\.') + '"', 'g');
           indexHtmlTemplate = indexHtmlTemplate.replace(regexNoQuery, '"' + newString + '"');
         }
         

@@ -193,3 +193,6 @@
     color: var(--gray-2, #6D6E6F);
 }
 
+
+/* Room between the last card and the footer */
+.playgrounds-section { padding-bottom: 2.5rem; }

@@ -1,0 +1,370 @@
+{
+	"Entity[\"AdministrativeDivision\",{\"Illinois\",\"UnitedStates\"}]":[
+		"Illinois, United States",
+		"administrative division"
+	],
+	"Entity[\"AdministrativeDivision\",{\"Alaska\",\"UnitedStates\"}]":[
+		"Alaska, United States",
+		"administrative division"
+	],
+	"Entity[\"City\",{\"London\",\"GreaterLondon\",\"UnitedKingdom\"}]":[
+		"London",
+		"city"
+	],
+	"Entity[\"Island\",\"Kerguelen\"]":[
+		"Kerguelen Islands",
+		"island"
+	],
+	"Entity[\"Country\",\"UnitedStates\"]":[
+		"United States",
+		"country"
+	],
+	"Entity[\"City\",{\"Denver\",\"Colorado\",\"UnitedStates\"}]":[
+		"Denver",
+		"city"
+	],
+	"Entity[\"City\",{\"NewYork\",\"NewYork\",\"UnitedStates\"}]":[
+		"New York City",
+		"city"
+	],
+	"Entity[\"City\",{\"SanJose\",\"California\",\"UnitedStates\"}]":[
+		"San Jose",
+		"city"
+	],
+	"Entity[\"City\",{\"Seattle\",\"Washington\",\"UnitedStates\"}]":[
+		"Seattle",
+		"city"
+	],
+	"Entity[\"City\",{\"Charlotte\",\"NorthCarolina\",\"UnitedStates\"}]":[
+		"Charlotte",
+		"city"
+	],
+	"Entity[\"Park\",\"AcadiaNationalPark::2424d\"]":[
+		"Acadia National Park",
+		"park"
+	],
+	"Entity[\"Country\",\"AmericanSamoa\"]":[
+		"American Samoa",
+		"country"
+	],
+	"Entity[\"Park\",\"ArchesNationalPark::rtm5w\"]":[
+		"Arches National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"BadlandsNationalPark::x6662\"]":[
+		"Badlands National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"BigBendNationalPark::c87v6\"]":[
+		"Big Bend National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"BiscayneNationalPark::6pj5q\"]":[
+		"Biscayne National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"BlackCanyonOfTheGunnisonNationalPark::b6672\"]":[
+		"Black Canyon of the Gunnison National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"BryceCanyonNationalPark::qxks8\"]":[
+		"Bryce Canyon National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"CanyonlandsNationalPark::x3jth\"]":[
+		"Canyonlands National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"CapitolReefNationalPark::r4ycj\"]":[
+		"Capitol Reef National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"CarlsbadCavernsNationalPark::458b8\"]":[
+		"Carlsbad Caverns National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"ChannelIslandsNationalPark::sp32n\"]":[
+		"Channel Islands National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"CongareeNationalPark::tyz6z\"]":[
+		"Congaree National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"CraterLakeNationalPark::byzr7\"]":[
+		"Crater Lake National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"CuyahogaValleyNationalPark::4hkyb\"]":[
+		"Cuyahoga Valley National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"DeathValleyNationalPark::njn53\"]":[
+		"Death Valley National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"DenaliNationalParkAndPreserve::b2jww\"]":[
+		"Denali National Park and Preserve",
+		"park"
+	],
+	"Entity[\"Park\",\"DryTortugasNationalPark::8mrr7\"]":[
+		"Dry Tortugas National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"EvergladesNationalPark::2brbp\"]":[
+		"Everglades National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"GatesOfTheArcticNationalParkAndPreserve::tk4k6\"]":[
+		"Gates of the Arctic National Park and Preserve",
+		"park"
+	],
+	"Entity[\"Park\",\"JeffersonNationalExpansionMemorial::xqbk7\"]":[
+		"Gateway Arch National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"GlacierBayNationalParkAndPreserve::h4nck\"]":[
+		"Glacier Bay National Park and Preserve",
+		"park"
+	],
+	"Entity[\"Park\",\"GlacierNationalPark::h8yxp\"]":[
+		"Glacier National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"GrandCanyonNationalPark::hh6j8\"]":[
+		"Grand Canyon National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"GrandTetonNationalPark::p97mv\"]":[
+		"Grand Teton National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"GreatBasinNationalPark::bpv3x\"]":[
+		"Great Basin National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"GreatSandDunesNationalParkAndPreserve::84b7k\"]":[
+		"Great Sand Dunes National Park and Preserve",
+		"park"
+	],
+	"Entity[\"Park\",\"GreatSmokyMountainsNationalPark::t97b2\"]":[
+		"Great Smoky Mountains National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"GuadalupeMountainsNationalPark::t62s2\"]":[
+		"Guadalupe Mountains National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"HaleakalaNationalPark::348m3\"]":[
+		"Haleakalā National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"HawaiiVolcanoesNationalPark::7pydw\"]":[
+		"Hawaiʻi Volcanoes National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"HotSpringsNationalPark::n7b52\"]":[
+		"Hot Springs National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"IndianaDunesNationalLakeshore::p25h8\"]":[
+		"Indiana Dunes National Lakeshore",
+		"park"
+	],
+	"Entity[\"Park\",\"IsleRoyaleNationalPark::mp5k9\"]":[
+		"Isle Royale National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"JoshuaTreeNationalPark::2kbfb\"]":[
+		"Joshua Tree National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"KatmaiNationalParkAndPreserve::rfx44\"]":[
+		"Katmai National Park and Preserve",
+		"park"
+	],
+	"Entity[\"Park\",\"KenaiFjordsNationalPark::z76w7\"]":[
+		"Kenai Fjords National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"KingsCanyonNationalPark::63m9h\"]":[
+		"Kings Canyon National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"KobukValleyNationalPark::422h3\"]":[
+		"Kobuk Valley National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"LakeClarkNationalParkAndPreserve::f6296\"]":[
+		"Lake Clark National Park and Preserve",
+		"park"
+	],
+	"Entity[\"Park\",\"LassenVolcanicNationalPark::8728d\"]":[
+		"Lassen Volcanic National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"MammothCaveNationalPark::nw7q5\"]":[
+		"Mammoth Cave National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"MesaVerdeNationalPark::29j5j\"]":[
+		"Mesa Verde National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"MountRainierNationalPark::94k92\"]":[
+		"Mount Rainier National Park",
+		"park"
+	],
+	"Entity[\"City\",{\"Ansted\",\"WestVirginia\",\"UnitedStates\"}]":[
+		"Ansted",
+		"city"
+	],
+	"Entity[\"City\",{\"Hinton\",\"WestVirginia\",\"UnitedStates\"}]":[
+		"Hinton",
+		"city"
+	],
+	"Entity[\"City\",{\"MeadowBridge\",\"WestVirginia\",\"UnitedStates\"}]":[
+		"Meadow Bridge",
+		"city"
+	],
+	"Entity[\"City\",{\"Beckley\",\"WestVirginia\",\"UnitedStates\"}]":[
+		"Beckley",
+		"city"
+	],
+	"Entity[\"Park\",\"NorthCascadesNationalPark::x9537\"]":[
+		"North Cascades National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"OlympicNationalPark::5g5kj\"]":[
+		"Olympic National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"PetrifiedForestNationalPark::4h255\"]":[
+		"Petrified Forest National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"PinnaclesNationalMonument::7h35c\"]":[
+		"Pinnacles National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"RedwoodNationalAndStateParks::3y5jh\"]":[
+		"Redwood National and State Parks",
+		"park"
+	],
+	"Entity[\"Park\",\"RockyMountainNationalPark::n7ykq\"]":[
+		"Rocky Mountain National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"SaguaroNationalPark::mknp5\"]":[
+		"Saguaro National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"SequoiaNationalPark::s8pv5\"]":[
+		"Sequoia National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"ShenandoahNationalPark::mk65h\"]":[
+		"Shenandoah National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"TheodoreRooseveltNationalPark::t7n8b\"]":[
+		"Theodore Roosevelt National Park",
+		"park"
+	],
+	"Entity[\"Country\",\"UnitedStatesVirginIslands\"]":[
+		"United States Virgin Islands",
+		"country"
+	],
+	"Entity[\"Park\",\"VoyageursNationalPark::zkbv2\"]":[
+		"Voyageurs National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"WindCaveNationalPark::6rc42\"]":[
+		"Wind Cave National Park",
+		"park"
+	],
+	"Entity[\"Mountain\",\"MountJette::dsk3s\"]":[
+		"Mount Jetté",
+		"mountain"
+	],
+	"Entity[\"City\",{\"Slana\",\"Alaska\",\"UnitedStates\"}]":[
+		"Slana",
+		"city"
+	],
+	"Entity[\"City\",{\"Glennallen\",\"Alaska\",\"UnitedStates\"}]":[
+		"Glennallen",
+		"city"
+	],
+	"Entity[\"Park\",\"YellowstoneNationalPark::zc6x9\"]":[
+		"Yellowstone National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"YosemiteNationalPark::6ccw9\"]":[
+		"Yosemite National Park",
+		"park"
+	],
+	"Entity[\"Park\",\"ZionNationalPark::9566x\"]":[
+		"Zion National Park",
+		"park"
+	],
+	"Entity[\"City\",{\"LosAngeles\",\"California\",\"UnitedStates\"}]":[
+		"Los Angeles",
+		"city"
+	],
+	"Entity[\"City\",{\"Chicago\",\"Illinois\",\"UnitedStates\"}]":[
+		"Chicago",
+		"city"
+	],
+	"Entity[\"City\",{\"Houston\",\"Texas\",\"UnitedStates\"}]":[
+		"Houston",
+		"city"
+	],
+	"Entity[\"City\",{\"Phoenix\",\"Arizona\",\"UnitedStates\"}]":[
+		"Phoenix",
+		"city"
+	],
+	"Entity[\"City\",{\"Philadelphia\",\"Pennsylvania\",\"UnitedStates\"}]":[
+		"Philadelphia",
+		"city"
+	],
+	"Entity[\"City\",{\"SanAntonio\",\"Texas\",\"UnitedStates\"}]":[
+		"San Antonio",
+		"city"
+	],
+	"Entity[\"City\",{\"SanDiego\",\"California\",\"UnitedStates\"}]":[
+		"San Diego",
+		"city"
+	],
+	"Entity[\"City\",{\"Dallas\",\"Texas\",\"UnitedStates\"}]":[
+		"Dallas",
+		"city"
+	],
+	"Entity[\"City\",{\"Austin\",\"Texas\",\"UnitedStates\"}]":[
+		"Austin",
+		"city"
+	],
+	"Entity[\"City\",{\"Jacksonville\",\"Florida\",\"UnitedStates\"}]":[
+		"Jacksonville",
+		"city"
+	],
+	"Entity[\"City\",{\"FortWorth\",\"Texas\",\"UnitedStates\"}]":[
+		"Fort Worth",
+		"city"
+	],
+	"Entity[\"City\",{\"Columbus\",\"Ohio\",\"UnitedStates\"}]":[
+		"Columbus",
+		"city"
+	],
+	"Entity[\"City\",{\"Indianapolis\",\"Indiana\",\"UnitedStates\"}]":[
+		"Indianapolis",
+		"city"
+	],
+	"Entity[\"City\",{\"SanFrancisco\",\"California\",\"UnitedStates\"}]":[
+		"San Francisco",
+		"city"
+	],
+	"Entity[\"City\",{\"Washington\",\"DistrictOfColumbia\",\"UnitedStates\"}]":[
+		"Washington",
+		"city"
+	]
+}

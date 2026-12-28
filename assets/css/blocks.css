@@ -71,3 +71,18 @@
   html body .c-card.default .c-card__title a { font-weight:inherit; font-variation-settings:inherit; }
   html body .c-card.default .c-card__meta { margin-top:.65rem; }
 }
+
+/* The balloon beside the name in the navbar (finer lines than the tab icon) */
+.header .logo::before {
+  content: "";
+  display: inline-block;
+  height: 1.4rem;
+  width: 1.21rem;
+  margin-right: .5rem;
+  position: relative;
+  top: 2px;
+  background: url("../svg/logo-balloon.svg") center / contain no-repeat;
+}
+
+/* Navbar links: medium rather than bold */
+body .navbar .navbar__menu li { font-variation-settings: "wght" 500; letter-spacing: .01em; font-size: .92rem; }

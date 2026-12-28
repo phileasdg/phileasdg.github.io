@@ -756,7 +756,7 @@ pre[class*="language-"] {
   border-radius: 0 !important;
   background: transparent !important;
   padding: 0.8rem 1rem !important;
-  padding-right: 6.5rem !important; /* Save horizontal space from overlays */
+  padding-right: 2.75rem !important; /* Save horizontal space from overlays */
   overflow-x: auto;
   box-shadow: none !important;
 }
@@ -824,7 +824,7 @@ pre[class*="language-"] {
 }
 
 /* Wolfram cells and sections share one control: a small arrow in the left margin */
-.code-block-wrapper pre{max-height:none;overflow-x:auto;padding-right:3rem!important}
+.code-block-wrapper pre{max-height:none;overflow-x:auto;padding-right:2.75rem!important}
 .code-block-wrapper .code-block-header{top:6px;right:16px}
 .code-block-wrapper .code-block-copy-btn{opacity:0;padding:3px!important;line-height:0}
 .code-block-wrapper:hover .code-block-copy-btn,.code-block-copy-btn:focus-visible,.code-block-copy-btn.copied{opacity:1}

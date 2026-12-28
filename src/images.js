@@ -4,6 +4,31 @@ import sharp from 'sharp';
 import { POSTS_MARKDOWN_DIR, PAGES_MARKDOWN_DIR } from './config.js';
 import { parseFrontMatter } from './frontmatter.js';
 
+// Pixel width of a PNG, JPEG or WebP file, read from its header (0 if unknown).
+function imageWidth(file) {
+  try {
+    const b = fs.readFileSync(file);
+    if (b.toString('ascii', 1, 4) === 'PNG') return b.readUInt32BE(16);
+    if (b[0] === 0xff && b[1] === 0xd8) {
+      for (let i = 2; i + 9 < b.length;) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const m = b[i + 1];
+        // A rotated photo displays its height as its width, so leave EXIF images alone
+        if (m === 0xe1 && b.toString('ascii', i + 4, i + 8) === 'Exif') return 0;
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return b.readUInt16BE(i + 7);
+        i += 2 + b.readUInt16BE(i + 2);
+      }
+    }
+    if (b.toString('ascii', 8, 12) === 'WEBP') {
+      const kind = b.toString('ascii', 12, 16);
+      if (kind === 'VP8X') return 1 + b.readUIntLE(24, 3);
+      if (kind === 'VP8 ') return b.readUInt16LE(26) & 0x3fff;
+      if (kind === 'VP8L') return 1 + (b.readUInt16LE(21) & 0x3fff);
+    }
+  } catch (err) { /* unreadable: treat as unknown */ }
+  return 0;
+}
+
 // Helper to find responsive variants of an image on disk and build srcset/sizes attributes
 export function getResponsiveSrcsetAndSizes(imgPath) {
   // Strip origin if present
@@ -34,25 +59,29 @@ export function getResponsiveSrcsetAndSizes(imgPath) {
     { suffix: '-lg', width: '1200w' }
   ];
 
-  const foundSrcset = [];
-  sizesList.forEach(item => {
-    const responsiveFileLocal = path.resolve(responsiveDir, `${base}${item.suffix}${ext}`);
-    if (fs.existsSync(responsiveFileLocal)) {
-      let prefix = '';
-      if (imgPath.startsWith('https://phileasdg.github.io/')) {
-        prefix = 'https://phileasdg.github.io/';
-      } else if (imgPath.startsWith('../../')) {
-        prefix = '../../';
-      } else if (imgPath.startsWith('../')) {
-        prefix = '../';
-      } else if (imgPath.startsWith('/')) {
-        prefix = '/';
-      }
+  let prefix = '';
+  if (imgPath.startsWith('https://phileasdg.github.io/')) {
+    prefix = 'https://phileasdg.github.io/';
+  } else if (imgPath.startsWith('../../')) {
+    prefix = '../../';
+  } else if (imgPath.startsWith('../')) {
+    prefix = '../';
+  } else if (imgPath.startsWith('/')) {
+    prefix = '/';
+  }
 
-      const relativeHtmlPath = `${prefix}${dir}/responsive/${base}${item.suffix}${ext}`;
-      foundSrcset.push(`${relativeHtmlPath} ${item.width}`);
+  // No copy is made at or above the original's width: the original itself covers those sizes
+  const originalWidth = imageWidth(fullLocalPath);
+  const foundSrcset = [];
+  for (const item of sizesList) {
+    if (originalWidth && originalWidth <= parseInt(item.width, 10)) {
+      if (foundSrcset.length) foundSrcset.push(`${prefix}${cleanPath} ${originalWidth}w`);
+      break;
     }
-  });
+    if (fs.existsSync(path.resolve(responsiveDir, `${base}${item.suffix}${ext}`))) {
+      foundSrcset.push(`${prefix}${dir}/responsive/${base}${item.suffix}${ext} ${item.width}`);
+    }
+  }
 
   if (foundSrcset.length > 0) {
     return {
@@ -121,7 +150,9 @@ export async function ensureResponsiveImages() {
     const responsiveDir = path.join(dir, 'responsive');
     
     let generatedAny = false;
+    const originalWidth = imageWidth(fullLocalPath);
     for (const size of sizes) {
+      if (originalWidth && originalWidth <= size.width) break;
       const outPath = path.join(responsiveDir, `${base}${size.suffix}${ext}`);
       if (!fs.existsSync(outPath)) {
         if (!generatedAny) {
