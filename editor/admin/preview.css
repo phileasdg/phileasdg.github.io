@@ -1,0 +1,6 @@
+body { padding: 1rem 0 5rem !important; max-width: 820px; margin: 0 auto !important; }
+pre { white-space: pre-wrap; }
+.pv-note { font: 13px -apple-system, sans-serif; background: #fff7d6; padding: .5rem .8rem; margin: 0 1rem 1rem; border-radius: 6px; }
+.pv-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.pv-table td { border-bottom: 1px solid var(--light); padding: .4rem; vertical-align: top; }
+.pv-thumb { max-width: 90px; }

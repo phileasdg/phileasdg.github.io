@@ -1,0 +1,1103 @@
+# Editor menus and fields. Reload the editor after changing this file.
+backend:
+  name: proxy
+  proxy_url: http://127.0.0.1:8081/api/v1
+local_backend:
+  url: http://127.0.0.1:8081/api/v1
+  allowed_hosts:
+    - 127.0.0.1
+site_url: http://127.0.0.1:8102
+display_url: http://127.0.0.1:8102
+logo:
+  src: /favicon.svg
+  show_in_header: true
+media_folder: media/uploads
+public_folder: media/uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: markdown/posts
+    create: true
+    slug: "{{slug}}"
+    format: frontmatter
+    extension: md
+    summary: "{{title}}"
+    sortable_fields:
+      - date
+      - title
+    fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: date
+        label: Date
+        widget: datetime
+        required: false
+        format: YYYY-MM-DDTHH:mm
+        default: "{{now}}"
+      - name: tags
+        label: Tags
+        widget: tags
+        required: false
+        hint: Type a tag and press Enter. Click one to rename it.
+      - name: thumbnail
+        label: Banner picture
+        widget: image
+        required: false
+      - name: draft
+        label: Draft (hidden from the site)
+        widget: boolean
+        required: false
+      - name: hideFromHome
+        label: Hide from the home page
+        widget: boolean
+        required: false
+      - name: date_published
+        widget: hidden
+      - name: date_modified
+        label: Updated on
+        widget: optdate
+        required: false
+        hint: Fill in only to show “This article was updated on…” under the post
+      - name: body
+        label: Content
+        widget: source
+        required: false
+  - name: blockpages
+    label: Block pages
+    label_singular: Block page
+    folder: data/blockpages
+    create: true
+    slug: "{{slug}}"
+    format: json
+    extension: json
+    summary: "{{title}}"
+    fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: draft
+        label: Draft (hidden from the site)
+        widget: boolean
+        required: false
+      - name: hide_title
+        label: Hide the title
+        widget: boolean
+        required: false
+      - name: layout
+        label: Page width
+        widget: select
+        required: false
+        options:
+          - narrow
+          - normal
+          - wide
+        default: normal
+      - name: blocks
+        label: Blocks
+        widget: list
+        required: false
+        types:
+          - name: text
+            label: Text
+            widget: object
+            fields:
+              - name: body
+                label: Text
+                widget: markdown
+                required: false
+                modes:
+                  - rich_text
+                  - raw
+                buttons:
+                  - bold
+                  - italic
+                  - code
+                  - link
+                  - heading-two
+                  - heading-three
+                  - heading-four
+                  - quote
+                  - bulleted-list
+                editor_components:
+                  - wolfram-code
+                  - wolfram-embed
+                  - image
+                  - code-block
+          - name: image
+            label: Picture
+            widget: object
+            fields:
+              - name: src
+                label: Picture
+                widget: image
+                required: false
+              - name: alt
+                label: Description
+                widget: string
+                required: false
+              - name: caption
+                label: Caption
+                widget: string
+                required: false
+              - name: size
+                label: Placement
+                widget: select
+                required: false
+                options:
+                  - center
+                  - wide
+                  - full
+                  - left
+                  - right
+                default: center
+            summary: "{{fields.caption}}"
+          - name: gallery
+            label: Gallery
+            widget: object
+            fields:
+              - name: per_row
+                label: Pictures per row
+                widget: number
+                required: false
+                value_type: int
+                default: 3
+                min: 1
+                max: 6
+              - name: images
+                label: Pictures
+                widget: list
+                required: false
+                fields:
+                  - name: src
+                    label: Picture
+                    widget: image
+                    required: false
+                  - name: alt
+                    label: Description
+                    widget: string
+                    required: false
+                  - name: caption
+                    label: Caption
+                    widget: string
+                    required: false
+                collapsed: true
+                summary: "{{fields.caption}}"
+          - name: cards
+            label: Cards
+            widget: object
+            fields:
+              - name: cards
+                label: Cards
+                widget: list
+                required: false
+                fields:
+                  - name: title
+                    label: Title
+                    widget: string
+                    required: false
+                  - name: text
+                    label: Text
+                    widget: text
+                    required: false
+                  - name: image
+                    label: Picture
+                    widget: image
+                    required: false
+                  - name: link
+                    label: Link
+                    widget: string
+                    required: false
+                collapsed: true
+                summary: "{{fields.title}}"
+          - name: columns
+            label: Columns
+            widget: object
+            fields:
+              - name: columns
+                label: Columns
+                label_singular: Column
+                summary: "Column"
+                widget: list
+                required: false
+                fields:
+                  - name: blocks
+                    label: Blocks in this column
+                    label_singular: Block
+                    widget: list
+                    required: false
+                    types:
+                      - name: text
+                        label: Text
+                        widget: object
+                        fields:
+                          - name: body
+                            label: Text
+                            widget: markdown
+                            required: false
+                            modes:
+                              - rich_text
+                              - raw
+                            buttons:
+                              - bold
+                              - italic
+                              - code
+                              - link
+                              - heading-two
+                              - heading-three
+                              - heading-four
+                              - quote
+                              - bulleted-list
+                            editor_components:
+                              - wolfram-code
+                              - wolfram-embed
+                              - image
+                              - code-block
+                      - name: image
+                        label: Picture
+                        widget: object
+                        fields:
+                          - name: src
+                            label: Picture
+                            widget: image
+                            required: false
+                          - name: alt
+                            label: Description
+                            widget: string
+                            required: false
+                          - name: caption
+                            label: Caption
+                            widget: string
+                            required: false
+                          - name: size
+                            label: Placement
+                            widget: select
+                            required: false
+                            options:
+                              - center
+                              - wide
+                              - full
+                              - left
+                              - right
+                            default: center
+                        summary: "{{fields.caption}}"
+                      - name: cards
+                        label: Cards
+                        widget: object
+                        fields:
+                          - name: cards
+                            label: Cards
+                            widget: list
+                            required: false
+                            fields:
+                              - name: title
+                                label: Title
+                                widget: string
+                                required: false
+                              - name: text
+                                label: Text
+                                widget: text
+                                required: false
+                              - name: image
+                                label: Picture
+                                widget: image
+                                required: false
+                              - name: link
+                                label: Link
+                                widget: string
+                                required: false
+                            collapsed: true
+                            summary: "{{fields.title}}"
+                      - name: wolfram
+                        label: Wolfram Language
+                        widget: object
+                        fields:
+                          - name: code
+                            label: Code to show
+                            widget: code
+                            required: false
+                            default_language: mathematica
+                            output_code_only: true
+                            allow_language_selection: false
+                          - name: cloud_url
+                            label: Or a Wolfram Cloud notebook address
+                            widget: string
+                            required: false
+                          - name: height
+                            label: Notebook height
+                            widget: number
+                            required: false
+                            value_type: int
+                            default: 500
+                    collapsed: false
+                collapsed: true
+          - name: wolfram
+            label: Wolfram Language
+            widget: object
+            fields:
+              - name: code
+                label: Code to show
+                widget: code
+                required: false
+                default_language: mathematica
+                output_code_only: true
+                allow_language_selection: false
+              - name: cloud_url
+                label: Or a Wolfram Cloud notebook address
+                widget: string
+                required: false
+              - name: height
+                label: Notebook height
+                widget: number
+                required: false
+                value_type: int
+                default: 500
+        collapsed: false
+        hint: Drag the handle to reorder
+  - name: pages
+    label: Pages
+    label_singular: Page
+    folder: markdown/pages
+    create: true
+    slug: "{{slug}}"
+    format: frontmatter
+    extension: md
+    summary: "{{title}}"
+    fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: draft
+        label: Draft (hidden from the site)
+        widget: boolean
+        required: false
+      - name: body
+        label: Content
+        widget: source
+        required: false
+  - name: raw
+    label: Art and Playgrounds page text
+    format: source-html
+    extension: html
+    files:
+      - name: art_page
+        label: Art page (HTML)
+        file: content/custom-pages/art.html
+        fields:
+          - name: body
+            label: HTML
+            widget: source
+            required: false
+            language: html
+      - name: playgrounds_page
+        label: Playgrounds page (HTML)
+        file: content/custom-pages/playgrounds.html
+        fields:
+          - name: body
+            label: HTML
+            widget: source
+            required: false
+            language: html
+  - name: lists
+    label: Lists
+    format: json-list
+    extension: json
+    files:
+      - name: menu
+        label: Menu
+        file: data/menu.json
+        fields:
+          - name: items
+            label: Entries
+            widget: list
+            required: false
+            fields:
+              - name: title
+                label: Label
+                widget: string
+              - name: url
+                label: Address
+                widget: string
+                hint: A block page is /pages/its-file-name/
+              - name: target
+                label: Opens in (blank = automatic)
+                widget: string
+                required: false
+              - name: draft
+                label: Draft
+                widget: boolean
+                required: false
+            collapsed: true
+            summary: "{{fields.title}}  {{fields.url}}"
+      - name: speaking
+        label: Talks and lectures
+        file: data/speaking.json
+        fields:
+          - name: items
+            label: Entries
+            widget: list
+            required: false
+            fields:
+              - name: title
+                label: Title
+                widget: string
+                required: false
+              - name: host
+                label: Host
+                widget: string
+                required: false
+              - name: date
+                label: Date as shown
+                widget: string
+                required: false
+              - name: year
+                label: Year
+                widget: number
+                required: false
+                value_type: int
+              - name: status
+                label: Status
+                widget: select
+                required: false
+                options:
+                  - past
+                  - upcoming
+                default: past
+              - name: featured
+                label: Featured
+                widget: boolean
+                required: false
+              - name: links
+                label: Links
+                widget: list
+                required: false
+                fields:
+                  - name: type
+                    label: Kind
+                    widget: string
+                    required: false
+                  - name: url
+                    label: Address
+                    widget: string
+                    required: false
+                collapsed: true
+                summary: "{{fields.type}}"
+            collapsed: true
+            summary: "{{fields.year}} - {{fields.title}}"
+      - name: playgrounds
+        label: Playgrounds
+        file: data/playgrounds.json
+        fields:
+          - name: items
+            label: Entries
+            widget: list
+            required: false
+            fields:
+              - name: title
+                label: Title
+                widget: string
+                required: false
+              - name: url
+                label: Address
+                widget: string
+                required: false
+              - name: thumbnail
+                label: Picture
+                widget: image
+                required: false
+              - name: description
+                label: Description
+                widget: text
+                required: false
+              - name: date
+                label: Date (YYYY-MM)
+                widget: string
+                required: false
+              - name: category
+                label: Category
+                widget: select
+                required: false
+                options:
+                  - Events and community initiatives
+                  - Tools
+                  - Just for fun
+              - name: tags
+                label: Tags
+                widget: tags
+                required: false
+            collapsed: true
+            summary: "{{fields.title}}"
+      - name: art
+        label: Art gallery
+        file: data/art.json
+        fields:
+          - name: items
+            label: Entries
+            widget: list
+            required: false
+            fields:
+              - name: id
+                label: Identifier (unique)
+                widget: string
+                required: false
+              - name: title
+                label: Title
+                widget: string
+                required: false
+              - name: category
+                label: Category code
+                widget: string
+                required: false
+              - name: categoryLabel
+                label: Category name
+                widget: string
+                required: false
+              - name: medium
+                label: Medium
+                widget: string
+                required: false
+              - name: year
+                label: Year
+                widget: string
+                required: false
+              - name: dimensions
+                label: Size
+                widget: string
+                required: false
+              - name: image
+                label: Picture
+                widget: image
+                required: false
+              - name: thumbnail
+                label: Small picture
+                widget: image
+                required: false
+              - name: description
+                label: Description
+                widget: text
+                required: false
+              - name: post_url
+                label: Post address
+                widget: string
+                required: false
+              - name: post_label
+                label: Post link text
+                widget: string
+                required: false
+              - name: playground_url
+                label: Playground address
+                widget: string
+                required: false
+              - name: playground_label
+                label: Playground link text
+                widget: string
+                required: false
+              - name: isPaper
+                label: Paper work
+                widget: boolean
+                required: false
+            collapsed: true
+            summary: "{{fields.title}}"
+  - name: resume
+    label: Resume / CV
+    format: json
+    extension: json
+    files:
+      - name: resume_en
+        label: Resume (English)
+        file: data/resume-en.json
+        fields:
+          - name: title
+            label: Page title
+            widget: string
+            required: false
+          - name: name
+            label: Name
+            widget: string
+            required: false
+          - name: tagline
+            label: Tagline
+            widget: string
+            required: false
+          - name: contact
+            label: Contact
+            widget: object
+            required: false
+            fields:
+              - name: email
+                label: Email
+                widget: string
+                required: false
+              - name: linkedin
+                label: LinkedIn
+                widget: string
+                required: false
+              - name: github
+                label: GitHub
+                widget: string
+                required: false
+          - name: work_experience
+            label: Work experience
+            widget: list
+            required: false
+            fields:
+              - name: role
+                label: Role
+                widget: string
+                required: false
+              - name: company
+                label: Company
+                widget: string
+                required: false
+              - name: url
+                label: Link
+                widget: string
+                required: false
+              - name: type
+                label: Type
+                widget: string
+                required: false
+              - name: start_date
+                label: Start
+                widget: string
+                required: false
+              - name: end_date
+                label: End
+                widget: string
+                required: false
+              - name: location
+                label: Location
+                widget: string
+                required: false
+              - name: description
+                label: Description
+                widget: text
+                required: false
+            collapsed: true
+            summary: "{{fields.role}} - {{fields.company}}"
+          - name: education
+            label: Education
+            widget: list
+            required: false
+            fields:
+              - name: institution
+                label: Institution
+                widget: string
+                required: false
+              - name: url
+                label: Link
+                widget: string
+                required: false
+              - name: degree
+                label: Degree
+                widget: string
+                required: false
+              - name: start_date
+                label: Start
+                widget: string
+                required: false
+              - name: end_date
+                label: End
+                widget: string
+                required: false
+              - name: location
+                label: Location
+                widget: string
+                required: false
+              - name: meta
+                label: Extra
+                widget: string
+                required: false
+              - name: description
+                label: Description
+                widget: text
+                required: false
+              - name: courses
+                label: Courses
+                widget: list
+                required: false
+            collapsed: true
+            summary: "{{fields.institution}}"
+          - name: teaching_experience
+            label: Teaching
+            widget: list
+            required: false
+            fields:
+              - name: role
+                label: Role
+                widget: string
+                required: false
+              - name: dates
+                label: Dates
+                widget: string
+                required: false
+            collapsed: true
+            summary: "{{fields.role}}"
+          - name: publications
+            label: Publications
+            widget: list
+            required: false
+            fields:
+              - name: citation
+                label: Citation
+                widget: text
+                required: false
+            collapsed: true
+          - name: leadership_volunteering
+            label: Leadership and volunteering
+            widget: list
+            required: false
+          - name: skills
+            label: Skills
+            widget: list
+            required: false
+          - name: languages
+            label: Languages
+            widget: list
+            required: false
+            fields:
+              - name: language
+                label: Language
+                widget: string
+                required: false
+              - name: proficiency
+                label: Level
+                widget: string
+                required: false
+            collapsed: true
+            summary: "{{fields.language}}"
+          - name: references
+            label: References
+            widget: list
+            required: false
+            fields:
+              - name: name
+                label: Name
+                widget: string
+                required: false
+              - name: title
+                label: Title
+                widget: string
+                required: false
+            collapsed: true
+            summary: "{{fields.name}}"
+      - name: resume_fr
+        label: CV (French)
+        file: data/resume-fr.json
+        fields:
+          - name: title
+            label: Page title
+            widget: string
+            required: false
+          - name: name
+            label: Name
+            widget: string
+            required: false
+          - name: tagline
+            label: Tagline
+            widget: string
+            required: false
+          - name: contact
+            label: Contact
+            widget: object
+            required: false
+            fields:
+              - name: email
+                label: Email
+                widget: string
+                required: false
+              - name: linkedin
+                label: LinkedIn
+                widget: string
+                required: false
+              - name: github
+                label: GitHub
+                widget: string
+                required: false
+          - name: work_experience
+            label: Work experience
+            widget: list
+            required: false
+            fields:
+              - name: role
+                label: Role
+                widget: string
+                required: false
+              - name: company
+                label: Company
+                widget: string
+                required: false
+              - name: url
+                label: Link
+                widget: string
+                required: false
+              - name: type
+                label: Type
+                widget: string
+                required: false
+              - name: start_date
+                label: Start
+                widget: string
+                required: false
+              - name: end_date
+                label: End
+                widget: string
+                required: false
+              - name: location
+                label: Location
+                widget: string
+                required: false
+              - name: description
+                label: Description
+                widget: text
+                required: false
+            collapsed: true
+            summary: "{{fields.role}} - {{fields.company}}"
+          - name: education
+            label: Education
+            widget: list
+            required: false
+            fields:
+              - name: institution
+                label: Institution
+                widget: string
+                required: false
+              - name: url
+                label: Link
+                widget: string
+                required: false
+              - name: degree
+                label: Degree
+                widget: string
+                required: false
+              - name: start_date
+                label: Start
+                widget: string
+                required: false
+              - name: end_date
+                label: End
+                widget: string
+                required: false
+              - name: location
+                label: Location
+                widget: string
+                required: false
+              - name: meta
+                label: Extra
+                widget: string
+                required: false
+              - name: description
+                label: Description
+                widget: text
+                required: false
+              - name: courses
+                label: Courses
+                widget: list
+                required: false
+            collapsed: true
+            summary: "{{fields.institution}}"
+          - name: teaching_experience
+            label: Teaching
+            widget: list
+            required: false
+            fields:
+              - name: role
+                label: Role
+                widget: string
+                required: false
+              - name: dates
+                label: Dates
+                widget: string
+                required: false
+            collapsed: true
+            summary: "{{fields.role}}"
+          - name: publications
+            label: Publications
+            widget: list
+            required: false
+            fields:
+              - name: citation
+                label: Citation
+                widget: text
+                required: false
+            collapsed: true
+          - name: leadership_volunteering
+            label: Leadership and volunteering
+            widget: list
+            required: false
+          - name: skills
+            label: Skills
+            widget: list
+            required: false
+          - name: languages
+            label: Languages
+            widget: list
+            required: false
+            fields:
+              - name: language
+                label: Language
+                widget: string
+                required: false
+              - name: proficiency
+                label: Level
+                widget: string
+                required: false
+            collapsed: true
+            summary: "{{fields.language}}"
+          - name: references
+            label: References
+            widget: list
+            required: false
+            fields:
+              - name: name
+                label: Name
+                widget: string
+                required: false
+              - name: title
+                label: Title
+                widget: string
+                required: false
+            collapsed: true
+            summary: "{{fields.name}}"
+  - name: settings
+    label: Site
+    format: json
+    extension: json
+    files:
+      - name: theme
+        label: "Look: colours and fonts"
+        file: data/theme.json
+        fields:
+          - name: accent_color
+            label: Accent
+            widget: color
+            required: false
+            allowInput: true
+          - name: text_color
+            label: Text
+            widget: color
+            required: false
+            allowInput: true
+          - name: headings_color
+            label: Headings
+            widget: color
+            required: false
+            allowInput: true
+          - name: link_color
+            label: Links
+            widget: color
+            required: false
+            allowInput: true
+          - name: link_hover_color
+            label: Links on hover
+            widget: color
+            required: false
+            allowInput: true
+          - name: background_color
+            label: Background
+            widget: color
+            required: false
+            allowInput: true
+          - name: body_font
+            label: Text font
+            widget: select
+            required: false
+            options:
+              - system
+              - serif
+              - classic
+              - rounded
+              - humanist
+              - mono
+          - name: heading_font
+            label: Heading font
+            widget: select
+            required: false
+            options:
+              - system
+              - serif
+              - classic
+              - rounded
+              - humanist
+              - mono
+          - name: page_width
+            label: Page width
+            widget: string
+            required: false
+          - name: text_width
+            label: Text column width
+            widget: string
+            required: false
+          - name: corner_radius
+            label: Corner rounding
+            widget: string
+            required: false
+          - name: custom_css
+            label: Extra CSS (optional)
+            widget: text
+            required: false
+      - name: site
+        label: Name, home intro, footer
+        file: data/site.json
+        fields:
+          - name: title
+            label: Site name
+            widget: string
+            required: false
+          - name: home_intro_html
+            label: Home page introduction (HTML)
+            widget: text
+            required: false
+          - name: footer_text
+            label: Footer text
+            widget: string
+            required: false
+      - name: publishing
+        label: Draft handling
+        file: data/settings.json
+        fields:
+          - name: releaseMode
+            label: Hide drafts from the built site
+            widget: boolean
+            required: false
+      - name: editor
+        label: Editor
+        file: data/editor.json
+        fields:
+          - name: accent_color
+            label: Editor accent
+            widget: color
+            required: false
+            allowInput: true
+          - name: editor_font_size
+            label: Editor text size
+            widget: number
+            required: false
+            value_type: int
+            min: 11
+            max: 24
+          - name: snippets
+            label: Your own toolbar buttons
+            widget: list
+            required: false
+            fields:
+              - name: label
+                label: Button name
+                widget: string
+                required: false
+              - name: before
+                label: Text inserted before the selection
+                widget: text
+                required: false
+              - name: after
+                label: Text inserted after
+                widget: text
+                required: false
+            collapsed: true
+            hint: Reload the editor to see changes
+            summary: "{{fields.label}}"

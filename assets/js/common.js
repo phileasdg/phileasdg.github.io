@@ -39,7 +39,7 @@ class SiteHeader extends HTMLElement {
     const basePath = getSiteBasePath();
     this.innerHTML = `
       <header class="header" id="js-header">
-        <a href="${basePath}/" class="logo">Phileas Dazeley-Gaist</a>
+        <a href="${basePath}/" class="logo">${(window.SITE && window.SITE.title) || 'Phileas Dazeley-Gaist'}</a>
         <nav class="navbar js-navbar">
           <button class="navbar__toggle js-toggle" aria-label="Menu">
             <span class="navbar__toggle-box"><span class="navbar__toggle-inner">Menu</span></span>
@@ -97,7 +97,7 @@ class SiteFooter extends HTMLElement {
             <svg><use xlink:href="assets/svg/svg-map.svg#youtube"/></svg>
           </a>
         </div>
-        <div class="footer__copyright">Phileas Dazeley-Gaist</div>
+        <div class="footer__copyright">${(window.SITE && window.SITE.footer) || 'Phileas Dazeley-Gaist'}</div>
       </footer>
     `;
   }
@@ -232,7 +232,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!mainEl) return;
 
   // Cache original home shell
-  const DEFAULT_HOME_MAIN_HTML = `<div class="wrapper"><div class="hero"><p class="align-center">Check out my work on other platforms:<br/><a href="pages/wolfram-contributions-and-publications/">Wolfram Contributions</a>, <a href="https://github.com/phileasdg">GitHub</a></p></div></div><div class="wrapper"><div class="l-masonry l-masonry--3"><div class="gutter-sizer"></div></div><nav class="pagination desc" id="pagination-container"></nav></div>`;
+  const DEFAULT_HOME_MAIN_HTML = `<div class="wrapper"><div class="hero">${(window.SITE && window.SITE.hero) || ''}</div></div><div class="wrapper"><div class="l-masonry l-masonry--3"><div class="gutter-sizer"></div></div><nav class="pagination desc" id="pagination-container"></nav></div>`;
   const homeMainHTML = (mainEl.innerHTML && mainEl.innerHTML.includes('l-masonry')) ? mainEl.innerHTML : DEFAULT_HOME_MAIN_HTML;
   const originalMainHTML = homeMainHTML;
   const originalMainClass = (mainEl.innerHTML && mainEl.innerHTML.includes('l-masonry')) ? mainEl.className : '';
@@ -1534,7 +1534,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <header class="c-card__header">
                     <h2 class="c-card__title"><a class="invert" href="${item.url}" rel="noopener noreferrer" target="_blank">${item.title}</a></h2>
                 </header>
-                <p class="c-card__description">${item.description}</p>
+                <p class="c-card__description">${item.description || ''}</p>
             </div>
         </article>`).join('');
 
@@ -1796,13 +1796,13 @@ document.addEventListener("DOMContentLoaded", () => {
                         <div class="speaking-list">
                   `;
                   upcoming.forEach(item => {
-                    const linksHtml = item.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="speaking-event__link">${l.type}</a>`).join('');
+                    const linksHtml = (item.links || []).map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="speaking-event__link">${l.type}</a>`).join('');
                     html += `
                       <div class="speaking-event-row">
                         <div class="speaking-event__content">
-                          <div class="speaking-event__title">${item.title}</div>
+                          <div class="speaking-event__title">${item.title || ''}</div>
                           <div class="speaking-event__meta">
-                            <span class="speaking-event__date">${item.date}</span>
+                            <span class="speaking-event__date">${item.date || ''}</span>
                             ${item.host ? `<span class="speaking-event__meta-sep">·</span> <span class="speaking-event__host">${item.host}</span>` : ''}
                           </div>
                         </div>
@@ -1822,8 +1822,9 @@ document.addEventListener("DOMContentLoaded", () => {
                   
                   const pastByYear = {};
                   past.forEach(e => {
-                    pastByYear[e.year] = pastByYear[e.year] || [];
-                    pastByYear[e.year].push(e);
+                    const year = e.year || (String(e.date || '').match(/\d{4}/) || ['Undated'])[0];
+                    pastByYear[year] = pastByYear[year] || [];
+                    pastByYear[year].push(e);
                   });
 
                   const years = Object.keys(pastByYear).sort((a,b) => b.localeCompare(a));
@@ -1843,13 +1844,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     `;
 
                     yearEvents.forEach(item => {
-                      const linksHtml = item.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="speaking-event__link">${l.type}</a>`).join('');
+                      const linksHtml = (item.links || []).map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="speaking-event__link">${l.type}</a>`).join('');
                       html += `
                         <div class="speaking-event-row">
                           <div class="speaking-event__content">
-                            <div class="speaking-event__title">${item.title}</div>
+                            <div class="speaking-event__title">${item.title || ''}</div>
                             <div class="speaking-event__meta">
-                              <span class="speaking-event__date">${item.date}</span>
+                              <span class="speaking-event__date">${item.date || ''}</span>
                               ${item.host ? `<span class="speaking-event__meta-sep">·</span> <span class="speaking-event__host">${item.host}</span>` : ''}
                             </div>
                           </div>

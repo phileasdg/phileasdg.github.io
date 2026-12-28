@@ -1,3 +1,17 @@
+---
+title: Creative Generative Design with Mathematical Marbling
+date: 2024-10-24T21:15
+tags:
+  - Art
+  - Modelling
+  - Programming
+  - Wolfram Language
+  - Work at Wolfram
+thumbnail: media/posts/creative-generative-design-with-mathematical-marbling/Mathematical-Marbling-Banner.png
+date_published: 2024-10-24T21:15:01+02:00
+date_modified: 2026-01-17T21:10:42+01:00
+---
+
 **Note: **This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live code or to download this text alongside the source code, please visit the original post [here](https://community.wolfram.com/groups/-/m/t/3258063). 
 
 See also: [Mathematical marbling animation](https://community.wolfram.com/groups/-/m/t/3271633), for even more marbling magic.

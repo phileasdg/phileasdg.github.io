@@ -1,3 +1,15 @@
+---
+title: An Exploration of the Logistic Function using GAMs and Spline Regressions in R
+date: 2022-08-12T14:15
+tags:
+  - Complex Systems
+  - Modelling
+  - Programming
+  - R programming
+  - Undergraduate work
+thumbnail: media/posts/logistic-model-bifurcation-regressions/figure14-2.png
+---
+
 In this project, I will build nonlinear models using spline regressions, and a general additive model to predict the initial conditions of sets of points of the bifurcation diagram (final state diagram) of the logistic function:
 
 ![](../../media/posts/logistic-model-bifurcation-regressions/logistic_equation.png =382x55)

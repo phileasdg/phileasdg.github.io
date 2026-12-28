@@ -15,6 +15,9 @@ export async function fetchOrcidPublications() {
   let works = [];
 
   try {
+    // Local CMS builds stay offline and use data/publications.json as-is.
+    if (process.env.ORCID_OFFLINE) throw new Error('offline build');
+
     const res = await fetch(`${ORCID_API_BASE}/${ORCID_ID}/works`, {
       headers: { 'Accept': 'application/json' },
       signal: AbortSignal.timeout(10000)

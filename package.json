@@ -10,9 +10,11 @@
     "fetch-orcid": "node scripts/fetch-orcid.js",
     "toggle-mode": "node scripts/toggle-mode.js && node scripts/build-posts.js",
     "check-release": "node scripts/check-release.js",
-    "validate": "node scripts/validate.js"
+    "validate": "node scripts/validate.js",
+    "edit": "node editor/server.mjs"
   },
   "dependencies": {
-    "sharp": "^0.35.3"
+    "sharp": "^0.35.3",
+    "yaml": "2.9.1"
   }
 }

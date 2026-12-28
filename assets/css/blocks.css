@@ -1,0 +1,18 @@
+/* Layout for CMS block pages */
+.block-page .content__entry { max-width: var(--entry-width); margin-left: auto; margin-right: auto; }
+.block-page--narrow .content__entry { max-width: 52ch; }
+.block-page--wide .content__entry { max-width: var(--page-width); }
+.block { margin: 0 0 2rem; }
+.block img { max-width: 100%; height: auto; border-radius: var(--border-radius); }
+.block figure { margin: 0; }
+.block figcaption { font-size: .85em; opacity: .7; text-align: center; margin-top: .4rem; }
+.block-gallery { display: grid; gap: 1rem; grid-template-columns: repeat(var(--block-cols, 3), minmax(0, 1fr)); }
+.block-cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.block-card { display: block; border: 1px solid var(--lighter); border-radius: var(--border-radius); overflow: hidden; color: inherit; text-decoration: none; }
+.block-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0; }
+.block-card__body { padding: .9rem 1rem 1rem; }
+.block-card__body h3 { margin: 0 0 .35rem; }
+.block-columns { display: flex; gap: 2rem; align-items: flex-start; }
+.block-column { flex: 1 1 0; min-width: 0; }
+.block-wolfram__embed { width: 100%; border: 1px solid var(--lighter); border-radius: var(--border-radius); }
+@media (max-width: 37.5em) { .block-columns { flex-direction: column; } .block-column { width: 100%; } .block-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

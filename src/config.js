@@ -23,6 +23,8 @@ export function initConfig() {
     const assets = [
       'assets/css/style.css',
       'assets/css/wl-customizations.css',
+      'assets/css/blocks.css',
+      'assets/css/theme.css',
       'assets/js/wl-customizations.js',
       'assets/js/common.js',
       'assets/js/scripts.min.js',

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Site editor</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script type="importmap">
+  { "imports": {
+      "path": "/admin/shims/path.js",
+      "fs": "/admin/shims/fs.js",
+      "/src/images.js": "/admin/shims/images.js"
+  } }
+  </script>
+  <script>window.CMS_MANUAL_INIT = true;</script>
+</head>
+<body>
+  <script src="/admin/vendor/decap-cms.js"></script>
+  <script type="module" src="/admin/admin.js"></script>
+  <script type="module" src="/admin/publish.js"></script>
+</body>
+</html>

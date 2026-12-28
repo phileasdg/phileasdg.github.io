@@ -1,3 +1,16 @@
+---
+title: Earth's Hottest Day Ever Recorded - July 22, 2024 - Analysed and Visualised Through Climate Data
+date: 2024-07-28T09:17
+tags:
+  - Environmental Science
+  - Geography & GIS
+  - Wolfram Language
+  - Work at Wolfram
+thumbnail: media/posts/earths-hottest-day-ever-recorded-july-22-2024-analyzed-and-visualised-through-climate-data/Hottest-day-on-earth-Social-Media-2.png
+date_published: 2024-07-28T09:17:34+02:00
+date_modified: 2026-01-17T17:23:35+01:00
+---
+
 July 22, 2024 was the hottest day in recorded history, according to provisional data from the European climate service.
 
 **Note: **This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live demonstrations or to download this text and source code as a Wolfram Notebook, please visit the original post [here](https://community.wolfram.com/groups/-/m/t/3234937). 

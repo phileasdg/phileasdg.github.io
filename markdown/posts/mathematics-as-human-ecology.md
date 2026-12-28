@@ -1,3 +1,14 @@
+---
+title: "HEE: Mathematics as Human Ecology"
+date: 2023-02-23T19:46
+tags:
+  - Complex Systems
+  - Ecology
+  - Undergraduate work
+  - Wolfram Language
+thumbnail: media/posts/mathematics-as-human-ecology/poster-2.png
+---
+
 ## Foreword
 
 The Human Ecology Essay (HEE) is a senior year graduation requirement at College of the Atlantic. It is an opportunity to reflect on one's learning journey at the college and to share one's unique perspectives on human ecological investigations and practices. Each year, College of the Atlantic publishes a selection of these short essays. This is mine.

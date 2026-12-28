@@ -1,0 +1,14 @@
+{
+  "accent_color": "#007AA5",
+  "text_color": "#111111",
+  "headings_color": "#111111",
+  "link_color": "#007AA5",
+  "link_hover_color": "#101011",
+  "background_color": "#FFFFFF",
+  "body_font": "system",
+  "heading_font": "system",
+  "page_width": "66rem",
+  "text_width": "62ch",
+  "corner_radius": "8px",
+  "custom_css": ""
+}

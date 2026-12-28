@@ -28,5 +28,10 @@
     "name": "fetch-orcid",
     "command": "npm run fetch-orcid",
     "description": "Executes `node scripts/fetch-orcid.js`."
+  },
+  {
+    "name": "edit",
+    "command": "npm run edit",
+    "description": "Executes `node editor/server.mjs`."
   }
 ]

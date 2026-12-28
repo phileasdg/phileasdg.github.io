@@ -8,6 +8,8 @@ import {
 import { parseFrontMatter } from './frontmatter.js';
 import { parseMarkdown } from './parser.js';
 import { renderResumeHTML } from './renderers.js';
+import { renderBlockPage } from './blocks.js';
+import { thumbnailSizes } from './images.js';
 
 export function compilePosts() {
   console.log('Compiling posts...');
@@ -33,12 +35,16 @@ export function compilePosts() {
     const { data, content } = parseFrontMatter(fileContent);
     const slug = path.basename(file, '.md');
 
-    // Look up existing metadata in posts.json
+    // Front matter is the source of truth; posts.json only remembers id and image size.
     const existingIndex = posts.findIndex(p => p.slug === slug);
-    const existingMeta = existingIndex > -1 ? posts[existingIndex] : {};
-
-    // Merge: frontmatter overrides existing, which overrides defaults
-    const mergedData = { ...existingMeta, ...data };
+    const previous = existingIndex > -1 ? posts[existingIndex] : {};
+    const sameImage = previous.thumbnail === data.thumbnail;
+    const mergedData = {
+      ...(previous.id !== undefined && { id: previous.id }),
+      ...(sameImage && previous.thumbWidth !== undefined && { thumbWidth: previous.thumbWidth, thumbHeight: previous.thumbHeight }),
+      ...thumbnailSizes.get(slug),
+      ...data
+    };
 
     const finalHtml = parseMarkdown(content);
     fs.writeFileSync(path.join(POSTS_OUTPUT_HTML_DIR, `${slug}.html`), finalHtml, 'utf8');
@@ -85,13 +91,14 @@ export function compilePosts() {
       ...(mergedData.thumbWidth !== undefined && { thumbWidth: Number(mergedData.thumbWidth) }),
       ...(mergedData.thumbHeight !== undefined && { thumbHeight: Number(mergedData.thumbHeight) }),
       ...(mergedData.date_modified !== undefined && { date_modified: mergedData.date_modified }),
-      ...(mergedData.date_published !== undefined && { date_published: mergedData.date_published }),
+      // An "updated on" date needs a first date to compare with; use the post's own.
+      ...((mergedData.date_published || mergedData.date_modified) && { date_published: mergedData.date_published || mergedData.date }),
       ...(mergedData.hideFromHome !== undefined && { hideFromHome: mergedData.hideFromHome }),
-      ...(mergedData.draft && { draft: true })
+      ...((mergedData.draft || mergedData.published === false) && { draft: true })
     };
 
     if (existingIndex > -1) {
-      posts[existingIndex] = { ...posts[existingIndex], ...metadata };
+      posts[existingIndex] = metadata;
     } else {
       posts.push(metadata);
     }
@@ -99,10 +106,13 @@ export function compilePosts() {
   });
 
   const processedSlugs = new Set(mdFiles.map(file => path.basename(file, '.md')));
+  // Delete the output of posts that no longer have a source file.
+  posts.filter(p => !processedSlugs.has(p.slug) && p.slug).forEach(p => removeOutput('posts', POSTS_OUTPUT_HTML_DIR, p.slug));
   posts = posts.filter(p => processedSlugs.has(p.slug));
 
   const { includeDrafts } = getBuildSettings();
   if (!includeDrafts) {
+    posts.filter(p => p.draft).forEach(p => removeOutput('posts', POSTS_OUTPUT_HTML_DIR, p.slug));
     posts = posts.filter(p => !p.draft && p.published !== false && p.status !== 'draft');
   }
 
@@ -117,6 +127,12 @@ export function compilePosts() {
   posts.sort((a, b) => new Date(b.date) - new Date(a.date));
   fs.writeFileSync(POSTS_JSON_PATH, JSON.stringify(posts, null, 2), 'utf8');
   console.log(`Successfully compiled posts and updated: ${POSTS_JSON_PATH}`);
+}
+
+function removeOutput(kind, htmlDir, slug) {
+  if (!slug || slug.includes('/') || slug.startsWith('.')) return;
+  fs.rmSync(path.join(htmlDir, `${slug}.html`), { force: true });
+  fs.rmSync(`./${kind}/${slug}`, { recursive: true, force: true });
 }
 
 export function getBuildSettings() {
@@ -295,7 +311,7 @@ export function compilePages() {
                 <header class="c-card__header">
                     <h2 class="c-card__title"><a class="invert" href="${item.url}" rel="noopener noreferrer" target="_blank">${item.title}</a></h2>
                 </header>
-                <p class="c-card__description">${item.description}</p>
+                <p class="c-card__description">${item.description || ''}</p>
             </div>
         </article>`).join('');
 
@@ -335,6 +351,24 @@ export function compilePages() {
 
     updatedPages.push(metadata);
   });
+
+  // 3. Block pages made in the CMS
+  const BLOCKS_DIR = './data/blockpages';
+  const blockFiles = fs.existsSync(BLOCKS_DIR) ? fs.readdirSync(BLOCKS_DIR).filter(f => f.endsWith('.json')) : [];
+  blockFiles.forEach(file => {
+    const slug = path.basename(file, '.json');
+    if (updatedPages.some(p => p.slug === slug)) {
+      console.warn(`  Skipped block page "${slug}": another page already uses that address.`);
+      return;
+    }
+    const page = JSON.parse(fs.readFileSync(path.join(BLOCKS_DIR, file), 'utf8'));
+    fs.writeFileSync(path.join(PAGES_OUTPUT_HTML_DIR, `${slug}.html`), renderBlockPage(page), 'utf8');
+    updatedPages.push({ slug, title: page.title || slug, body_class: 'post-template', main_class: 'post', ...(page.draft && { draft: true }) });
+    console.log(`  Compiled block page: ${file} -> ${slug}.html`);
+  });
+  existingPages
+    .filter(p => !updatedPages.some(u => u.slug === p.slug))
+    .forEach(p => removeOutput('pages', PAGES_OUTPUT_HTML_DIR, p.slug));
 
   // Sort pages
   const orderMap = {

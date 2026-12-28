@@ -1,3 +1,17 @@
+---
+title: "DelphAI: Structured Communication with LLMs in a Simulated Delphi Process"
+date: 2025-08-16T04:17
+tags:
+  - AI
+  - Complex Systems
+  - Modelling
+  - Wolfram Language
+  - Work at Wolfram
+thumbnail: media/posts/delphai-structured-communication-with-llms-in-a-simulated-delphi-process/Banner-image-Community-Post-LLM-Delphi-Method.png
+date_published: 2025-08-16T04:17:42+02:00
+date_modified: 2026-01-17T21:09:57+01:00
+---
+
 **Note:** This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live code or to download this text alongside the source code, please visit the original post [here](https://community.wolfram.com/groups/-/m/t/3393596). 
 
 ## Introduction

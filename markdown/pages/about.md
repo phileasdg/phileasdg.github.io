@@ -1,3 +1,7 @@
+---
+title: About
+---
+
 I'm a French-British human ecologist and computational scientist investigating complex systems across biology, society, and technology.
 
 ![About me portrait](../../media/pages/about/portrait-new.png =2696x1797)

@@ -1,3 +1,13 @@
+---
+title: Featured in The Wrack Line (NOAA)
+date: 2022-12-18T16:55
+tags:
+  - Environmental Science
+  - Geography & GIS
+  - Undergraduate work
+thumbnail: media/posts/featured-in-the-wrack-line-noaa/unnamed-2.png
+---
+
 <div style="overflow: hidden;"><div style="margin: 0; padding: 0; width: 100%!important;">
 Just a few days ago, I was featured in The Wrack Line, NOAA's Marine Debris Monitoring and Assessment Project newsletter, for my work as an undergraduate data science intern with the MDMAP team over this last summer. This was a really amazing internship, and I definitely plan to blog about it here sometime (I have a lot to say about bow ties in geopolygons), but I'm holding off for now to complete other projects.
 

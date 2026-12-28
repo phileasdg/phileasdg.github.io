@@ -1,3 +1,15 @@
+---
+title: Remote Sensing for the Wolfram Language
+date: 2023-07-12T05:58
+tags:
+  - Environmental Science
+  - Geography & GIS
+  - Programming
+  - Wolfram Language
+  - Work at Wolfram
+thumbnail: media/posts/remote-sensing-for-the-wolfram-language/BlogHeader-2.png
+---
+
 ## Some Context
 
 This summer, I was fortunate to attend the Wolfram Summer School at Bentley University in Waltham MA. It was a fast-paced, intense, challenging and exciting experience, and I am grateful to all who contributed to making it such a motivating and worthwhile three weeks. 

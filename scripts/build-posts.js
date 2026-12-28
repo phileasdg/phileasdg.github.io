@@ -1,10 +1,12 @@
 import { initConfig } from '../src/config.js';
-import { ensureResponsiveImages } from '../src/images.js';
+import { ensureResponsiveImages, measureThumbnails } from '../src/images.js';
 import { compilePosts, compilePages, generateTagsList } from '../src/compilers.js';
 import { fetchOrcidPublications } from './fetch-orcid.js';
+import { applyThemeAndSite } from '../src/theme.js';
 
 async function main() {
   // Initialize configuration and cache-busting
+  applyThemeAndSite();
   initConfig();
 
   // Sync ORCID publications (uses local cache if offline)
@@ -16,6 +18,7 @@ async function main() {
   
   // Run compilation steps
   await ensureResponsiveImages();
+  await measureThumbnails();
   compilePosts();
   compilePages();
   generateTagsList();

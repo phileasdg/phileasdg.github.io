@@ -5,3 +5,4 @@ media/posts/.DS_Store
 media/.DS_Store
 assets/.DS_Store
 .DS_Store
+node_modules/

@@ -1,3 +1,13 @@
+---
+title: Graphical iteration in R
+date: 2022-08-12T14:15
+tags:
+  - Programming
+  - R programming
+  - Undergraduate work
+thumbnail: media/posts/graphical-iteration-in-r/staircase-diagram.png
+---
+
 ## What is graphical iteration?
 
 Graphical iteration is one graphical way to visualise the orbits of a function for different initial conditions. The main advantages of graphical iteration over other ways to visualise function orbits are that graphical iteration provides a visualisation of the orbits as a trajectory on the plot of the function being iterated. This can give insights into the behaviour of the orbits that might not be apparent from other ways of visualising the orbits. It is another way to conceptualise the behaviour of orbits.

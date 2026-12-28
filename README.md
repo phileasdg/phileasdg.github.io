@@ -9,6 +9,18 @@ This documentation serves as a comprehensive reference guide for human developer
 
 ---
 
+## Editing the website (visual editor)
+
+Double-click **`Edit website.command`**. It starts a local editor ([Decap CMS](https://decapcms.org/), MIT) at `http://127.0.0.1:8102/admin/` and rebuilds the site whenever you save.
+
+* **Save** writes files on this Mac only.
+* **Put site online** builds, checks, commits and pushes. It works on `master` only, and stops without publishing if GitHub has changes that clash with yours.
+* Menus and fields: `editor/admin/config.yml`. Look, site name and footer: **Site** in the editor.
+* Publications are not editable here: they are refreshed from ORCID when the site builds on GitHub.
+* Upgrading: change the pinned versions in `editor/package.json`, then run `npm install` in `editor/`.
+
+---
+
 ## 1. System & Architecture Overview
 
 The website employs a hybrid architecture combining static pre-rendering with client-side SPA routing:
@@ -89,6 +101,7 @@ The compilation pipeline is executed via `npm run build` (invoking [scripts/buil
 | `npm run check-release` | Inspects the committed Git tree (`HEAD`) to verify that the latest commit was created in Release Mode (`releaseMode: true`). |
 | `npm run validate` | Runs the automated integrity test suite (validates JSON databases, HTML content, internal routes, and local asset links). |
 | `npm run fetch-orcid` | Executes `node scripts/fetch-orcid.js`. |
+| `npm run edit` | Executes `node editor/server.mjs`. |
 <!-- SCRIPTS_TABLE_END -->
 
 ---

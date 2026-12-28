@@ -1,3 +1,18 @@
+---
+title: A Dynamical Model of Immune-System Response to mRNA, Live Virus, and Inactivated Vaccines
+date: 2024-05-02T15:44
+tags:
+  - Complex Systems
+  - Modelling
+  - Network Science
+  - Programming
+  - Wolfram Language
+  - Work at Wolfram
+thumbnail: media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.14.00.png
+date_published: 2024-05-02T15:44:47+02:00
+date_modified: 2026-01-17T17:24:16+01:00
+---
+
 **Note: **This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live demonstrations or to download this text and source code as a Wolfram Notebook, please visit the original post [here](https://community.wolfram.com/groups/-/m/t/3055726). 
 
 **Source article:** Zhaobin Xu, Jian Song, Hongmei Zhang, Zhenlin Wei, Dongqing Wei, Jacques Demongeot, A Mathematical Model Simulating the Adaptive Immune Response in Various Vaccines and Vaccination Strategies, medRxiv 2023.10.05.23296578. DOI: [https://doi.org/10.1101/2023.10.05.23296578](https://doi.org/10.1101/2023.10.05.23296578)

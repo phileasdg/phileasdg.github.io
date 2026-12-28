@@ -1,3 +1,16 @@
+---
+title: Digital Image Feedback Synthesis
+date: 2022-12-09T03:57
+tags:
+  - Art
+  - Complex Systems
+  - Modelling
+  - Programming
+  - Undergraduate work
+  - Wolfram Language
+thumbnail: media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-08-at-23.12.15.png
+---
+
 ## Update:
 
 You can read an expanded exploration of this project at [this Wolfram community forum page](https://community.wolfram.com/groups/-/m/t/2816083). If you're interested in interacting directly with my code, that's the place. ;) If not, feel free to keep reading on! :) 

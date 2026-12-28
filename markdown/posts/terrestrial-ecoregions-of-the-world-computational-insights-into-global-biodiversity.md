@@ -1,3 +1,19 @@
+---
+title: "Terrestrial Ecoregions of the World: Computational Insights Into Global Biodiversity"
+date: 2025-08-16T04:21
+tags:
+  - Complex Systems
+  - Ecology
+  - Environmental Science
+  - Geography & GIS
+  - Programming
+  - Wolfram Language
+  - Work at Wolfram
+thumbnail: media/posts/terrestrial-ecoregions-of-the-world-computational-insights-into-global-biodiversity/Ecoregions_BannerImage-2.png
+date_published: 2025-08-16T04:21:47+02:00
+date_modified: 2026-01-17T21:09:25+01:00
+---
+
 **Note:** This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live code or to download this text alongside the source code, please visit the original post [here](https://community.wolfram.com/groups/-/m/t/3445374). 
 
 ## Introduction

@@ -1,3 +1,21 @@
+---
+title: A Forest Fire Model in 1, 2, and 3 Dimensions
+date: 2024-05-03T23:38
+tags:
+  - Art
+  - Cellular Automata
+  - Complex Systems
+  - Ecology
+  - Environmental Science
+  - Modelling
+  - Programming
+  - Wolfram Language
+  - Work at Wolfram
+thumbnail: media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Animation1.gif
+date_published: 2024-05-03T23:38:15+02:00
+date_modified: 2026-01-17T17:24:01+01:00
+---
+
 **Note: **This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live demonstrations or to download this text and source code as a Wolfram Notebook, please visit the original post [here](https://community.wolfram.com/t/a-forest-fire-model-in-1-2-and-3-dimensions/23364). 
 
 ## Introduction

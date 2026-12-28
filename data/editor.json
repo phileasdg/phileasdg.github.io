@@ -1,0 +1,8 @@
+{
+  "accent_color": "#007AA5",
+  "editor_font_size": 14,
+  "snippets": [
+    { "label": "Two images side by side", "before": "<div style=\"display:flex;gap:1rem\">\n<figure><img src=\"\" alt=\"\"></figure>\n<figure><img src=\"\" alt=\"\"></figure>\n</div>\n", "after": "" },
+    { "label": "Caption note", "before": "<figcaption>", "after": "</figcaption>" }
+  ]
+}

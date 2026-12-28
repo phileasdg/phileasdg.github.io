@@ -1,3 +1,20 @@
+---
+title: "Trading Places: a Network Analysis of Global Commerce"
+date: 2025-08-16T04:20
+tags:
+  - Complex Systems
+  - Economics
+  - Geography & GIS
+  - Modelling
+  - Network Science
+  - Programming
+  - Wolfram Language
+  - Work at Wolfram
+thumbnail: media/posts/trading-places-a-network-analysis-of-global-commerce/world_trade_banner.png
+date_published: 2025-08-16T04:20:01+02:00
+date_modified: 2026-01-17T21:09:42+01:00
+---
+
 **Note:** This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live code or to download this text alongside the source code, please visit the original post [here](https://community.wolfram.com/groups/-/m/t/3416904). 
 
 ## Introduction

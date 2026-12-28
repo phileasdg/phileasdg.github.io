@@ -1,3 +1,18 @@
+---
+title: Mapping Global Land Cover with European Space Agency Data
+date: 2026-01-10T17:01
+tags:
+  - Ecology
+  - Environmental Science
+  - Geography & GIS
+  - Programming
+  - Wolfram Language
+  - Work at Wolfram
+thumbnail: media/posts/mapping-global-land-cover-with-european-space-agency-data/banner.png
+date_published: 2026-01-10T17:01:14+01:00
+date_modified: 2026-01-17T21:08:42+01:00
+---
+
 **Note: **This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live code or to download this text alongside the source code, please visit the original post [here](https://community.wolfram.com/groups/-/m/t/3582661). 
 
 ## Introduction: The ESA WorldCover dataset

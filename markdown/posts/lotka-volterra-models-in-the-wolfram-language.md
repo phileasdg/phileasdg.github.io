@@ -1,3 +1,17 @@
+---
+title: Lotka-Volterra Models in the Wolfram Language
+date: 2023-10-10T20:21
+tags:
+  - Complex Systems
+  - Ecology
+  - Modelling
+  - Network Science
+  - Programming
+  - Wolfram Language
+  - Work at Wolfram
+thumbnail: media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2023-10-11-at-00.12.50.png
+---
+
 **Note: **This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live demonstrations or to download this text and source source code as a Wolfram Notebook, please visit the original post [here](https://community.wolfram.com/groups/-/m/t/3028599). For brevity and readability, I've omitted several code implementation sections which were present in the original article. If you're looking to reproduce a function from this article and need the source code, please head to the original post.
 
 ## Introduction: A review of the Lotka-Volterra Model
@@ -137,7 +151,9 @@ where
 - *X* is a vector of population sizes or densities.
 - The vector *f* is given by *f*=*r*+*A**X*, where *r* is a vector of intrinsic growth rates, and *A *is the community matrix or interaction matrix of the system.
 
-We will define the intrinsic growth rates slightly differently from our approach for the two-species model, as we assume that each species has a positive intrinsic growth rate. We account for the negative effect of a species' intraspecific competition in the absence of food (on its intrinsic growth rates) in the diagonal of the community matrix.<br/>## Three Species Lotka-Volterra in the Wolfram Language
+We will define the intrinsic growth rates slightly differently from our approach for the two-species model, as we assume that each species has a positive intrinsic growth rate. We account for the negative effect of a species' intraspecific competition in the absence of food (on its intrinsic growth rates) in the diagonal of the community matrix.<br/>
+
+## Three Species Lotka-Volterra in the Wolfram Language
 
 First, let's define a function to generate ODEs for an n-species Lotka-Volterra model:
 ![](../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.23.34.png =2102x886)
@@ -163,7 +179,9 @@ We can then plot the solutions in the time domain and state space:
 <em>Time domain plot:</em>
 ![](../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-16.24.12.png =1564x638)
 <em>State space portrait (now in 3D!):</em>
-![](../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-16.24.34.png =472x469)## Closing Notes: Four species and more
+![](../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-16.24.34.png =472x469)
+
+## Closing Notes: Four species and more
 
 The generalised model we have discussed in this short text extends beyond three species systems. In fact, the tools we have developed will allow us to model any finite n-species closed-food web, that is, any system that we can express using a finite number of species initial population sizes, intrinsic growth rates, and interactions. It should be noted that just because we can specify a model does not always mean we can accurately solve for its behaviour: we are restricted by the limits of numerical approximation and our available computational power)
 

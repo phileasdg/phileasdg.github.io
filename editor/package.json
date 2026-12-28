@@ -1,0 +1,9 @@
+{
+  "name": "website-editor",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "decap-cms": "3.20.0",
+    "decap-server": "3.11.3"
+  }
+}

@@ -1,3 +1,15 @@
+---
+title: Economic Uses of Selected Species in the Family Lamiaceae
+date: 2023-03-11T01:19
+tags:
+  - Ecology
+  - Economics
+  - Environmental Science
+  - Geography & GIS
+  - Undergraduate work
+thumbnail: media/posts/economic-uses-of-selected-species-in-the-family-lamiaceae/De_Historia_stirpium_commentarii_insignes_...Fuchs_Leonhart_bpt6k1511104z_510.jpg
+---
+
 ## Introduction to the Lamiaceae Family
 
 Lamiaceae (also Labiatae in older literature, or colloquially the mint family) is an expansive family of flowering plants made up of 250 genera and over 7000 species (Stankovic, 2020).

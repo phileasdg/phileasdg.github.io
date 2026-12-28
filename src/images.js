@@ -140,3 +140,20 @@ export async function ensureResponsiveImages() {
     }
   }
 }
+
+// Card dimensions for thumbnails that are new or have changed since the last build.
+export const thumbnailSizes = new Map();
+export async function measureThumbnails() {
+  if (!fs.existsSync(POSTS_MARKDOWN_DIR)) return;
+  const known = fs.existsSync('./data/posts.json') ? JSON.parse(fs.readFileSync('./data/posts.json', 'utf8')) : [];
+  for (const file of fs.readdirSync(POSTS_MARKDOWN_DIR).filter((f) => f.endsWith('.md'))) {
+    const slug = file.slice(0, -3);
+    const { data } = parseFrontMatter(fs.readFileSync(path.join(POSTS_MARKDOWN_DIR, file), 'utf8'));
+    const old = known.find((p) => p.slug === slug);
+    if (!data.thumbnail || (old && old.thumbnail === data.thumbnail && old.thumbWidth)) continue;
+    try {
+      const { width, height } = await sharp(path.resolve(data.thumbnail)).metadata();
+      thumbnailSizes.set(slug, { thumbWidth: width, thumbHeight: height });
+    } catch (err) { /* missing or unreadable image: leave sizes out */ }
+  }
+}

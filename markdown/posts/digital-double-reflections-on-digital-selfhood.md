@@ -1,3 +1,14 @@
+---
+title: Digital Double, Reflections on Digital Selfhood.
+date: 2022-08-12T14:17
+tags:
+  - Art
+  - Max msp jitter
+  - Programming
+  - Undergraduate work
+thumbnail: media/posts/digital-double-reflections-on-digital-selfhood/Screenshot-2022-08-12-at-01.07.35.png
+---
+
 ## Digital Double – Interactive Stochastic Video-Art Piece
 
 I was thrilled this last Spring to have the opportunity to exhibit my art installation ‘Digital Double’ at College of the Atlantic as part of the College’s end of year musical and artistic programming. This was, coincidentally, my very first exhibit; putting it together was a challenging, at times frustrating, but ultimately enlightening and extremely rewarding experience, which I will try my best to relate some highlights from in this blog post.

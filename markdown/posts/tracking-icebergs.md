@@ -1,4 +1,19 @@
-<div class="page" title="Page 1"><div class="layoutArea"><div class="column">## Introduction
+---
+title: "Tracking Icebergs: Exploring the Mathematics of Iceberg Drift and Decay Models"
+date: 2023-10-10T20:21
+tags:
+  - Complex Systems
+  - Environmental Science
+  - Geography & GIS
+  - Modelling
+  - Programming
+  - Undergraduate work
+thumbnail: media/posts/tracking-icebergs/Iceberg_Ilulissat.jpg
+---
+
+<div class="page" title="Page 1"><div class="layoutArea"><div class="column">
+
+## Introduction
 
 This short essay will explore and contextualise the principles and methods at the centre of contemporary iceberg drift and decay mathematical models. To do so, it will first examine the incentives for institutional efforts to track drifting icebergs. Secondly, this paper will engage in an extensive introductory exploration of iceberg drift and decay approximation formulas and dynamic and thermodynamic models and assess their respective strengths and limitations. Finally, it will describe the process of running a modern drift and decay model simulation using MATLAB and report the raw simulation results.
 ### Incentives for Iceberg tracking
@@ -12,7 +27,9 @@ One incentive for iceberg tracking and monitoring is risk minimisation. While ev
 Other incentives for iceberg monitoring are scientific: Melting icebergs could contain clues to the processes behind ice-shelf collapse (Icebergs | National Snow and Ice Data Center, n.d.). If so, their study could contribute to our understanding of global warming. As they melt, icebergs release freshwater into the ocean, suggesting that in large enough numbers, drifting icebergs could affect ocean circulation (Ibid). Furthermore, as they melt, icebergs disperse nutrients into the ocean, leaving trails of nutrient-rich freshwater, which attracts marine life and could therefore be of interest to marine biologists (Ibid).
 <div class="page" title="Page 2"><div class="layoutArea"><div class="column">
 Mathematical iceberg drift and decay models are powerful tools that, given accurate data, can assist researchers and institutions by predicting where they might expect to find icebergs or estimating the future drift of existing icebergs given an initial location to calculate from. These applications are desirable because of the high cost of real-world iceberg tracking, which is typically done via satellite imagery, aerial surveys, and sighting reporting from merchant and scientific ships (Icebergs | National Snow and Ice Data Center, n.d.).
-<div class="page" title="Page 2"><div class="layoutArea"><div class="column">## Drift and Decay
+<div class="page" title="Page 2"><div class="layoutArea"><div class="column">
+
+## Drift and Decay
 
 While some simple approximation formulas exist to estimate iceberg drift and decay, these tend to produce somewhat caricatured predictions that are unsuitable for most research purposes. Among more complex mathematical models, some are probabilistic, but most sophisticated contemporary models are deterministic and incorporate thermodynamics in their predictions. This section will present iceberg drift and decay approximation methods, explore the principal essential components of these modern models, and assess their strengths and limitations.
 ### Approximation Formulas
@@ -26,7 +43,9 @@ In their report for the CRREL titled Some Elements of Iceberg Technology, W. F. 
 Where Z is the total ice loss at any point of an iceberg’s journey in metres, ∆ is the sum of mean daily water temperatures around the draught of the iceberg for every day of an iceberg’s drift in degrees Celsius, and K is a constant ~ 0.12. This formula appears rather infrequently in scientific literature and should be used cautiously.
 <div class="page" title="Page 3"><div class="layoutArea"><div class="column">
 While potentially useful for navigation and small-scale, short-term predictions of iceberg drift and decay, these shortcuts tend to produce skewed results, which can deviate significantly from real-world observations. For this reason, scientists should generally avoid them in research.
-<div class="page" title="Page 3"><div class="layoutArea"><div class="column">### Dynamic and Thermodynamic Models
+<div class="page" title="Page 3"><div class="layoutArea"><div class="column">
+
+### Dynamic and Thermodynamic Models
 
 Modelling the dynamics and thermodynamics of icebergs, published in 1997 and co-authored by Grant R. Bigg, Martin R. Wadley, David P. Stevens, and John A. Johnson, is a foundational paper for the admittedly very niche field of iceberg drift modelling. The paper proposes the following momentum equation of horizontal iceberg motion:
 ![figure 2: M*(dV_i/dt) = -M*f*k*x*V_i+F_a+F_w+F_i+F_p+F+r](../../media/posts/tracking-icebergs/iceberg-figure-2.png =844x132)
@@ -52,7 +71,9 @@ a) Observed iceberg trajectories using data from the Antarctic Iceberg Tracking 
 
 </figcaption></figure>
 
-<div class="page" title="Page 6"><div class="layoutArea"><div class="column">## Running a drift and decay model
+<div class="page" title="Page 6"><div class="layoutArea"><div class="column">
+
+## Running a drift and decay model
 
 The model proposed by Wagner et al. (2017) is publicly available at http://eisenman.ucsd.edu/code.html, and as a MATLAB code repository on GitHub. This section will shortly describe the process of setting up and running the model using MATLAB online and report the model output generated using the described setup program parameters.
 
@@ -65,11 +86,15 @@ Wagner et al. model map output showing iceberg trails grouped by size class.
 
 </figcaption></figure>
 
-<div class="page" title="Page 8"><div class="layoutArea"><div class="column">## Concluding statement
+<div class="page" title="Page 8"><div class="layoutArea"><div class="column">
+
+## Concluding statement
 
 Mathematical models of iceberg drift and decay are incredibly useful tools that can return results accurate enough to have consequential applications to scientific research, navigation, and security monitoring, but their high computing power requirements and relatively low accessibility to laypeople limit their use outside of well-funded research projects and state-run organisations. As a student, the MATLAB licence I bought for this project cost me $125 US, but for commercial or professional uses, the same license would have cost over $2000. Despite their efficacy and reliability, the high financial or material costs of entry and overall complexity of iceberg drift and decay modelling programs remain a major obstacle to their widespread adoption.
 
-<div class="layoutArea"><div class="column">## Sources Cited
+<div class="layoutArea"><div class="column">
+
+## Sources Cited
 
 Ahlers, G. (2009). Turbulent convection. Physics, 2. https://physics.aps.org/articles/v2/74
 

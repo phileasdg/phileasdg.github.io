@@ -1,3 +1,19 @@
+---
+title: Patchwork with Coexisting Cellular Automata
+date: 2026-01-17T16:53
+tags:
+  - Art
+  - Cellular Automata
+  - Complex Systems
+  - Modelling
+  - Programming
+  - Wolfram Language
+  - Work at Wolfram
+thumbnail: media/posts/patchwork-with-coexisting-cellular-automata/banner-2.png
+date_published: 2026-01-17T16:53:32+01:00
+date_modified: 2026-01-17T21:12:55+01:00
+---
+
 **Note: **This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live code or to download this text alongside the source code, please visit the original post [here](https://community.wolfram.com/t/patchwork-with-coexisting-cellular-automata/26355). 
 
 ## Introduction
