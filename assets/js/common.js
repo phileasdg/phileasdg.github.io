@@ -1486,7 +1486,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const prefix = basePath ? basePath + '/' : '/';
     const siteRelativePath = getSiteRelativePath(window.location.pathname);
     const cleanRoute = siteRelativePath.replace(/^\//, '').replace(/\/$/, '');
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    // Jump to the top only when the new page replaces the old one, not while it is still loading.
+    if (window.scrollOnSwap) window.scrollOnSwap.disconnect();
+    window.scrollOnSwap = new MutationObserver((records, observer) => {
+      observer.disconnect();
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    });
+    window.scrollOnSwap.observe(mainEl, { childList: true });
 
     const posts = await getPostsData();
     const pages = await getPagesData();
@@ -1560,15 +1566,20 @@ document.addEventListener("DOMContentLoaded", () => {
       if (page) {
         try {
           const bodyClass = page.body_class || '';
+          // Fetch first: the new page's styles and content must arrive together,
+          // or the old page is briefly laid out with the new page's styles.
+          let contentHtml = null;
+          if (mainEl.getAttribute('data-rendered-route') !== `pages/${slug}`) {
+            const contentRes = await fetch(`${basePath}/content/pages/${slug}.html?v=${Date.now()}`);
+            if (!contentRes.ok) throw new Error(`Failed to load content for page: ${slug}`);
+            contentHtml = await contentRes.text();
+          }
           await updateStyleSheets('page', bodyClass, slug);
           document.title = `${page.title} - Phileas Dazeley-Gaist`;
           document.body.className = bodyClass;
           mainEl.className = page.main_class || '';
 
-          if (mainEl.getAttribute('data-rendered-route') !== `pages/${slug}`) {
-            const contentRes = await fetch(`${basePath}/content/pages/${slug}.html?v=${Date.now()}`);
-            if (!contentRes.ok) throw new Error(`Failed to load content for page: ${slug}`);
-            let contentHtml = await contentRes.text();
+          if (contentHtml !== null) {
             mainEl.innerHTML = normalizeContentHTML(contentHtml, `pages/${page.slug}/`);
             mainEl.setAttribute('data-rendered-route', `pages/${slug}`);
           }
