@@ -7,7 +7,15 @@ const FONTS = {
   classic: '"Times New Roman",Times,serif',
   rounded: 'ui-rounded,"SF Pro Rounded",-apple-system,sans-serif',
   humanist: 'Avenir Next,Avenir,"Gill Sans",sans-serif',
-  mono: 'ui-monospace,Menlo,Consolas,monospace'
+  mono: 'ui-monospace,Menlo,Consolas,monospace',
+  'source-serif': '"Source Serif 4",Georgia,serif',
+  'source-sans': '"Source Sans 3",system-ui,sans-serif'
+};
+
+// Fonts that have to be fetched; the others are already on the reader's device.
+const WEB_FONTS = {
+  'source-sans': 'family=Source+Sans+3:wght@400;500;600;700',
+  'source-serif': 'family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600'
 };
 
 const safe = (v) => String(v ?? '').replace(/[;{}<>]/g, '').trim();
@@ -24,10 +32,20 @@ export function themeCss(t) {
   add('link-color-hover', t.link_hover_color);
   add('body-font', FONTS[t.body_font] || '');
   add('heading-font', FONTS[t.heading_font] || '');
+  add('logo-font', FONTS[t.logo_font] || '');
+  add('headings-weight', t.heading_weight);
+  if (t.heading_font === 'source-serif') add('headings-letter-spacing', '-.012em');
   add('page-width', t.page_width);
   add('entry-width', t.text_width);
   add('border-radius', t.corner_radius);
   let css = `/* Generated from data/theme.json. Edit in the CMS: Site > Look. */\n:root{${vars.join(';')}}\n`;
+  const name = parseInt(t.name_weight, 10);
+  if (name) css += `.header .logo{font-weight:${name};font-variation-settings:"wght" ${name}}\n`;
+  if (t.header_line) css += '.header{border-bottom:1px solid #e8e8ec}\n.navbar .navbar__menu>li.active>a{box-shadow:0 2px 0 currentColor}\n';
+  if (t.card_style === 'outline') css += 'main article.c-card{box-shadow:none!important;border:1px solid #e8e8ec}\n';
+  const fetched = [...new Set([t.body_font, t.heading_font, t.logo_font])].map((f) => WEB_FONTS[f]).filter(Boolean);
+  // an @import only counts if it comes before every other rule
+  if (fetched.length) css = `@import url("https://fonts.googleapis.com/css2?${fetched.join('&')}&display=swap");\n${css}`;
   if (safe(t.background_color)) css += `body{background:${safe(t.background_color)}}\n`;
   if (t.custom_css) css += String(t.custom_css).replace(/<\//g, '<\\/') + '\n';
   return css;

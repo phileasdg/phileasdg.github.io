@@ -1008,23 +1008,59 @@ collections:
             widget: select
             required: false
             options:
-              - system
-              - serif
-              - classic
-              - rounded
-              - humanist
-              - mono
+              - { label: System, value: system }
+              - { label: Source Serif, value: source-serif }
+              - { label: Source Sans, value: source-sans }
+              - { label: Serif, value: serif }
+              - { label: Classic, value: classic }
+              - { label: Rounded, value: rounded }
+              - { label: Humanist, value: humanist }
+              - { label: Monospace, value: mono }
           - name: heading_font
             label: Heading font
             widget: select
             required: false
             options:
-              - system
-              - serif
-              - classic
-              - rounded
-              - humanist
-              - mono
+              - { label: System, value: system }
+              - { label: Source Serif, value: source-serif }
+              - { label: Source Sans, value: source-sans }
+              - { label: Serif, value: serif }
+              - { label: Classic, value: classic }
+              - { label: Rounded, value: rounded }
+              - { label: Humanist, value: humanist }
+              - { label: Monospace, value: mono }
+          - name: logo_font
+            label: Name font
+            widget: select
+            required: false
+            options:
+              - { label: System, value: system }
+              - { label: Source Serif, value: source-serif }
+              - { label: Source Sans, value: source-sans }
+              - { label: Serif, value: serif }
+              - { label: Classic, value: classic }
+              - { label: Rounded, value: rounded }
+              - { label: Humanist, value: humanist }
+              - { label: Monospace, value: mono }
+          - name: heading_weight
+            label: Heading weight (400 light to 700 bold)
+            widget: string
+            required: false
+          - name: name_weight
+            label: Weight of your name in the header
+            widget: string
+            required: false
+          - name: header_line
+            label: Line under the header and under the current page
+            widget: boolean
+            required: false
+          - name: card_style
+            label: Post cards
+            widget: select
+            required: false
+            options:
+              - { label: Thin outline, value: outline }
+              - { label: Soft shadow, value: shadow }
           - name: page_width
             label: Page width
             widget: string

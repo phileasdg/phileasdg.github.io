@@ -2252,3 +2252,6 @@ document.addEventListener("DOMContentLoaded", () => {
   route();
 });
 
+
+// Card heights change when web fonts arrive, so let the grid lay itself out again.
+if (document.fonts) document.fonts.addEventListener('loadingdone', () => window.dispatchEvent(new Event('resize')));

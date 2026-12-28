@@ -5,10 +5,15 @@
   "link_color": "#007AA5",
   "link_hover_color": "#101011",
   "background_color": "#FFFFFF",
-  "body_font": "system",
-  "heading_font": "system",
+  "body_font": "source-sans",
+  "heading_font": "source-serif",
   "page_width": "66rem",
   "text_width": "62ch",
   "corner_radius": "8px",
-  "custom_css": ""
+  "custom_css": "",
+  "logo_font": "source-serif",
+  "heading_weight": "600",
+  "name_weight": "400",
+  "header_line": true,
+  "card_style": "outline"
 }

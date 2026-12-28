@@ -1,3 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap");
 /* Generated from data/theme.json. Edit in the CMS: Site > Look. */
-:root{--color:#007AA5;--color-rgb:0,122,165;--text-color:#111111;--headings-color:#111111;--link-color:#007AA5;--link-color-hover:#101011;--body-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--heading-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--page-width:66rem;--entry-width:62ch;--border-radius:8px}
+:root{--color:#007AA5;--color-rgb:0,122,165;--text-color:#111111;--headings-color:#111111;--link-color:#007AA5;--link-color-hover:#101011;--body-font:"Source Sans 3",system-ui,sans-serif;--heading-font:"Source Serif 4",Georgia,serif;--logo-font:"Source Serif 4",Georgia,serif;--headings-weight:600;--headings-letter-spacing:-.012em;--page-width:66rem;--entry-width:62ch;--border-radius:8px}
+.header .logo{font-weight:400;font-variation-settings:"wght" 400}
+.header{border-bottom:1px solid #e8e8ec}
+.navbar .navbar__menu>li.active>a{box-shadow:0 2px 0 currentColor}
+main article.c-card{box-shadow:none!important;border:1px solid #e8e8ec}
 body{background:#FFFFFF}
