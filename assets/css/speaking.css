@@ -32,43 +32,6 @@
   align-items: center;
 }
 
-.collapsible-header {
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  user-select: none;
-  transition: color 0.15s ease;
-}
-
-.collapsible-header:hover {
-  color: var(--color, #007AA5) !important;
-}
-
-.collapse-toggle-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 1em;
-  line-height: 1;
-  position: relative;
-  top: -0.08em;
-  font-size: 0.65rem;
-  width: 1rem;
-  margin-right: 0.5rem;
-  color: var(--gray-2, #6D6E6F);
-  transition: transform 0.2s ease-out;
-  transform-origin: center center;
-  transform: rotate(0deg);
-}
-
-.speaking-year-section.is-collapsed .collapse-toggle-icon {
-  transform: rotate(-90deg);
-}
-
-.speaking-year-section.is-collapsed .speaking-year-content {
-  display: none;
-}
-
 .speaking-list {
   display: flex;
   flex-direction: column;

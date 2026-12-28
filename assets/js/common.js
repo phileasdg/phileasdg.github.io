@@ -1796,9 +1796,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (upcoming.length > 0) {
                   html += `
                     <div class="speaking-year-section" data-section="upcoming">
-                      <h2 class="speaking-section-title collapsible-header">
-                        <span class="collapse-toggle-icon">▼</span> Upcoming Events
-                      </h2>
+                      <h2 class="speaking-section-title">Upcoming Events</h2>
                       <div class="speaking-year-content">
                         <div class="speaking-list">
                   `;
@@ -1835,17 +1833,12 @@ document.addEventListener("DOMContentLoaded", () => {
                   });
 
                   const years = Object.keys(pastByYear).sort((a,b) => b.localeCompare(a));
-                  years.forEach((year, index) => {
+                  years.forEach(year => {
                     const yearEvents = pastByYear[year];
-                    
-                    // Index 0 (most recent year, e.g. 2026) is expanded, older years collapsed by default
-                    const isCollapsed = index > 0;
 
                     html += `
-                      <div class="speaking-year-section ${isCollapsed ? 'is-collapsed' : ''}" data-year="${year}">
-                        <h3 class="speaking-year-header collapsible-header">
-                          <span class="collapse-toggle-icon">▼</span> ${year}
-                        </h3>
+                      <div class="speaking-year-section" data-year="${year}">
+                        <h3 class="speaking-year-header">${year}</h3>
                         <div class="speaking-year-content">
                           <div class="speaking-list">
                     `;
@@ -1875,15 +1868,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
                 container.innerHTML = html;
-
-                // Bind collapsible header events
-                const headers = container.querySelectorAll('.collapsible-header');
-                headers.forEach(h => {
-                  h.addEventListener('click', () => {
-                    const section = h.closest('.speaking-year-section');
-                    section.classList.toggle('is-collapsed');
-                  });
-                });
               }
             } catch (err) {
                console.error("Failed to load speaking data:", err);
