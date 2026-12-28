@@ -1023,43 +1023,50 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  // The next posts load by themselves as the reader nears the end of the grid.
   const setupPagination = (posts, container, grid, prefix = '', showTag = true, showGlyph = false) => {
     if (!container) return;
+    if (container.pager) container.pager.disconnect();
     container.innerHTML = '';
-    
+
     let currentIndex = Math.min(posts.length, 12);
-    if (posts.length > currentIndex) {
-      const btn = document.createElement('button');
-      btn.className = 'btn';
-      btn.id = 'js-load-more';
-      btn.textContent = 'Load More';
-      btn.style.cursor = 'pointer';
-      btn.addEventListener('click', () => {
-        const nextChunk = posts.slice(currentIndex, currentIndex + 12);
-        currentIndex += nextChunk.length;
+    if (posts.length <= currentIndex) return;
 
-        const chunkDiv = document.createElement('div');
-        chunkDiv.innerHTML = nextChunk.map(p => renderCard(p, prefix, showTag, showGlyph)).join('');
-        const newItems = Array.from(chunkDiv.children);
-        newItems.forEach(item => grid.appendChild(item));
-        handleLazyImages(grid);
+    const sentinel = document.createElement('div');
+    sentinel.style.height = '1px';
+    container.appendChild(sentinel);
 
-        if (window.msnry) {
-          window.msnry.appended(newItems);
-        }
+    const pager = new IntersectionObserver((entries) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      const nextChunk = posts.slice(currentIndex, currentIndex + 12);
+      currentIndex += nextChunk.length;
 
-        if (typeof imagesLoaded !== 'undefined') {
-          imagesLoaded(grid).on('progress', () => {
-            if (window.msnry) window.msnry.layout();
-          });
-        }
+      const chunkDiv = document.createElement('div');
+      chunkDiv.innerHTML = nextChunk.map(p => renderCard(p, prefix, showTag, showGlyph)).join('');
+      const newItems = Array.from(chunkDiv.children);
+      newItems.forEach(item => grid.appendChild(item));
+      handleLazyImages(grid);
 
-        if (currentIndex >= posts.length) {
-          btn.remove();
-        }
-      });
-      container.appendChild(btn);
-    }
+      if (window.msnry) {
+        window.msnry.appended(newItems);
+      }
+
+      if (typeof imagesLoaded !== 'undefined') {
+        imagesLoaded(grid).on('progress', () => {
+          if (window.msnry) window.msnry.layout();
+        });
+      }
+
+      pager.unobserve(sentinel);
+      if (currentIndex >= posts.length) {
+        sentinel.remove();
+      } else {
+        // observing again reports a sentinel that is still in view
+        requestAnimationFrame(() => pager.observe(sentinel));
+      }
+    }, { rootMargin: '0px 0px 800px 0px' });
+    container.pager = pager;
+    pager.observe(sentinel);
   };
 
   const ensureLightboxElement = () => {

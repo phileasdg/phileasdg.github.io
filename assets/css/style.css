@@ -1460,3 +1460,8 @@ a.resume__skill-tag:hover {
   padding: 0.12rem 0.45rem;
 }
 
+
+/* Slim footer: name on the left, social links on the right */
+.footer{display:flex;flex-direction:row-reverse;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1.5rem;border-radius:0;margin-top:2rem;padding:.6rem var(--page-margin)}
+.footer__copyright{padding:.5rem 0}
+.footer__social>a{padding:.5rem .4rem}
