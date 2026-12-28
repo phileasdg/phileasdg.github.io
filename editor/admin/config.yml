@@ -1069,6 +1069,10 @@ collections:
             label: Text column width
             widget: string
             required: false
+          - name: article_text_size
+            label: Article text size (1em is the normal size)
+            widget: string
+            required: false
           - name: corner_radius
             label: Corner rounding
             widget: string

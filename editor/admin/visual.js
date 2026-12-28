@@ -6,17 +6,23 @@
 export function split(text) {
   const parts = [{ text: '', sep: '' }];
   let fence = false;
+  let cell = false;
   let last = ''; // kind of the previous line
   const lines = String(text || '').split(/(?<=\n)/);
   for (const line of lines) {
     const cur = parts[parts.length - 1];
-    const blank = !fence && /^[ \t]*\n?$/.test(line);
+    const blank = !fence && !cell && /^[ \t]*\n?$/.test(line);
     if (blank) { cur.sep += line; continue; }
-    const kind = fence || /^\s*```/.test(line) ? 'code' : /^#{1,6} /.test(line) ? 'heading' : /^- /.test(line) ? 'list' : 'text';
+    // a ":::cell ... :::" block stays in one piece, blank lines and all
+    if (!fence && /^:::cell\b/.test(line)) cell = true;
+    const inCell = cell;
+    if (cell && !fence && /^:::\s*$/.test(line)) cell = false;
+    const kind = inCell || fence || /^\s*```/.test(line) ? 'code' : /^#{1,6} /.test(line) ? 'heading' : /^- /.test(line) ? 'list' : 'text';
     if (/^\s*```/.test(line)) fence = !fence;
     const boundary = cur.text && kind !== 'code' && last !== 'code' && (kind === 'heading' || last === 'heading' || (kind === 'list') !== (last === 'list'));
     last = kind;
-    if (cur.sep || boundary) parts.push({ text: line, sep: '' });
+    if (inCell && !/^:::cell\b/.test(line)) { cur.text += cur.sep + line; cur.sep = ''; continue; }
+    if (cur.sep || boundary || (inCell && cur.text)) parts.push({ text: line, sep: '' });
     else cur.text += line;
   }
   // A block's final line break belongs to the separator.
@@ -73,6 +79,17 @@ export function htmlToInline(node) {
   return out;
 }
 
+// A code cell: ":::cell [init] [hide=input|output]", a code fence, optional output, ":::"
+const CELL = /^:::cell([^\n]*)\n```(\w*)\n([\s\S]*?)\n?```\n([\s\S]*?):::\s*$/;
+export function readCell(text) {
+  const m = CELL.exec(text);
+  return m && { init: /\binit\b/.test(m[1]), hide: (/hide=(input|output)/.exec(m[1]) || [])[1] || '', lang: m[2] || 'wolfram', code: m[3], output: m[4].trim() };
+}
+export function writeCell(c) {
+  const head = `:::cell${c.init ? ' init' : ''}${c.hide && c.output.trim() ? ` hide=${c.hide}` : ''}`;
+  return `${head}\n\`\`\`${c.lang}\n${c.code}\n\`\`\`\n${c.output.trim() ? `\n${c.output.trim()}\n` : ''}:::`;
+}
+
 // Returns how to show a block, or null if it can only be edited as source.
 export function analyse(text) {
   const pre = /^(?:[ \t]*<\/?div\b[^<>]*>[ \t]*\n?)*/.exec(text)[0];
@@ -94,6 +111,8 @@ export function analyse(text) {
   if (ownLine && /^- [^\n]*(\n- [^\n]*)*$/.test(core)) return { ...frame, type: 'ul', items: core.split('\n').map((l) => l.slice(2)) };
   if (ownLine && /^(#|[-*+] |\||!\[|>|\d+\. |<(?!(a|em|strong|b|i|code|sup|sub|u)\b))/.test(core)) return null;
   if (/!\[|<(?!\/?(a|em|strong|b|i|code|sup|sub|u)\b)[a-zA-Z\/!]/.test(core) || /\n(#{1,6} |[-*+] |\||> |\d+\. )/.test(core)) return null;
+  const caption = /^([\s\S]*?) \{codetext\}$/.exec(core);
+  if (caption) return { ...frame, type: 'p', codetext: true, open: '', close: ' {codetext}', inner: caption[1] };
   return { ...frame, type: 'p', open: '', close: '', inner: core };
 }
 
@@ -112,7 +131,7 @@ export function serialise(info, el) {
 const make = (tag, className, html) => { const e = document.createElement(tag); if (className) e.className = className; if (html !== undefined) e.innerHTML = html; return e; };
 
 function editableElement(info) {
-  const el = make(info.type, 'vis-text', info.type === 'ul'
+  const el = make(info.type, info.codetext ? 'vis-text codetext' : 'vis-text', info.type === 'ul'
     ? info.items.map((i) => `<li>${inlineToHtml(i)}</li>`).join('')
     : inlineToHtml(info.inner));
   el.contentEditable = 'true';
@@ -121,7 +140,7 @@ function editableElement(info) {
 }
 
 // host: an empty element. render(text) gives the look of a locked block.
-export function createVisualEditor({ host, render, onChange }) {
+export function createVisualEditor({ host, render, onChange, pickOutput }) {
   let parts = [];
   let current = null; // the block last worked in
   let value = '';
@@ -217,6 +236,42 @@ export function createVisualEditor({ host, render, onChange }) {
     drop.addEventListener('click', () => { if (window.confirm('Remove this block?')) remove(part); });
   }
 
+  // The box for a code cell: its code, its output, and what starts hidden
+  function cellBlock(part, card) {
+    const c = readCell(part.text);
+    const save = () => { part.text = writeCell(c); emit(); };
+    const field = (label, key, rows) => {
+      const wrap = make('label', 'vis-cell-field', label);
+      const box = make('textarea', 'vis-source');
+      box.value = c[key];
+      box.rows = Math.min(14, Math.max(rows, c[key].split('\n').length));
+      box.spellcheck = false;
+      box.addEventListener('input', () => { c[key] = box.value; save(); });
+      wrap.append(box);
+      return wrap;
+    };
+    const head = make('div', 'vis-cell-head', '<strong>Code cell</strong>');
+    const hide = make('select', '', '<option value="">Show both</option><option value="input">Hide the input at first</option><option value="output">Hide the output at first</option>');
+    hide.value = c.hide;
+    hide.addEventListener('change', () => { c.hide = hide.value; save(); });
+    const initWrap = make('label', '', ' Initialization');
+    const init = make('input'); init.type = 'checkbox'; init.checked = c.init;
+    init.addEventListener('change', () => { c.init = init.checked; save(); });
+    initWrap.prepend(init);
+    const drop = make('button', '', 'Remove'); drop.type = 'button';
+    drop.addEventListener('click', () => { if (window.confirm('Remove this cell?')) remove(part); });
+    head.append(hide, initWrap, drop);
+    const out = field('Output (optional)', 'output', 2);
+    const look = make('div', 'vis-look', c.output ? render(c.output) : '');
+    const pick = make('button', '', 'Add output picture'); pick.type = 'button';
+    pick.addEventListener('click', () => pickOutput((picture) => {
+      c.output = [c.output, picture].filter(Boolean).join('\n\n');
+      save(); draw();
+    }));
+    card.classList.add('vis-cell');
+    card.append(head, field('Input', 'code', 2), out, pick, look);
+  }
+
   function draw() {
     drawing = true;
     const scroll = host.scrollTop;
@@ -225,13 +280,14 @@ export function createVisualEditor({ host, render, onChange }) {
       if (!part.text.trim() && part !== current && parts.length > 1) return;
       let info = part.text.trim() ? analyse(part.text) : { type: 'p', pre: '', post: '', open: '', close: '', inner: '' };
       if (info && info.type === 'wrapper') return;
+      const isCell = readCell(part.text);
       // Only allow typing where the round trip is exact.
       if (info && part.text.trim() && serialise(info, editableElement(info)) !== part.text) info = null;
       const card = make('div', 'vis-block');
       card.dataset.n = n;
       card.addEventListener('focusin', () => { current = part; });
       card.addEventListener('mousedown', () => { current = part; });
-      if (info) textBlock(part, info, card); else lockedBlock(part, card);
+      if (isCell) cellBlock(part, card); else if (info) textBlock(part, info, card); else lockedBlock(part, card);
       host.append(card);
     });
     host.scrollTop = scroll;
@@ -243,8 +299,8 @@ export function createVisualEditor({ host, render, onChange }) {
     const info = analyse(current.text);
     if (!info || info.type === 'wrapper') return;
     const inner = info.type === 'ul' ? info.items.join('\n') : info.inner;
-    const open = { p: '', h2: '## ', h3: '### ' }[type];
-    current.text = info.pre + (type === 'ul' ? inner.split('\n').map((l) => `- ${l}`).join('\n') : open + (type === 'p' ? inner : inner.replace(/\n/g, ' '))) + info.post;
+    const open = { p: '', codetext: '', h2: '## ', h3: '### ' }[type];
+    current.text = info.pre + (type === 'ul' ? inner.split('\n').map((l) => `- ${l}`).join('\n') : open + (type === 'p' ? inner : inner.replace(/\n/g, ' '))) + (type === 'codetext' ? ' {codetext}' : '') + info.post;
     draw(); emit();
   }
 

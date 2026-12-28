@@ -823,6 +823,45 @@ pre[class*="language-"] {
   box-shadow: none !important;
 }
 
+/* Wolfram cells and sections share one control: a small arrow in the left margin */
+.code-block-wrapper pre{max-height:none;overflow-x:auto;padding-right:3rem!important}
+.code-block-wrapper .code-block-header{top:6px;right:16px}
+.code-block-wrapper .code-block-copy-btn{opacity:0;padding:3px!important;line-height:0}
+.code-block-wrapper:hover .code-block-copy-btn,.code-block-copy-btn:focus-visible,.code-block-copy-btn.copied{opacity:1}
+@media (hover:none){.code-block-wrapper .code-block-copy-btn{opacity:.55}}
+
+.wl-cell{position:relative;margin:1rem 0;border:1px solid #e1e4e8;border-radius:6px}
+.wl-cell>.code-block-wrapper{margin:0;border:0;border-radius:5px}
+.wl-cell.has-output>.code-block-wrapper{border-radius:5px 5px 0 0}
+.wl-out{padding:.9rem .6rem;border-top:1px solid #e1e4e8}
+.wl-out>*{margin:0!important}
+.wl-out>*+*{margin-top:.9rem!important}
+.wl-cell.hide-code>.code-block-wrapper,.wl-cell.hide-output>.wl-out{display:none}
+.wl-cell.hide-code>.wl-out{border-top:0}
+.wl-cell.hide-output>.code-block-wrapper{border-radius:5px}
+/* initialization cells: a blue tint */
+.wl-cell.is-init{border-color:#bcd9e5}
+.wl-cell.is-init>.code-block-wrapper,.wl-cell.is-init>.code-block-wrapper pre{background:#eaf4f8!important}
+.post__fold{position:relative}
+.post__fold>summary{display:block;position:relative;list-style:none;cursor:pointer}
+.post__fold>summary::-webkit-details-marker{display:none}
+.cell-arrow,.post__fold>summary>.fold-handle{position:absolute;left:-30px;width:24px;height:24px;margin:0;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:4px;background:none!important;box-shadow:none!important;transform:none!important;color:#8a9199!important;opacity:.6;cursor:pointer;transition:opacity .12s}
+.cell-arrow{top:5px}
+/* level with the heading's first line, so it stays put when a peek opens below */
+.post__fold>summary>.fold-handle{top:8px}
+.post__fold--3>summary>.fold-handle{top:4px}
+.post__fold--4>summary>.fold-handle{top:1px}
+.cell-arrow::before,.fold-handle::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg)}
+:is(.wl-cell.hide-code,.wl-cell.hide-output)>.cell-arrow::before,.post__fold:not([open])>summary>.fold-handle::before{transform:translateX(-2px) rotate(-45deg)}
+.wl-cell:hover>.cell-arrow,.cell-arrow:focus-visible,.post__fold>summary:hover>.fold-handle,summary:focus-visible>.fold-handle,:is(.wl-cell.hide-code,.wl-cell.hide-output)>.cell-arrow,.post__fold:not([open])>summary>.fold-handle{opacity:1}
+.cell-arrow:hover,.fold-handle:hover,:is(.wl-cell.hide-code,.wl-cell.hide-output)>.cell-arrow,.post__fold:not([open])>summary>.fold-handle{color:var(--color,#007aa5)!important}
+main.post[data-rendered-route^="posts/"] .content__entry .post__fold>summary>:is(h2,h3,h4){margin-top:0;overflow-wrap:anywhere}
+.post__fold--2{margin-top:3.4em}
+.post__fold--3{margin-top:2.3em}
+.post__fold--4{margin-top:1.7em}
+/* narrow screens have a slimmer margin */
+@media (max-width:47.99em){.cell-arrow,.post__fold>summary>.fold-handle{left:-16px;width:16px}}
+
 /* Premium Responsive Table Styling */
 .post__table-wrapper {
   width: 100%;
@@ -870,3 +909,67 @@ pre[class*="language-"] {
 }
 
 
+
+/* Long-form reading comfort */
+main.post[data-rendered-route^="posts/"] .content__entry{line-height:1.65}
+main.post[data-rendered-route^="posts/"] .content__entry :is(h2,h3,h4){line-height:1.25;margin-bottom:0;text-wrap:balance}
+main.post[data-rendered-route^="posts/"] .content__entry h2{font-size:1.6em;margin-top:2.2em}
+main.post[data-rendered-route^="posts/"] .content__entry h3{font-size:1.3em;margin-top:1.8em}
+main.post[data-rendered-route^="posts/"] .content__entry h4{font-size:1.08em;margin-top:1.6em}
+main.post[data-rendered-route^="posts/"] .content__entry :is(p,li){text-wrap:pretty}
+main.post[data-rendered-route^="posts/"] .content__entry :is(p,li) a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+main.post[data-rendered-route^="posts/"] .content__entry li+li{margin-top:.5em}
+main.post[data-rendered-route^="posts/"] .content__entry li>p{margin:0}
+main.post[data-rendered-route^="posts/"] .content__entry pre{font-size:.8em;line-height:1.55}
+/* tables get more room than the text where the screen has it */
+@media (min-width:56em){
+  main.post[data-rendered-route^="posts/"] .content__entry .post__table-wrapper{width:min(54rem,92vw);max-width:none;margin-left:calc(50% - min(27rem,46vw))}
+}
+
+/* CV landing page: two plain cards, each clickable all over, and a calmer picture */
+.resume-cv-icon{display:none}
+.resume-cv-grid .resume-cv-card{position:relative;padding:1.6rem 1.5rem;text-align:center;box-shadow:none}
+.content__entry .resume-cv-card h3{margin:0;width:100%;text-align:center}
+.resume-cv-card-header{justify-content:center;margin-bottom:.4rem}
+.resume-cv-card .resume-cv-btn{position:static;transform:none;border:0;padding:.3rem;box-shadow:none!important;background:none}
+.resume-cv-card .resume-cv-btn:hover{background:none;color:var(--color)!important}
+.resume-cv-card .resume-cv-btn::after{content:" →"}
+.resume-cv-card .resume-cv-btn::before{content:"";position:absolute;inset:-100vmax}
+.resume-cv-grid .resume-cv-card{overflow:hidden}
+.resume-cv-banner-container img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 80%}
+
+/* a closed section under the pointer opens a little and shows its first line */
+.fold-peek{display:block;margin:0!important;max-height:0;overflow:hidden;opacity:0;white-space:nowrap;color:#6b7580;font-size:.95em;-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent 95%);mask-image:linear-gradient(90deg,#000 45%,transparent 95%);transition:max-height .2s ease .1s,opacity .2s ease .1s}
+.post__fold:not([open]):not(.just-closed)>summary:hover>.fold-peek,.post__fold:not([open])>summary:focus-visible>.fold-peek{max-height:2em;opacity:1}
+.fold-peek--heading{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+.post__fold[open]>summary>.fold-peek{display:none}
+@media (hover:none){.post__fold:not([open])>summary>.fold-peek{max-height:2em;opacity:1}}
+.content__notebook{margin:2.4em 0 1em;padding-top:1em;border-top:2px solid #101011;font-weight:600}
+
+/* code text: the short caption saying what the code below does */
+main.post .content__entry p.codetext{margin-bottom:.4rem;color:#4a5866}
+.codetext+.wl-cell,.codetext+.code-block-wrapper{margin-top:0!important}
+
+/* outputs that are data: plain text, or a summary box per object, each with its own copy button */
+.wl-result{position:relative;padding:0 2.6rem}
+.wl-result-text{font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace!important;padding:.15rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wl-objects{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem}
+.wl-objects.is-list::before,.wl-objects.is-list::after{content:"{";font:1.6rem/1 ui-monospace,Menlo,monospace;color:#8a9199}
+.wl-objects.is-list::after{content:"}"}
+.wl-object{display:inline-flex;align-items:center;gap:.6rem;padding:.4rem .7rem .4rem .45rem;border:1px solid #e1e4e8;border-radius:6px;background:#f6f8fa;text-align:left}
+.wl-object img{margin:0!important;border:1px solid #d5dde3;image-rendering:pixelated}
+.wl-object b,.wl-object small{display:block;line-height:1.35}
+.wl-object b{font:600 13px/1.4 ui-monospace,Menlo,monospace}
+.wl-object small{font-size:12px;color:#6b7580}
+.wl-more{font-size:.85em;color:#6b7580}
+.wl-result-copy{position:absolute;top:0;right:0;width:26px;height:26px;margin:0;padding:0;border:0;border-radius:4px;background:none!important;box-shadow:none!important;transform:none!important;color:#8a9199!important;cursor:pointer;opacity:.6}
+.wl-result-copy::before{content:"";display:block;width:14px;height:14px;margin:auto;background:currentColor;-webkit-mask:var(--copy-icon) center/contain no-repeat;mask:var(--copy-icon) center/contain no-repeat}
+.wl-result{--copy-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4'%3E%3Crect x='5.5' y='5.5' width='8' height='9' rx='1.5'/%3E%3Cpath d='M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v6A1.5 1.5 0 0 0 4 10.5h.2'/%3E%3C/svg%3E")}
+.wl-result:hover>.wl-result-copy,.wl-result-copy:focus-visible{opacity:1}
+.wl-result-copy.copied{color:#2e7d32!important;opacity:1}
+.wl-result-copy.copied::before{--copy-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5'/%3E%3C/svg%3E")}
+.wl-result-copy.failed{color:#b00020!important;opacity:1}
+/* copy icon and arrow sit on the first line of code */
+main.post .code-block-wrapper .code-block-header{top:14px!important;right:14px!important}
+main.post .wl-result>.wl-result-copy{top:-4px}
+main.post .wl-cell:not(.hide-code)>.cell-arrow{top:13px}

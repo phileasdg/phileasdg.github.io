@@ -91,6 +91,7 @@ export function compilePosts() {
       ...(mergedData.thumbWidth !== undefined && { thumbWidth: Number(mergedData.thumbWidth) }),
       ...(mergedData.thumbHeight !== undefined && { thumbHeight: Number(mergedData.thumbHeight) }),
       ...(mergedData.date_modified !== undefined && { date_modified: mergedData.date_modified }),
+      ...(mergedData.notebook && { notebook: mergedData.notebook }),
       // An "updated on" date needs a first date to compare with; use the post's own.
       ...((mergedData.date_published || mergedData.date_modified) && { date_published: mergedData.date_published || mergedData.date }),
       ...(mergedData.hideFromHome !== undefined && { hideFromHome: mergedData.hideFromHome }),

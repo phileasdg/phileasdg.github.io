@@ -16,3 +16,50 @@
 .block-column { flex: 1 1 0; min-width: 0; }
 .block-wolfram__embed { width: 100%; border: 1px solid var(--lighter); border-radius: var(--border-radius); }
 @media (max-width: 37.5em) { .block-columns { flex-direction: column; } .block-column { width: 100%; } .block-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* One design for every tag and label: a thin pill (post header, cards, post footer, tag pages, playgrounds, art, CV). */
+@media screen {
+  html body :is(.content__maintag, .c-card__tags a, .content__tag li>a, .c-tag-pill, .c-tag-directory-pill, .art-card__tag, .resume__skill-tag) {
+    display:inline-flex !important; align-items:center; gap:.35rem; width:fit-content;
+    background:transparent !important; border:1px solid #dde1e6 !important; border-radius:999px !important; box-shadow:none !important; transform:none !important;
+    color:#4a5866 !important; font-family:var(--body-font) !important; font-size:.74rem !important; font-weight:400 !important; font-variation-settings:"wght" 400 !important;
+    line-height:1.5 !important; letter-spacing:0; text-transform:none !important; text-decoration:none !important; padding:.12rem .7rem !important;
+  }
+  html body :is(a.content__maintag, .c-card__tags a, .content__tag li>a, a.c-tag-pill, .c-tag-directory-pill, a.resume__skill-tag):hover {
+    color:var(--link-color, #007aa5) !important; border-color:currentColor !important;
+  }
+  html body .content__maintag { display:flex !important; margin-bottom:.6rem; }
+  html body .content__tag { display:flex; flex-wrap:wrap; gap:.4rem; padding:0; }
+  html body .content__tag li { margin:0 !important; padding:0 !important; }
+  html body :is(.c-tag-pill__count, .c-tag-directory-pill__count) { background:none !important; padding:0 !important; color:#9aa3ab !important; font-size:.85em !important; font-weight:400 !important; }
+  html body .c-tag-directory-pill { padding-right:.25rem !important; }
+  html body .c-tag-directory-pill :is(.c-tag-directory-pill__name, .c-tag-directory-pill__link) { font-size:inherit !important; font-weight:400 !important; color:inherit !important; }
+  html body .c-tag-directory-pill__graph { width:18px; height:18px; margin-left:.25rem; background:none; }
+  html body .resume__skill-tag { margin:.2rem; }
+}
+@media screen {
+  /* "View in Network": the same pill, in the link colour so it reads as an action */
+  html body .c-tag-network-link {
+    display:inline-flex !important; align-items:center; gap:.35rem; background:transparent !important; border:1px solid var(--link-color, #007aa5) !important; border-radius:999px !important; box-shadow:none !important; transform:none !important;
+    color:var(--link-color, #007aa5) !important; font-family:var(--body-font) !important; font-size:.74rem !important; font-weight:400 !important; font-variation-settings:"wght" 400 !important; line-height:1.5 !important; padding:.12rem .7rem !important; text-decoration:none !important;
+  }
+  html body .c-tag-network-link:hover { background:rgba(0,122,165,.08) !important; }
+  html body .c-tag-network-link svg { width:.9em; height:.9em; }
+}
+@media screen { html body .c-tag-header-meta { align-items:center; } }
+@media screen { html body .c-tag-header-meta .c-tag-actions { display:flex; justify-content:center; align-self:stretch; width:100%; margin:0; } }
+@media screen {
+  /* Card footer: date, then the post's tags on one line, fading out to the right */
+  html body .c-card__meta { display:flex; align-items:center; gap:.7rem; min-width:0; }
+  html body .c-card__meta time { white-space:nowrap; }
+  html body .c-card__tags { display:flex; flex:1; min-width:0; gap:.3rem; overflow:hidden; padding:2px 0;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 4rem),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 4rem),transparent); }
+  html body .c-card__tags:focus-within { -webkit-mask-image:none; mask-image:none; }
+  html body .c-card__tags a { flex:none; white-space:nowrap; }
+}
+@media screen {
+  /* Home: keep the "other platforms" line close to the navbar and the cards */
+  body.home-template .hero { margin-top:-.85rem; padding-bottom:2.15rem; }
+  body.home-template .l-masonry { margin-bottom:-2.5rem; }
+  body.home-template .hero > p:first-child { margin-top:0; }
+}

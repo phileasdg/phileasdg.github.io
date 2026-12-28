@@ -39,7 +39,7 @@ const SourceControl = createClass({
     if (!this.host) return;
     if (!this.visual || this.visualHost !== this.host) {
       this.visualHost = this.host;
-      this.visual = createVisualEditor({ host: this.host, render: (t) => local(parseMarkdown(t)), onChange: (v) => this.props.onChange(v) });
+      this.visual = createVisualEditor({ host: this.host, render: (t) => local(parseMarkdown(t)), onChange: (v) => this.props.onChange(v), pickOutput: (use) => { this.useOutput = use; this.picture('output'); } });
       this.visual.load(this.props.value || '');
     } else if ((this.props.value || '') !== this.visual.value) this.visual.load(this.props.value || '');
   },
@@ -51,6 +51,7 @@ const SourceControl = createClass({
     this.props.onRemoveInsertedMedia(this.mediaId);
     const paths = typeof picked === 'string' ? [picked] : picked.toJS ? picked.toJS() : picked;
     const kind = this.pending;
+    if (kind === 'output') { this.useOutput(paths.map((p) => `![](../../${enc(mediaPath(p))})`).join('\n\n')); return; }
     const text = paths.map((p) => {
       const src = `../../${enc(mediaPath(p))}`;
       return kind === 'figure'
@@ -115,13 +116,13 @@ const SourceControl = createClass({
     }, h('option', { value: '', disabled: true }, title), items.map(([label], i) => h('option', { key: label, value: i }, label)));
     const block = (before, after) => () => this.insert(before, after);
     const style = visual
-      ? [['Paragraph', () => this.visual.setType('p')], ['Heading', () => this.visual.setType('h2')], ['Subheading', () => this.visual.setType('h3')], ['Bulleted list', () => this.visual.setType('ul')]]
-      : [['Heading', block('\n## ', '')], ['Subheading', block('\n### ', '')]];
+      ? [['Paragraph', () => this.visual.setType('p')], ['Code text', () => this.visual.setType('codetext')], ['Heading', () => this.visual.setType('h2')], ['Subheading', () => this.visual.setType('h3')], ['Bulleted list', () => this.visual.setType('ul')]]
+      : [['Code text', block('', ' {codetext}')], ['Heading', block('\n## ', '')], ['Subheading', block('\n### ', '')]];
     const inserts = [
       visual && ['New paragraph', () => this.visual.paragraph()],
       ['Picture', () => this.picture('markdown')],
       ['Picture with caption', () => this.picture('figure')],
-      !html && ['Wolfram code', block('\n```wl\n', '\n```\n')],
+      !html && ['Wolfram code cell', block('\n:::cell\n```wolfram\n', '\n```\n:::\n')],
       ['Wolfram Cloud notebook', block('\n<iframe src="https://www.wolframcloud.com/obj/', '?_embed=iframe" width="100%" height="600" loading="lazy"></iframe>\n')],
       ...(editor.snippets || []).map((s) => [s.label, block(s.before || '', s.after || '')]),
     ].filter(Boolean);

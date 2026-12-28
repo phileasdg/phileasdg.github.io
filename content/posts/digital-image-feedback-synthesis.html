@@ -7,9 +7,11 @@
 <p>Video feedback is a unique visual phenomenon that occurs when a video camera is pointed at a monitor displaying the camera's own output. This creates a feedback loop, resulting in a pattern of video distortion and abstraction. By following José's diagram, we will be able to create a Mathematica function that can simulate this phenomenon and produce really cool video feedback patterns. Let's begin.</p>
 <h2>Understanding the process</h2>
 <p>José's diagram allows us to break the feedback synthesis into discrete steps for each recursion. These are:</p>
-<p>1. Preprocessing the input image by equalizing its histogram and optionally shifting the image hue.
-2. Make three copies of the preprocessed input, and process them according to three different processes. The first process applies contrast, brightness, sharpening, rotating, and resizing adjustments to the copy. The second applies two blurring adjustments to the copy. Lastly, the third applies contrast, brightness, erosion, and blur to the copy.
-3. Blend the processed copies</p>
+<ol>
+<li>Preprocessing the input image by equalizing its histogram and optionally shifting the image hue.</li>
+<li>Make three copies of the preprocessed input, and process them according to three different processes. The first process applies contrast, brightness, sharpening, rotating, and resizing adjustments to the copy. The second applies two blurring adjustments to the copy. Lastly, the third applies contrast, brightness, erosion, and blur to the copy.</li>
+<li>Blend the processed copies</li>
+</ol>
 <h2>Implementation</h2>
 <p>Let's see what this looks like in practice! First, let's define an input image:</p>
 <figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-08-at-22.01.52.png" alt="Screenshot 2022 12 08 at 22.01.52" width="214" height="115" srcset="../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-08-at-22.01.52-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-08-at-22.01.52-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-08-at-22.01.52-md.png 768w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-08-at-22.01.52-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>

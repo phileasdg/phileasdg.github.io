@@ -158,6 +158,7 @@ Plotting the ESA land cover for these cities yields important morphological visu
 <figure class="gallery__item"><a href="https://phileasdg.github.io/media/posts/mapping-global-land-cover-with-european-space-agency-data/gallery/San-Jose.png" data-size="720x718">![](https://phileasdg.github.io/media/posts/mapping-global-land-cover-with-european-space-agency-data/gallery/San-Jose-thumbnail.png =720x718)</a></figure>
 <figure class="gallery__item"><a href="https://phileasdg.github.io/media/posts/mapping-global-land-cover-with-european-space-agency-data/gallery/Seattle.png" data-size="531x864">![](https://phileasdg.github.io/media/posts/mapping-global-land-cover-with-european-space-agency-data/gallery/Seattle-thumbnail.png =531x864)</a></figure>
 <figure class="gallery__item"><a href="https://phileasdg.github.io/media/posts/mapping-global-land-cover-with-european-space-agency-data/gallery/Washington.png" data-size="666x864">![](https://phileasdg.github.io/media/posts/mapping-global-land-cover-with-european-space-agency-data/gallery/Washington-thumbnail.png =666x864)</a></figure>
+</div></div>
 
 ## Land cover around US National Parks
 
@@ -241,6 +242,7 @@ Applying this workflow again to US National Parks, there are important contrasts
 <figure class="gallery__item"><a href="https://phileasdg.github.io/media/posts/mapping-global-land-cover-with-european-space-agency-data/gallery/Yellowstone-National-Park.png" data-size="720x769">![](https://phileasdg.github.io/media/posts/mapping-global-land-cover-with-european-space-agency-data/gallery/Yellowstone-National-Park-thumbnail.png =720x769)</a></figure>
 <figure class="gallery__item"><a href="https://phileasdg.github.io/media/posts/mapping-global-land-cover-with-european-space-agency-data/gallery/Yosemite-National-Park.png" data-size="720x752">![](https://phileasdg.github.io/media/posts/mapping-global-land-cover-with-european-space-agency-data/gallery/Yosemite-National-Park-thumbnail.png =720x752)</a></figure>
 <figure class="gallery__item"><a href="https://phileasdg.github.io/media/posts/mapping-global-land-cover-with-european-space-agency-data/gallery/Zion-National-Park.png" data-size="671x864">![](https://phileasdg.github.io/media/posts/mapping-global-land-cover-with-european-space-agency-data/gallery/Zion-National-Park-thumbnail.png =671x864)</a></figure>
+</div></div>
 
 ## Connecting to NASA remote sensing services
 

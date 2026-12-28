@@ -8,12 +8,13 @@
   "body_font": "source-sans",
   "heading_font": "source-serif",
   "page_width": "66rem",
-  "text_width": "62ch",
+  "text_width": "39rem",
   "corner_radius": "8px",
   "custom_css": "",
   "logo_font": "source-serif",
   "heading_weight": "600",
   "name_weight": "400",
   "header_line": true,
-  "card_style": "outline"
+  "card_style": "outline",
+  "article_text_size": "1em"
 }

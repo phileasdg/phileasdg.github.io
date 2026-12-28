@@ -5,6 +5,17 @@ function processWolframCode(rawCode) {
   let code = rawCode;
   const widgets = [];
   
+  // 0. Regions marked as iconized in the notebook: (*iconize:Label*) ... (*/iconize*)
+  code = code.replace(/\(\*iconize:([^*]+)\*\)([\s\S]*?)\(\*\/iconize\*\)/g, (match, label, content) => {
+    const id = `__WIDGET_ICON_${widgets.length}__`;
+    const safe = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    widgets.push({
+      id,
+      html: `<span class="wl-assoc-container"><span class="wl-assoc-pill" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">${safe(label)}[\u2026]</span><span class="wl-assoc-divider"></span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">${safe(content)}</span><span class="wl-assoc-text" style="display: none !important;">${safe(content)}</span></span>`
+    });
+    return id;
+  });
+
   // 1. Entities
   code = code.replace(/Entity\s*\[\s*"([^"]+)"\s*,\s*"([^"]+)"\s*\]/g, (match, type, name) => {
     const id = `__WIDGET_ENTITY_${widgets.length}__`;
@@ -106,6 +117,26 @@ function processWolframCode(rawCode) {
   return code;
 }
 
+
+// An output that is data, not a picture: "```wolfram-output [file]" shows text, and
+// "```wolfram-objects file [list]" shows one summary box per line ("Head | detail | detail | thumbnail").
+// The copy button fetches the file, which holds the whole expression; without a file it copies the text.
+function renderResult(lang, file, flag, lines) {
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  let body;
+  if (lang === 'wolfram-objects') {
+    const boxes = lines.filter((l) => l.trim()).map((l) => {
+      const parts = l.split('|').map((p) => p.trim());
+      if (parts.length < 2) return `<span class="wl-more">\u2026 ${esc(parts[0])}</span>`;
+      const thumb = /\.(png|jpg|gif|webp)$/i.test(parts[parts.length - 1]) ? parts.pop() : '';
+      return `<span class="wl-object">${thumb ? `<img src="${esc(thumb)}" alt="" width="40" height="40" loading="lazy">` : ''}<span><b>${esc(parts[0])}</b>${parts.slice(1).map((p) => `<small>${esc(p)}</small>`).join('')}</span></span>`;
+    }).join('');
+    body = `<div class="wl-objects${flag === 'list' ? ' is-list' : ''}">${boxes}</div>`;
+  } else {
+    body = `<div class="wl-result-text">${esc(lines.join('\n'))}</div>`;
+  }
+  return `<div class="wl-result">${body}<button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code"${file ? ` data-copy-src="${esc(file)}"` : ''}></button></div>`;
+}
 
 // Helper to split cells by pipe, ignoring escaped pipes
 export function splitCells(row) {
@@ -233,20 +264,34 @@ export function parseMarkdown(md) {
   let html = md.replace(/\r\n/g, '\n');
 
   const lines = html.split('\n');
+  // In a post with Wolfram code every section folds, as in a notebook
+  const foldAll = lines.some(l => /^\s*```(wl|wolfram|mathematica)/.test(l));
   let inList = false;
   let inCodeBlock = false;
   let codeBlockLines = [];
   let unescapedCodeBlockLines = [];
   let codeBlockLang = '';
+  let cell = null; // inside a :::cell block: { output: false }
   let inTable = false;
   let tableHeaders = [];
   let tableAlignments = [];
   let tableRows = [];
   let result = [];
   let paragraphLines = [];
+  // Sections marked {open} or {closed} fold like notebook cell groups
+  const folds = [];
+  function closeFolds(level) {
+    while (folds.length && folds[folds.length - 1] >= level) {
+      result.push('</details>');
+      folds.pop();
+    }
+  }
   function flushParagraph() {
     if (paragraphLines.length > 0) {
-      result.push(`<p>${paragraphLines.join('\n')}</p>`);
+      // "{codetext}" marks a code caption, like a notebook's Code Text style
+      const text = paragraphLines.join('\n');
+      const isCodeText = /\s*\{codetext\}$/.test(text);
+      result.push(isCodeText ? `<p class="codetext">${text.replace(/\s*\{codetext\}$/, '')}</p>` : `<p>${text}</p>`);
       paragraphLines = [];
     }
   }
@@ -254,16 +299,44 @@ export function parseMarkdown(md) {
   for (let i = 0; i < lines.length; i++) {
     let line = lines[i];
 
+    // A code cell: ":::cell [init] [hide=input|output]", the code, then its output, then ":::"
+    const opening = !inCodeBlock && line.trim().match(/^:::cell\b(.*)$/);
+    if (opening) {
+      flushParagraph();
+      const hide = /hide=(input|output)/.exec(opening[1]);
+      cell = { output: false };
+      result.push(`<div class="wl-cell${/\binit\b/.test(opening[1]) ? ' is-init' : ''}" data-hide="${hide ? hide[1] : 'none'}">`);
+      continue;
+    }
+    if (!inCodeBlock && cell && line.trim() === ':::') {
+      flushParagraph();
+      if (cell.output) result.push('</div>');
+      result.push('</div>');
+      cell = null;
+      continue;
+    }
+
     // Check for code blocks
     if (line.trim().startsWith('```')) {
       flushParagraph();
-      if (inCodeBlock) {
+      if (inCodeBlock && /^wolfram-(output|objects)\b/.test(codeBlockLang)) {
+        const [lang, file, flag] = codeBlockLang.split(/\s+/);
+        if (cell && !cell.output) { // a data output is a cell's output like any picture
+          result.push('<div class="wl-out">');
+          cell.output = true;
+        }
+        result.push(renderResult(lang, file, flag, unescapedCodeBlockLines));
+        inCodeBlock = false;
+        codeBlockLines = [];
+        unescapedCodeBlockLines = [];
+      } else if (inCodeBlock) {
         let rawCode = unescapedCodeBlockLines.join('\n');
+        rawCode = rawCode.replace(/\(\*iconize:[^*]+\*\)|\(\*\/iconize\*\)/g, '');
         const rawCodeStr = rawCode.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
         
         let innerHtml = codeBlockLines.join('\n');
         if (codeBlockLang === 'wl' || codeBlockLang === 'wolfram') {
-           innerHtml = processWolframCode(rawCode);
+           innerHtml = processWolframCode(unescapedCodeBlockLines.join('\n'));
         }
         
         result.push(`<pre><code class="language-${codeBlockLang}" data-raw-code="${rawCodeStr}">${innerHtml}</code></pre>`);
@@ -317,6 +390,30 @@ export function parseMarkdown(md) {
         i++; // skip the separator row
         continue;
       }
+    }
+
+    // A heading closes any folded section at its level or below
+    const heading = line.trim().match(/^(?:(#{1,6})\s+|<h([1-6])\b)/i);
+    if (heading) {
+      const level = heading[1] ? heading[1].length : Number(heading[2]);
+      flushParagraph();
+      if (inList) {
+        result.push(`</${inList}>`);
+        inList = false;
+      }
+      closeFolds(level);
+      const fold = line.trim().match(/^#{2,4}\s+(.*?)(?:\s*\{(open|closed)\})?$/);
+      if (fold && (fold[2] || foldAll)) {
+        result.push(`<details class="post__fold post__fold--${level}"${fold[2] === 'closed' ? '' : ' open'}><summary><span class="fold-handle" title="Open or close this section"></span><h${level}>${parseInlineMarkdown(fold[1])}</h${level}></summary>`);
+        folds.push(level);
+        continue;
+      }
+    }
+
+    // Whatever follows the code inside a cell is its output
+    if (cell && !cell.output && line.trim()) {
+      result.push('<div class="wl-out">');
+      cell.output = true;
     }
 
     // Process inline markdown for non-code block lines
@@ -418,16 +515,24 @@ export function parseMarkdown(md) {
 
     // Check if line is list item
     const listMatch = processedLine.match(/^[\-\*\+]\s+(.*)$/);
-    if (listMatch) {
+    const numberMatch = processedLine.match(/^(\d{1,2})\.\s+(.*)$/);
+    if (listMatch || numberMatch) {
       flushParagraph();
-      if (!inList) {
-        result.push('<ul>');
-        inList = true;
+      const tag = numberMatch ? 'ol' : 'ul';
+      if (inList && inList !== tag) {
+        result.push(`</${inList}>`);
+        inList = false;
       }
-      result.push(`<li>${listMatch[1]}</li>`);
+      if (!inList) {
+        // a list interrupted by a blank line or a picture carries on from its own number
+        const start = numberMatch && numberMatch[1] !== '1' ? ` start="${numberMatch[1]}"` : '';
+        result.push(`<${tag}${start}>`);
+        inList = tag;
+      }
+      result.push(`<li>${numberMatch ? numberMatch[2] : listMatch[1]}</li>`);
     } else {
       if (inList) {
-        result.push('</ul>');
+        result.push(`</${inList}>`);
         inList = false;
       }
 
@@ -456,7 +561,7 @@ export function parseMarkdown(md) {
   flushParagraph();
 
   if (inList) {
-    result.push('</ul>');
+    result.push(`</${inList}>`);
   }
   if (inTable) {
     result.push(renderTableHTML(tableHeaders, tableAlignments, tableRows));
@@ -466,5 +571,7 @@ export function parseMarkdown(md) {
     result.push(`<pre><code class="language-${codeBlockLang}" data-raw-code="${rawCodeStr}">${codeBlockLines.join('\n')}</code></pre>`);
   }
 
+  if (cell) result.push(cell.output ? '</div></div>' : '</div>'); // a cell left open
+  closeFolds(1);
   return result.join('\n');
 }

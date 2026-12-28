@@ -88,7 +88,7 @@ Let’s construct and visualise these graphs.
 ```wl
 In[]:= globalImportRelationships = Graph[Normal[Dataset[internationalCommerceData][All, Keys][Keys]], 
     Flatten[FromTabular[ConstructColumns[internationalCommerceData, 
-       &quot;Edges&quot; -> (Thread[#Entity -> #ImportPartners] &)], &quot;Matrix&quot;]], ImageSize -> Small]
+       "Edges" -> (Thread[#Entity -> #ImportPartners] &)], "Matrix"]], ImageSize -> Small]
 ```
 
 ![](https://phileasdg.github.io/media/posts/trading-places-a-network-analysis-of-global-commerce/1m3tks5pkbkxu.png =360x305)
@@ -99,7 +99,7 @@ In[]:= globalImportRelationships = Graph[Normal[Dataset[internationalCommerceDat
 In[]:= globalExportRelationships = Graph[
     Normal[Dataset[internationalCommerceData][All, Keys][Keys]], 
     Flatten[FromTabular[ConstructColumns[internationalCommerceData, 
-       &quot;Edges&quot; -> (Thread[#Entity -> #ExportPartners] &)], &quot;Matrix&quot;]], ImageSize -> Small]
+       "Edges" -> (Thread[#Entity -> #ExportPartners] &)], "Matrix"]], ImageSize -> Small]
 ```
 
 ![](https://phileasdg.github.io/media/posts/trading-places-a-network-analysis-of-global-commerce/1g9a5cg22b41i.png =360x367)
@@ -112,14 +112,14 @@ These networks are quite tangled, so it will help to represent them geographical
 In[]:= Row[Rasterize[#, ImageSize -> Large, RasterSize -> 1500] & /@ {
      GeoGraphPlot[globalImportRelationships, 
       EdgeStyle -> Thin, VertexSize -> Small, 
-      GeoProjection -> &quot;LambertAzimuthal&quot;, ImageSize -> 600, PlotRangePadding -> .1, 
-      PlotLabel -> Style[&quot;Global Major Import Partner Network&quot;, 15], 
-      GeoBackground -> {&quot;Coastlines&quot;, {&quot;Land&quot; -> White}}], 
+      GeoProjection -> "LambertAzimuthal", ImageSize -> 600, PlotRangePadding -> .1, 
+      PlotLabel -> Style["Global Major Import Partner Network", 15], 
+      GeoBackground -> {"Coastlines", {"Land" -> White}}], 
      GeoGraphPlot[globalExportRelationships, 
       EdgeStyle -> Thin, VertexSize -> Small, 
-      GeoProjection -> &quot;LambertAzimuthal&quot;, ImageSize -> 600, PlotRangePadding -> .1, 
-      PlotLabel -> Style[&quot;Global Major Export Partner Network&quot;, 15], 
-      GeoBackground -> {&quot;Coastlines&quot;, {&quot;Land&quot; -> White}}] 
+      GeoProjection -> "LambertAzimuthal", ImageSize -> 600, PlotRangePadding -> .1, 
+      PlotLabel -> Style["Global Major Export Partner Network", 15], 
+      GeoBackground -> {"Coastlines", {"Land" -> White}}] 
     }]
 ```
 
@@ -169,11 +169,11 @@ Betweenness centrality measures the extent to which a country acts as an interme
 
 ```wl
 In[]:= Module[{g = globalImportRelationships}, 
-   g = Graph[g, VertexCoordinates -> Map[First[GeoGridPosition[#, &quot;WinkelTripel&quot;]] &, VertexList[g]]]; 
+   g = Graph[g, VertexCoordinates -> Map[First[GeoGridPosition[#, "WinkelTripel"]] &, VertexList[g]]]; 
    GeoBubbleChart[Thread[VertexList[g] -> BetweennessCentrality[g]], 
-    GeoProjection -> &quot;WinkelTripel&quot;, 
-    PlotLabel -> Style[&quot;Global Trade Import Vertex Betweenness-Centrality&quot;, 14], 
-    GeoBackground -> {&quot;Coastlines&quot;, {&quot;Land&quot; -> White}}] 
+    GeoProjection -> "WinkelTripel", 
+    PlotLabel -> Style["Global Trade Import Vertex Betweenness-Centrality", 14], 
+    GeoBackground -> {"Coastlines", {"Land" -> White}}] 
   ]
 ```
 
@@ -183,11 +183,11 @@ In[]:= Module[{g = globalImportRelationships},
 
 ```wl
 In[]:= Module[{g = globalExportRelationships}, 
-   g = Graph[g, VertexCoordinates -> Map[First[GeoGridPosition[#, &quot;WinkelTripel&quot;]] &, VertexList[g]]]; 
+   g = Graph[g, VertexCoordinates -> Map[First[GeoGridPosition[#, "WinkelTripel"]] &, VertexList[g]]]; 
    GeoBubbleChart[Thread[VertexList[g] -> BetweennessCentrality[g]], 
-    GeoProjection -> &quot;WinkelTripel&quot;, 
-    PlotLabel -> Style[&quot;Global Trade Export Vertex Betweenness-Centrality&quot;, 14], 
-    GeoBackground -> {&quot;Coastlines&quot;, {&quot;Land&quot; -> White}}] 
+    GeoProjection -> "WinkelTripel", 
+    PlotLabel -> Style["Global Trade Export Vertex Betweenness-Centrality", 14], 
+    GeoBackground -> {"Coastlines", {"Land" -> White}}] 
   ]
 ```
 
@@ -222,15 +222,15 @@ Once again, let’s plot these networks geographically:
 ```wl
 In[]:= Row[Rasterize[#, ImageSize -> Large, RasterSize -> 1500] & /@ {
      GeoGraphValuePlot[globalWeightedImportRelationships, 
-      GeoProjection -> &quot;LambertAzimuthal&quot;, ImageSize -> 500, ColorFunction -> &quot;Aquamarine&quot;, 
+      GeoProjection -> "LambertAzimuthal", ImageSize -> 500, ColorFunction -> "Aquamarine", 
       EdgeValueRange -> {0, 1}, EdgeValueSizes -> 1/100, PlotRangePadding -> .1, VertexSize -> 5, 
-      PlotLegends -> Automatic, MinPointSeparation -> None, PlotLabel -> Style[&quot;Global Weighted Major Import Partner Network&quot;, 15], 
-      GeoBackground -> {&quot;Coastlines&quot;, {&quot;Land&quot; -> White}}], 
+      PlotLegends -> Automatic, MinPointSeparation -> None, PlotLabel -> Style["Global Weighted Major Import Partner Network", 15], 
+      GeoBackground -> {"Coastlines", {"Land" -> White}}], 
      GeoGraphValuePlot[globalWeightedExportRelationships, 
-      GeoProjection -> &quot;LambertAzimuthal&quot;, ImageSize -> 500, ColorFunction -> &quot;Aquamarine&quot;, 
+      GeoProjection -> "LambertAzimuthal", ImageSize -> 500, ColorFunction -> "Aquamarine", 
       EdgeValueRange -> {0, 1}, EdgeValueSizes -> 1/100, PlotRangePadding -> .1, VertexSize -> 5, 
-      PlotLegends -> Automatic, MinPointSeparation -> None, PlotLabel -> Style[&quot;Global Weighted Major Export Partner Network&quot;, 15], 
-      GeoBackground -> {&quot;Coastlines&quot;, {&quot;Land&quot; -> White}}] 
+      PlotLegends -> Automatic, MinPointSeparation -> None, PlotLabel -> Style["Global Weighted Major Export Partner Network", 15], 
+      GeoBackground -> {"Coastlines", {"Land" -> White}}] 
     }]
 ```
 
@@ -261,8 +261,8 @@ In[]:= Module[{
        ListPlot[KeyValueMap[Callout[#2, #1] &, Merge[{
           (*x axis values*) KeySort[FilterRules[threadEm[importEdges, importWeights], commonEdges]], 
           (*y axis values*) KeySort[FilterRules[threadEm[exportEdges, exportWeights], commonEdges]]}, 
-          First[List[#]] &]], PlotRange -> Full], ImageSize -> Large], Map[Text, {&quot;Import network edge weight (fraction of total imports to country A coming from country B)&quot;, &quot;Export network edge weight (fraction of total exports of country A going to country B)&quot;}], {Bottom, Left}, RotateLabel -> True], 
-     Text[Style[&quot;Scatterplot of Major Import and Export Relationship Weights in Global Commerce&quot;, 15]], Top] 
+          First[List[#]] &]], PlotRange -> Full], ImageSize -> Large], Map[Text, {"Import network edge weight (fraction of total imports to country A coming from country B)", "Export network edge weight (fraction of total exports of country A going to country B)"}], {Bottom, Left}, RotateLabel -> True], 
+     Text[Style["Scatterplot of Major Import and Export Relationship Weights in Global Commerce", 15]], Top] 
    ] // Rasterize[#, ImageSize -> Large, RasterSize -> 1500] &
 ```
 
@@ -286,7 +286,7 @@ In[]:= With[{
      importWeights = AnnotationValue[globalWeightedImportRelationships, EdgeWeight], 
      exportEdges = EdgeList[globalWeightedExportRelationships], 
      exportWeights = AnnotationValue[globalWeightedExportRelationships, EdgeWeight]}, 
-    ReverseSort[Map[Subtract @@ Values[#] &, GroupBy[FilterRules[Join[Thread[exportEdges -> exportWeights], Thread[importEdges -> importWeights]], Intersection[importEdges, exportEdges]], First]]] // Labeled[Histogram[#, PlotRange -> Full, PlotLabel -> Style[&quot;Distribution of Trade Dependency Asymmetries in Global Commerce&quot;, 14]], Text /@ {&quot;Export dependency minus import dependency&quot;, &quot;Frequency&quot;}, {Bottom, Left}, RotateLabel -> True] & 
+    ReverseSort[Map[Subtract @@ Values[#] &, GroupBy[FilterRules[Join[Thread[exportEdges -> exportWeights], Thread[importEdges -> importWeights]], Intersection[importEdges, exportEdges]], First]]] // Labeled[Histogram[#, PlotRange -> Full, PlotLabel -> Style["Distribution of Trade Dependency Asymmetries in Global Commerce", 14]], Text /@ {"Export dependency minus import dependency", "Frequency"}, {Bottom, Left}, RotateLabel -> True] & 
    ] // Rasterize[#, ImageSize -> Large, RasterSize -> 1500] &
 ```
 
@@ -305,7 +305,7 @@ In[]:= With[{
      Labeled[#1, Text[Style[#2, 14]], Top] & @@@ Thread[{
         ReverseSort[Map[Subtract @@ Values[#] &, GroupBy[FilterRules[Join[Thread[exportEdges -> exportWeights], Thread[importEdges -> importWeights]] 
              , Intersection[importEdges, exportEdges]], First]]] // Map[Dataset, {Take[#, 10], Take[#, -10]}] &, 
-        {&quot;Top 10 Relationships Where Countries Are Most Dependent on Partners as Export Markets&quot;, &quot;Top 10 Relationships Where Countries Are Most Dependent on Partners as Import Sources&quot;} 
+        {"Top 10 Relationships Where Countries Are Most Dependent on Partners as Export Markets", "Top 10 Relationships Where Countries Are Most Dependent on Partners as Import Sources"} 
        }] 
     ] // Reverse // Row[#, Spacer[10]] &
 ```

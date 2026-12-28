@@ -80,3 +80,12 @@ body[data-view="write"] .src-text{height:75vh}
 /* Writing a post or page: just the title and the text */
 body[data-view="write"]:is([data-collection="posts"],[data-collection="pages"]) [class*="-ControlPaneContainer"]:has(.src-head)>[class*="-ControlContainer"]:not(:first-of-type):not(:has(.src-head)){display:none}
 body[data-view="write"]:is([data-collection="posts"],[data-collection="pages"]) [class*="-ControlContainer"]:has(.src-head)::before{content:"Tags, date and other settings are in Side by side.";display:block;margin-bottom:8px;font-size:12px;color:#8a9099}
+
+/* code cells */
+.vis-cell{border:1px solid #d3dbe6;border-radius:8px;padding:10px 12px}
+.vis-cell-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:8px;font-size:13px}
+.vis-cell-head button{margin-left:auto}
+.vis-cell-field{display:block;font:600 12px/1.6 -apple-system,BlinkMacSystemFont,sans-serif;color:#667}
+.vis-cell .vis-look{margin-top:8px}
+.vis-block .vis-text.codetext{color:#4a5866}
+.vis-cell .vis-look img{max-height:220px;width:auto}

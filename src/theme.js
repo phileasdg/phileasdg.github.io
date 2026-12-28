@@ -41,11 +41,12 @@ export function themeCss(t) {
   let css = `/* Generated from data/theme.json. Edit in the CMS: Site > Look. */\n:root{${vars.join(';')}}\n`;
   const name = parseInt(t.name_weight, 10);
   if (name) css += `.header .logo{font-weight:${name};font-variation-settings:"wght" ${name}}\n`;
-  if (t.header_line) css += '.header{border-bottom:1px solid #e8e8ec}\n.navbar .navbar__menu>li.active>a{box-shadow:0 2px 0 currentColor}\n';
+  if (t.header_line) css += '.header{border-bottom:1px solid #e8e8ec}\n.navbar .navbar__menu>li.active>a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.5em}\n';
   if (t.card_style === 'outline') css += 'main article.c-card{box-shadow:none!important;border:1px solid #e8e8ec}\n';
   const fetched = [...new Set([t.body_font, t.heading_font, t.logo_font])].map((f) => WEB_FONTS[f]).filter(Boolean);
   // an @import only counts if it comes before every other rule
   if (fetched.length) css = `@import url("https://fonts.googleapis.com/css2?${fetched.join('&')}&display=swap");\n${css}`;
+  if (safe(t.article_text_size)) css += `main.post[data-rendered-route^="posts/"] .content__entry{font-size:${safe(t.article_text_size)}}\n`;
   if (safe(t.background_color)) css += `body{background:${safe(t.background_color)}}\n`;
   if (t.custom_css) css += String(t.custom_css).replace(/<\//g, '<\\/') + '\n';
   return css;

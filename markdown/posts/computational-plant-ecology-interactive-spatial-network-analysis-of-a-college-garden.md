@@ -17,17 +17,11 @@ About a year ago, a student at College of the Atlantic reached out to me for adv
 
 Although her project ended up taking a different direction, the idea stuck with me. After stumbling upon the files recently I was inspired to see if I could build the representations I had made into a fully interactive map. Over the weekend, I dusted off this old notebook and got to work figuring out:
 
-1. 
+1. What interesting things can be said about the garden data?
 
-What interesting things can be said about the garden data?
+2. What kind of interactions and interfaces to the data would feel compelling to a general audience interested in the Sunken Garden.
 
-2. 
-
-What kind of interactions and interfaces to the data would feel compelling to a general audience interested in the Sunken Garden.
-
-3. 
-
-How to package and deploy this experience as a website.
+3. How to package and deploy this experience as a website.
 
 This post is a short reflection on that process, and how I used Wolfram to prototype and design the final website, which you can visit [here](https://phileasdg.github.io/coa-sunken-garden/), or read along to discover bit by bit.
 
@@ -51,7 +45,7 @@ Here’s the original map with digital labels:
 In[]:= With[
    {cf = ColorData[91], plantLabels = Normal[plantPositions]}, 
    {colors = cf /@ Range[Length[#]] &@Keys[plantLabels]}, 
-   Labeled[HighlightImage[garden, Thread[{colors, Values[plantLabels]}]],SwatchLegend[##, LegendLayout -> {&quot;Column&quot;, 2}] & @@ {colors, Keys[plantLabels]}, Right] 
+   Labeled[HighlightImage[garden, Thread[{colors, Values[plantLabels]}]],SwatchLegend[##, LegendLayout -> {"Column", 2}] & @@ {colors, Keys[plantLabels]}, Right] 
   ]
 ```
 
@@ -178,7 +172,7 @@ There are 21 cycles in the network. Each cycle is made up of a set of edges on t
 
 ```wl
 In[]:= With[{m = EdgeCycleMatrix[gardenPath]}, 
-   ArrayPlot[m, FrameTicks -> True, PlotLegends -> Automatic, ImageSize -> Medium, PlotLabel -> Text[Style[&quot;Edge cycle matrix of the garden path network:&quot;, 14]]] 
+   ArrayPlot[m, FrameTicks -> True, PlotLegends -> Automatic, ImageSize -> Medium, PlotLabel -> Text[Style["Edge cycle matrix of the garden path network:", 14]]] 
   ]
 ```
 
@@ -287,7 +281,7 @@ The dataset contains detailed information about 56 plant species in the Sunken G
 The data reveal clear patterns in plant selection. Most species are adaptable to varying light conditions:
 
 ```wl
-In[]:= Dataset[ReverseSort@KeyMap[First, Normal[Counts[Values[Dataset[ConstructColumns[plantData, &quot;sun&quot;]]]]]]]
+In[]:= Dataset[ReverseSort@KeyMap[First, Normal[Counts[Values[Dataset[ConstructColumns[plantData, "sun"]]]]]]]
 ```
 
 <table>
@@ -310,7 +304,7 @@ In[]:= Dataset[ReverseSort@KeyMap[First, Normal[Counts[Values[Dataset[ConstructC
 The tally of plant water requirements show a similar preference for adaptable species:
 
 ```wl
-In[]:= Dataset[ReverseSort@KeyMap[First, Normal[Counts[Values[Dataset[ConstructColumns[plantData, &quot;water&quot;]]]]]]]
+In[]:= Dataset[ReverseSort@KeyMap[First, Normal[Counts[Values[Dataset[ConstructColumns[plantData, "water"]]]]]]]
 ```
 
 <table>
@@ -334,8 +328,8 @@ Plant heights cluster around smaller values, with almost all species under 10 fe
 
 ```wl
 In[]:= Histogram[Flatten[Normal[Values[Dataset[ConstructColumns[plantData, {
-         &quot;height&quot; -> Function[Around[Mean[#], Mean[#] - Last[#]] &@ToExpression[
-             &quot;{&quot; <> StringReplace[#&quot;height&quot;, {&quot; to &quot; -> &quot;,&quot;, &quot; feet&quot; | &quot;foot&quot; -> &quot;&quot;}] <> &quot;}&quot;]]}]]]]], 
+         "height" -> Function[Around[Mean[#], Mean[#] - Last[#]] &@ToExpression[
+             "{" <> StringReplace[#"height", {" to " -> ",", " feet" | "foot" -> ""}] <> "}"]]}]]]]], 
    PlotRange -> Full, ChartStyle -> Lighter[StandardBlue]]
 ```
 
@@ -345,8 +339,8 @@ Spread values show a similar pattern, with most plants staying compact:
 
 ```wl
 In[]:= Histogram[Flatten[Normal[Values[Dataset[ConstructColumns[plantData, {
-         &quot;spread&quot; -> Function[Around[Mean[#], Mean[#] - Last[#]] &@ToExpression[
-             &quot;{&quot; <> StringReplace[#&quot;spread&quot;, {&quot; to &quot; -> &quot;,&quot;, &quot; feet&quot; | &quot;foot&quot; -> &quot;&quot;}] <> &quot;}&quot;]]}]]]]], 
+         "spread" -> Function[Around[Mean[#], Mean[#] - Last[#]] &@ToExpression[
+             "{" <> StringReplace[#"spread", {" to " -> ",", " feet" | "foot" -> ""}] <> "}"]]}]]]]], 
    PlotRange -> Full, ChartStyle -> Lighter[StandardBlue]]
 ```
 
@@ -356,11 +350,11 @@ Height and spread scatter plot with a LOESS fit:
 
 ```wl
 In[]:= ListFitPlot[Normal[Values[Dataset[ConstructColumns[plantData, {
-        &quot;height&quot; -> Function[Around[Mean[#], Mean[#] - Last[#]] &@ToExpression[
-            &quot;{&quot; <> StringReplace[#&quot;height&quot;, {&quot; to &quot; -> &quot;,&quot;, &quot; feet&quot; | &quot;foot&quot; -> &quot;&quot;}] <> &quot;}&quot;]], 
-        &quot;spread&quot; -> Function[Around[Mean[#], Mean[#] - Last[#]] &@ToExpression[
-            &quot;{&quot; <> StringReplace[#&quot;spread&quot;, {&quot; to &quot; -> &quot;,&quot;, &quot; feet&quot; | &quot;foot&quot; -> &quot;&quot;}] <> &quot;}&quot;]]}]]]], 
-   PlotRange -> Full, PlotFit -> &quot;Local&quot;, PlotFitElements -> &quot;BandCurves&quot;]
+        "height" -> Function[Around[Mean[#], Mean[#] - Last[#]] &@ToExpression[
+            "{" <> StringReplace[#"height", {" to " -> ",", " feet" | "foot" -> ""}] <> "}"]], 
+        "spread" -> Function[Around[Mean[#], Mean[#] - Last[#]] &@ToExpression[
+            "{" <> StringReplace[#"spread", {" to " -> ",", " feet" | "foot" -> ""}] <> "}"]]}]]]], 
+   PlotRange -> Full, PlotFit -> "Local", PlotFitElements -> "BandCurves"]
 ```
 
 ![](https://phileasdg.github.io/media/posts/computational-plant-ecology-interactive-spatial-network-analysis-of-a-college-garden/0ifdxwc5akzzx.png =720x458)

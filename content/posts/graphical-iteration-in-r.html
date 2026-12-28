@@ -3,11 +3,13 @@
 <figure class="post__image"><figure class="post__image post__image--center"><img src="../../media/posts/graphical-iteration-in-r/graphical_iteration.png" alt="graphical iteration illustration " width="720" height="536" srcset="../../media/posts/graphical-iteration-in-r/responsive/graphical_iteration-xs.png 300w, ../../media/posts/graphical-iteration-in-r/responsive/graphical_iteration-sm.png 480w, ../../media/posts/graphical-iteration-in-r/responsive/graphical_iteration-md.png 768w, ../../media/posts/graphical-iteration-in-r/responsive/graphical_iteration-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure><figcaption>Graphical iteration illustration from https://www.mathscard.co.uk/online/numerical-methods/</figcaption></figure>
 <h2>How does graphical iteration work?</h2>
 <p><strong>A step by step guide:</strong></p>
-<p>1. Choose a function to iterate, for example, the function f(x) = x^2.
-2. Choose an initial x-value, for example, x_0 = 0.3.
-3. Trace a line perpendicular to the x<em>axis from x</em>n = x<em>0 = 0.3 in x and 0 in y to y = f(x</em>n) = x_n^2
-4. Trace a line parallel to the x<em>axis from 0.3 in x and y = f(x</em>n) = x^2 to x = f(x<em>(n+1)) = x</em>(n+1)
-5. Repeat steps 3 and 4 for following iterate values up to the desired x_n.</p>
+<ol>
+<li>Choose a function to iterate, for example, the function f(x) = x^2.</li>
+<li>Choose an initial x-value, for example, x_0 = 0.3.</li>
+<li>Trace a line perpendicular to the x<em>axis from x</em>n = x<em>0 = 0.3 in x and 0 in y to y = f(x</em>n) = x_n^2</li>
+<li>Trace a line parallel to the x<em>axis from 0.3 in x and y = f(x</em>n) = x^2 to x = f(x<em>(n+1)) = x</em>(n+1)</li>
+<li>Repeat steps 3 and 4 for following iterate values up to the desired x_n.</li>
+</ol>
 <h2>Graphical iteration in R with tidyverse</h2>
 <p>This past winter, I wrote a short program in R to produce graphical iteration plots for custom mathematical functions as a tool and fun side-project for a college course on chaos and fractals which I took at College of the Atlantic, in Bar Harbor, ME.</p>
 <p>Although I think of myself usually more as a python programmer, I find R has some great advantages when it comes to plotting thanks to the tidyverse library collection, which includes the excellent ggplot.</p>

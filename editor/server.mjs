@@ -88,6 +88,9 @@ const server = http.createServer((req, res) => {
     let rel = url.replace(/^\/admin\/media\//, '/media/');
     if (rel.startsWith('/admin/vendor/')) { base = path.join(EDITOR, 'node_modules/decap-cms/dist'); rel = rel.slice('/admin/vendor'.length); }
     else if (rel.startsWith('/admin/')) { base = path.join(EDITOR, 'admin'); rel = rel.slice('/admin'.length); }
+    // A local scratch page for trying designs. It sits outside the site folder, so it is never published.
+    if (url === '/scratch') { res.writeHead(301, { Location: '/scratch/' }); return res.end(); }
+    if (rel.startsWith('/scratch/')) { base = path.resolve(SITE, '..', 'design-tries'); rel = rel.slice('/scratch'.length); }
     let file = path.join(base, rel);
     const hidden = rel.split('/').some((p) => p.startsWith('.')) || (base === SITE && /^\/(node_modules|editor)(\/|$)/.test(rel));
     if (!hidden && (file === base || file.startsWith(base + path.sep)) && fs.existsSync(file)) {

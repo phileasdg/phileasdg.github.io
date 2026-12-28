@@ -25,10 +25,10 @@ The Delphi method is a structured communication technique originally designed as
 ```wl
 In[]:= Show[
    Graph[{0 -> 1, 1 -> 2, 1 -> 3, 1 -> 4, 2 -> 5, 3 -> 6, 4 -> 7, 5 -> 8, 6 -> 8, 7 -> 8, 8 -> 9, 9 -> 10}, 
-    VertexShape -> Thread[Range[0, 10] -> Map[diskFrame[#, 250, 30] &, {&quot;🕵&quot;, &quot;📑&quot;, &quot;👱🏼‍♀️&quot;, &quot;👩‍🎨&quot;, &quot;👷🏽‍♀️&quot;, &quot;📝&quot;, &quot;📝&quot;, &quot;📝&quot;, &quot;🕵&quot;, &quot;📑&quot;, &quot;\[Bullet]\[Bullet]\[Bullet]&quot;}]], 
-    VertexSize -> .8, GraphLayout -> {&quot;LayeredDigraphEmbedding&quot;, &quot;Orientation&quot; -> Left, &quot;RootVertex&quot; -> 0}, 
+    VertexShape -> Thread[Range[0, 10] -> Map[diskFrame[#, 250, 30] &, {"🕵", "📑", "👱🏼‍♀️", "👩‍🎨", "👷🏽‍♀️", "📝", "📝", "📝", "🕵", "📑", "\[Bullet]\[Bullet]\[Bullet]"}]], 
+    VertexSize -> .8, GraphLayout -> {"LayeredDigraphEmbedding", "Orientation" -> Left, "RootVertex" -> 0}, 
     ImageSize -> 700], 
-   Graphics[{Line[{{-3.2, 4.8}, {-3.2, 5}, {2.6, 5}, {2.6, 4.8}}], Text[Style[&quot;A single Delphi process round&quot;, 14, TextAlignment -> Left], {-2.12, 4.8}]}] 
+   Graphics[{Line[{{-3.2, 4.8}, {-3.2, 5}, {2.6, 5}, {2.6, 4.8}}], Text[Style["A single Delphi process round", 14, TextAlignment -> Left], {-2.12, 4.8}]}] 
   ]
 ```
 
@@ -52,11 +52,11 @@ Here’s a step-by-step breakdown of the Delphi method.
 
 ```wl
 In[]:= ListAnimate[Join[Join @@ Table[Join[
-       Table[delphiMethodPlot[distanceFromOrigin, True, False, &quot;Round &quot; <> ToString[i]], {distanceFromOrigin, Subdivide[0, .75, 30]}], 
-       Table[delphiMethodPlot[.75, True, False, &quot;Round &quot; <> ToString[i]],15], Table[delphiMethodPlot[.75, False, False, &quot;Round &quot; <> ToString[i]], 15], 
-       Table[delphiMethodPlot[distanceFromOrigin, False, False, &quot;Round &quot; <> ToString[i]], {distanceFromOrigin, Subdivide[.75, 0, 30]}], 
-       Table[delphiMethodPlot[0, False, False, &quot;Round &quot; <> ToString[i]],15], Table[delphiMethodPlot[0, True, False, &quot;Round &quot; <> ToString[i]], 15]], {i, 3}], 
-    Table[delphiMethodPlot[0, True, False, &quot;End: The facilitator produces a final report.&quot;], 60]], AnimationRate -> 30]
+       Table[delphiMethodPlot[distanceFromOrigin, True, False, "Round " <> ToString[i]], {distanceFromOrigin, Subdivide[0, .75, 30]}], 
+       Table[delphiMethodPlot[.75, True, False, "Round " <> ToString[i]],15], Table[delphiMethodPlot[.75, False, False, "Round " <> ToString[i]], 15], 
+       Table[delphiMethodPlot[distanceFromOrigin, False, False, "Round " <> ToString[i]], {distanceFromOrigin, Subdivide[.75, 0, 30]}], 
+       Table[delphiMethodPlot[0, False, False, "Round " <> ToString[i]],15], Table[delphiMethodPlot[0, True, False, "Round " <> ToString[i]], 15]], {i, 3}], 
+    Table[delphiMethodPlot[0, True, False, "End: The facilitator produces a final report."], 60]], AnimationRate -> 30]
 ```
 
 ![Snapshot from an animation representing the Delphi process](https://phileasdg.github.io/media/posts/delphai-structured-communication-with-llms-in-a-simulated-delphi-process/0k6j4neosl4i7.png =820x907)
@@ -158,10 +158,10 @@ Define a dataset of project prompts:
 ```wl
 In[]:= ClearAll[initialiseParticipantChat] 
   
- initialiseParticipantChat[participantData_] := ChatObject[StringTemplate[promptBank[&quot;Initial participant prompt template&quot;]][<|
-          (*Shared system prompt*) &quot;SystemPrompt&quot; -> promptBank[&quot;Shared participant prompt&quot;], 
-          (*Persona prompt:*) &quot;PersonaPrompt&quot; -> participantData[&quot;Persona Prompt&quot;], 
-          (*Prior perspectives:*) &quot;PriorPerspectives&quot; -> (If[ListQ[#1], StringRiffle[Normal[#1], &quot;\n--------------\n&quot;], #1] &@Normal[participantData[&quot;Prior Perspectives&quot;]]) 
+ initialiseParticipantChat[participantData_] := ChatObject[StringTemplate[promptBank["Initial participant prompt template"]][<|
+          (*Shared system prompt*) "SystemPrompt" -> promptBank["Shared participant prompt"], 
+          (*Persona prompt:*) "PersonaPrompt" -> participantData["Persona Prompt"], 
+          (*Prior perspectives:*) "PriorPerspectives" -> (If[ListQ[#1], StringRiffle[Normal[#1], "\n--------------\n"], #1] &@Normal[participantData["Prior Perspectives"]]) 
           |>]] /; MemberQ[{Association, Dataset}, Head[participantData]]
 ```
 
@@ -172,7 +172,7 @@ In[]:= initialiseParticipantChat[participantParameterDataset[[1]]]
 ```
 
 ```wl
-Out[]= &quot;The garden should feature a diverse range of exotic plants to make it visually appealing and unique.--------------It should be on the outskirts of town, where it&#39;s quieter and more peaceful for gardening without disturbances.--------------The primary purpose of the garden is to grow food for the community, and any surplus should be donated to local food banks.&quot;
+Out[]= "The garden should feature a diverse range of exotic plants to make it visually appealing and unique.--------------It should be on the outskirts of town, where it&#39;s quieter and more peaceful for gardening without disturbances.--------------The primary purpose of the garden is to grow food for the community, and any surplus should be donated to local food banks."
 ```
 
 ![](https://phileasdg.github.io/media/posts/delphai-structured-communication-with-llms-in-a-simulated-delphi-process/1ny77ybl4x6ee-2.png =237x86)
@@ -242,7 +242,7 @@ In[]:= (*Map[ChatEvaluate[#,constructInstructionsFromFacilitator[]]&,participant
 
 ```wl
 In[]:= ClearAll[facilitatorChat]
- facilitatorChat = ChatObject[promptBank[&quot;Initial instructions to facilitator&quot;]]
+ facilitatorChat = ChatObject[promptBank["Initial instructions to facilitator"]]
 ```
 
 ![Chat object](https://phileasdg.github.io/media/posts/delphai-structured-communication-with-llms-in-a-simulated-delphi-process/15vejcwe3gdmg.png =237x86)
@@ -251,7 +251,7 @@ In[]:= ClearAll[facilitatorChat]
 
 ```wl
 In[]:= ClearAll[latestParticipantResponses]
- latestParticipantResponses[participantChats_Dataset] := participantChats[All, Last[#[&quot;Messages&quot;]] &][Select[#&quot;Role&quot; == &quot;Assistant&quot; &], &quot;Content&quot;, Last, #&quot;Data&quot; &]
+ latestParticipantResponses[participantChats_Dataset] := participantChats[All, Last[#["Messages"]] &][Select[#"Role" == "Assistant" &], "Content", Last, #"Data" &]
 ```
 
 *Example:*
@@ -263,9 +263,9 @@ In[]:= ClearAll[latestParticipantResponses]
 ```wl
 In[]:= ClearAll[constructInstructionsToFacilitator]
  constructInstructionsToFacilitator[latestParticipantResponses_Dataset] := StringTemplate[
-        promptBank[&quot;Facilitator materials template&quot;]][<|&quot;LatestParticipantResponses&quot; -> StringRiffle[KeyValueMap[
-                   StringTemplate[&quot;Contributor: `1`\nContribution:\n`2`&quot;][##] &,
-                   Normal[latestParticipantResponses]], &quot;\n--------------\n\n&quot;]|>]
+        promptBank["Facilitator materials template"]][<|"LatestParticipantResponses" -> StringRiffle[KeyValueMap[
+                   StringTemplate["Contributor: `1`\nContribution:\n`2`"][##] &,
+                   Normal[latestParticipantResponses]], "\n--------------\n\n"]|>]
 ```
 
 *Example:*
@@ -280,8 +280,8 @@ In[]:= ClearAll[constructInstructionsToFacilitator]
 
 ```wl
 In[]:= ClearAll[latestFacilitatorResponse]
- latestFacilitatorResponse[facilitatorChat_ChatObject, defaultResponse_ : promptBank[&quot;Initial writing prompt&quot;]] := If[Length[#] == 1, 
-         defaultResponse, Last[Last[Select[#, #Role == &quot;Assistant&quot; &]][[&quot;Content&quot;]]][&quot;Data&quot;]] &@facilitatorChat[&quot;Messages&quot;]
+ latestFacilitatorResponse[facilitatorChat_ChatObject, defaultResponse_ : promptBank["Initial writing prompt"]] := If[Length[#] == 1, 
+         defaultResponse, Last[Last[Select[#, #Role == "Assistant" &]][["Content"]]]["Data"]] &@facilitatorChat["Messages"]
 ```
 
 *Example:*
@@ -314,7 +314,7 @@ In[]:= ClearAll[delphiProcessRound]
  delphiProcessRound[{round_Integer, participantChats_Dataset, facilitatorChat_ChatObject}] := {round + 1, #, ChatEvaluate[
           facilitatorChat, constructInstructionsToFacilitator[latestParticipantResponses[#](*,round+1*)]]} &@Map[
             ChatEvaluate[#, constructInstructionsFromFacilitator[
-                   {<|&quot;Round&quot; -> round, If[round == 0, &quot;Instructions&quot;, &quot;Report&quot;] -> latestFacilitatorResponse[facilitatorChat]|>}]] &, 
+                   {<|"Round" -> round, If[round == 0, "Instructions", "Report"] -> latestFacilitatorResponse[facilitatorChat]|>}]] &, 
             participantChats]
 ```
 
@@ -324,7 +324,7 @@ After the last round, the facilitator produces a final report.
 
 ```wl
 In[]:= ClearAll[delphiProcessFinalReport]
- delphiProcessFinalReport[facilitatorChat_ChatObject] := ChatEvaluate[facilitatorChat, promptBank[&quot;Final report generation prompt&quot;]]
+ delphiProcessFinalReport[facilitatorChat_ChatObject] := ChatEvaluate[facilitatorChat, promptBank["Final report generation prompt"]]
 ```
 
 *Run 1 round of a Delphi process:*
@@ -369,7 +369,7 @@ Let’s load a precomputed simulation result:
 
 ```wl
 In[]:= ClearAll[nthRoundContributions]
- nthRoundContributions[participantChats_Dataset, n_Integer?Positive] :=participantChats[All, Select[#[&quot;Messages&quot;], #Role == &quot;Assistant&quot; &][[n]][&quot;Content&quot;][[1]][&quot;Data&quot;] &]
+ nthRoundContributions[participantChats_Dataset, n_Integer?Positive] :=participantChats[All, Select[#["Messages"], #Role == "Assistant" &][[n]]["Content"][[1]]["Data"] &]
 ```
 
 *Retrieve the nth round participant contributions:*
@@ -476,11 +476,11 @@ Define a function to construct speech bubbles for the nth round contribution of 
 
 ```wl
 In[]:= ListAnimate[Join[Join @@ Table[Join[
-       Table[delphiMethodPlot[distanceFromOrigin, True, False, &quot;Round &quot; <> ToString[i]], {distanceFromOrigin, Subdivide[0, .75, 30]}], 
-       Table[delphiMethodPlot[.75, True, False, &quot;Round &quot; <> ToString[i]],15], Table[delphiMethodPlot[.75, False, False, &quot;Round &quot; <> ToString[i]], 15], 
-       Table[delphiMethodPlot[distanceFromOrigin, False, False, &quot;Round &quot; <> ToString[i]], {distanceFromOrigin, Subdivide[.75, 0, 30]}], 
-       Table[delphiMethodPlot[0, False, False, &quot;Round &quot; <> ToString[i]],15], Table[delphiMethodPlot[0, True, False, &quot;Round &quot; <> ToString[i]], 15]], {i, 3}], 
-    Table[delphiMethodPlot[0, True, False, &quot;End: The facilitator produces a final report.&quot;], 30]], AnimationRate -> 30]
+       Table[delphiMethodPlot[distanceFromOrigin, True, False, "Round " <> ToString[i]], {distanceFromOrigin, Subdivide[0, .75, 30]}], 
+       Table[delphiMethodPlot[.75, True, False, "Round " <> ToString[i]],15], Table[delphiMethodPlot[.75, False, False, "Round " <> ToString[i]], 15], 
+       Table[delphiMethodPlot[distanceFromOrigin, False, False, "Round " <> ToString[i]], {distanceFromOrigin, Subdivide[.75, 0, 30]}], 
+       Table[delphiMethodPlot[0, False, False, "Round " <> ToString[i]],15], Table[delphiMethodPlot[0, True, False, "Round " <> ToString[i]], 15]], {i, 3}], 
+    Table[delphiMethodPlot[0, True, False, "End: The facilitator produces a final report."], 30]], AnimationRate -> 30]
 ```
 
 ![](https://phileasdg.github.io/media/posts/delphai-structured-communication-with-llms-in-a-simulated-delphi-process/1jrowcy9twoa8.png =820x907)
@@ -510,7 +510,7 @@ The LLM expert participants are given the following shared instructions:
 Shared participant system prompt:
 
 ```wl
-In[]:= Framed[Text[Style[promptBank[&quot;Shared participant prompt&quot;], Italic]], RoundingRadius -> 5]
+In[]:= Framed[Text[Style[promptBank["Shared participant prompt"], Italic]], RoundingRadius -> 5]
 ```
 
 ![](https://phileasdg.github.io/media/posts/delphai-structured-communication-with-llms-in-a-simulated-delphi-process/1hq1mwjuuylfb.png =2786x289)
@@ -542,7 +542,7 @@ The participants are then assigned three randomly sampled perspectives. The samp
 Here is the dataset of the participant perspectives used in this case-study: 
 
 ```wl
-In[]:= participantParameterDataset[KeyDrop[&quot;Persona Prompt&quot;], <|#, &quot;Prior Perspectives&quot; -> Column[#&quot;Prior Perspectives&quot;]|> &]
+In[]:= participantParameterDataset[KeyDrop["Persona Prompt"], <|#, "Prior Perspectives" -> Column[#"Prior Perspectives"]|> &]
 ```
 
 <table>
@@ -596,7 +596,7 @@ The experimental justification for assigning the participant AI agents heterogen
 At the start of each round, the participants are sent instructions from the facilitator in the following form:
 
 ```wl
-In[]:= Framed[Text[Style[promptBank[&quot;Instructions from facilitator template&quot;], Italic]],RoundingRadius -> 5]
+In[]:= Framed[Text[Style[promptBank["Instructions from facilitator template"], Italic]],RoundingRadius -> 5]
 ```
 
 ![](https://phileasdg.github.io/media/posts/delphai-structured-communication-with-llms-in-a-simulated-delphi-process/0mls12ptpekcj.png =2478x563)
@@ -608,7 +608,7 @@ Each participant then responds to this prompt.
 The facilitator has the task of coordinating and directing the Delphi process. Unlike the expert participants who are given specific personas and perspectives, the facilitator is instructed to remain neutral and focus on process management. The facilitator is instructed using the following system prompt:
 
 ```wl
-In[]:= Framed[Text[Style[promptBank[&quot;Initial instructions to facilitator&quot;], Italic]], RoundingRadius -> 5]
+In[]:= Framed[Text[Style[promptBank["Initial instructions to facilitator"], Italic]], RoundingRadius -> 5]
 ```
 
 ![](https://phileasdg.github.io/media/posts/delphai-structured-communication-with-llms-in-a-simulated-delphi-process/035sfh91ajxpx.png =2452x250)
@@ -616,7 +616,7 @@ In[]:= Framed[Text[Style[promptBank[&quot;Initial instructions to facilitator&qu
 At each round, when the participants have completed their contributions, the facilitator is sent the latest list of contributions in the following template:
 
 ```wl
-In[]:= Framed[Text[Style[promptBank[&quot;Facilitator materials template&quot;], Italic]], RoundingRadius -> 5]
+In[]:= Framed[Text[Style[promptBank["Facilitator materials template"], Italic]], RoundingRadius -> 5]
 ```
 
 ![](https://phileasdg.github.io/media/posts/delphai-structured-communication-with-llms-in-a-simulated-delphi-process/06nt3vbqzfi37.png =2741x563)
@@ -647,7 +647,7 @@ In[]:= threeRoundDelphiProcessData = MapAt[delphiProcessFinalReport, Nest[delphi
 The result looks like this:
 
 ```wl
-In[]:= Dataset[AssociationThread[{&quot;Round Count&quot;, &quot;Participant Chats&quot;, &quot;Facilitator Chat&quot;}, threeRoundDelphiProcessData]]
+In[]:= Dataset[AssociationThread[{"Round Count", "Participant Chats", "Facilitator Chat"}, threeRoundDelphiProcessData]]
 ```
 
 ![](https://phileasdg.github.io/media/posts/delphai-structured-communication-with-llms-in-a-simulated-delphi-process/11da8zqwcppmx.png =1359x1023)
@@ -658,8 +658,8 @@ To make a speech bubble of the nth round response from a participant, we might w
 
 ```wl
 In[]:= First[nthRoundContributionSpeechBubbles[threeRoundDelphiProcessData[[2]], 2, 
-    &quot;Landscape architect&quot;, 
-    &quot;SnippetForm&quot; -> True, &quot;SnippetLength&quot; -> 10]]
+    "Landscape architect", 
+    "SnippetForm" -> True, "SnippetLength" -> 10]]
 ```
 
 ![](https://phileasdg.github.io/media/posts/delphai-structured-communication-with-llms-in-a-simulated-delphi-process/13qyjo9rab6t5.png =1244x632)
@@ -668,7 +668,7 @@ Likewise, to make a speech bubble for the nth round report, we might say:
 
 ```wl
 In[]:= nthRoundReportSpeechBubble[Last[threeRoundDelphiProcessData], 1, 
-   &quot;SnippetForm&quot; -> True, &quot;SnippetLength&quot; -> 10]
+   "SnippetForm" -> True, "SnippetLength" -> 10]
 ```
 
 ![](https://phileasdg.github.io/media/posts/delphai-structured-communication-with-llms-in-a-simulated-delphi-process/0g9j5mu9p8p5g.png =1178x620)

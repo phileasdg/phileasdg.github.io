@@ -292,6 +292,82 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
 
+  // A Wolfram cell: code and output in one frame. The writer chooses which part starts hidden;
+  // the arrow in the margin shows or hides that part (the code, when neither starts hidden).
+  const makeCell = (wrapper) => {
+    let cell = wrapper.parentElement;
+    if (!cell.classList.contains('wl-cell')) {
+      cell = document.createElement('div');
+      cell.className = 'wl-cell';
+      wrapper.parentNode.insertBefore(cell, wrapper);
+      cell.appendChild(wrapper);
+      return;
+    }
+    if (!cell.querySelector(':scope > .wl-out')) return; // nothing to show in place of the code
+    cell.classList.add('has-output');
+    const part = cell.dataset.hide === 'output' ? 'output' : 'code';
+    const arrow = document.createElement('button');
+    arrow.type = 'button';
+    arrow.className = 'cell-arrow';
+    const set = (hidden) => {
+      cell.classList.toggle(`hide-${part}`, hidden);
+      const label = `${hidden ? 'Show' : 'Hide'} the ${part}`;
+      arrow.title = label;
+      arrow.setAttribute('aria-label', label);
+      arrow.setAttribute('aria-expanded', String(!hidden));
+    };
+    arrow.addEventListener('click', () => set(!cell.classList.contains(`hide-${part}`)));
+    set(cell.dataset.hide === 'input' || cell.dataset.hide === 'output');
+    cell.prepend(arrow);
+  };
+
+  // A closed section shows a fading first line of what is in it while the pointer is over it:
+  // its own first line, or the title of its first subsection when that comes first
+  const addPeeks = (root) => {
+    root.querySelectorAll('.post__fold').forEach((fold) => {
+      const summary = fold.querySelector(':scope > summary');
+      if (summary.querySelector('.fold-peek')) return;
+      let first = null;
+      let isHeading = false;
+      for (const el of [...fold.children].slice(1)) {
+        isHeading = el.matches('.post__fold');
+        const found = isHeading ? el.querySelector(':scope > summary > :is(h2, h3, h4)')
+          : el.matches('p') ? el : el.querySelector('li, pre code, p');
+        if (found && found.textContent.trim()) { first = found; break; }
+      }
+      if (!first) return;
+      const peek = document.createElement('span');
+      peek.className = isHeading ? 'fold-peek fold-peek--heading' : 'fold-peek';
+      peek.setAttribute('aria-hidden', 'true');
+      peek.textContent = first.textContent.trim().replace(/\s+/g, ' ').slice(0, 160);
+      summary.appendChild(peek);
+      // just after closing a section the pointer is still on it: wait until it has left before peeking
+      fold.addEventListener('toggle', () => fold.classList.toggle('just-closed', !fold.open && summary.matches(':hover')));
+      summary.addEventListener('mouseleave', () => fold.classList.remove('just-closed'));
+    });
+  };
+
+  // Copies the expression behind an output that is shown as text or as summary boxes
+  document.addEventListener('click', (e) => {
+    const button = e.target.closest('.wl-result-copy');
+    if (!button) return;
+    const file = button.dataset.copySrc;
+    const text = file
+      ? fetch(new URL(file, document.baseURI)).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      : Promise.resolve(button.parentElement.querySelector('.wl-result-text').textContent);
+    const done = (cls) => { button.classList.add(cls); setTimeout(() => button.classList.remove(cls), 2000); };
+    // handing the clipboard a promise keeps the click valid while the file is fetched
+    navigator.clipboard.write([new ClipboardItem({ 'text/plain': text.then((t) => new Blob([t], { type: 'text/plain' })) })])
+      .then(() => done('copied'), (err) => { console.error('Failed to copy output: ', err); done('failed'); });
+  });
+
+  // Clicking a heading opens or closes its section; dragging across it to select the words does not
+  document.addEventListener('click', (e) => {
+    const summary = e.target.closest('.post__fold > summary');
+    const selection = window.getSelection();
+    if (summary && e.detail > 0 && !e.target.closest('.fold-handle') && !selection.isCollapsed && summary.contains(selection.anchorNode)) e.preventDefault();
+  });
+
   const setupCodeBlocks = (container) => {
     const preElements = container.querySelectorAll('pre');
     preElements.forEach(pre => {
@@ -310,6 +386,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       let displayLang = lang.toUpperCase();
       if (lang === 'mathematica') displayLang = 'Wolfram Language';
+      else if (lang === 'wl' || lang === 'wolfram') displayLang = 'Wolfram Language';
       else if (lang === 'python') displayLang = 'Python';
       else if (lang === 'javascript') displayLang = 'JavaScript';
       else if (lang === 'html') displayLang = 'HTML';
@@ -321,19 +398,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const header = document.createElement('div');
       header.className = 'code-block-header';
+      const isWolfram = lang === 'wl' || lang === 'wolfram' || lang === 'mathematica';
+      const copyIcon = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="9" rx="1.5"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v6A1.5 1.5 0 0 0 4 10.5h.2"/></svg>';
+      const doneIcon = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
       header.innerHTML = `
-        <span class="code-block-lang">${displayLang}</span>
-        <button class="code-block-copy-btn" type="button">Copy</button>
+        ${isWolfram ? '' : `<span class="code-block-lang">${displayLang}</span>`}
+        <button class="code-block-copy-btn" type="button" title="Copy code" aria-label="Copy code">${copyIcon}</button>
       `;
 
       const copyBtn = header.querySelector('.code-block-copy-btn');
       copyBtn.addEventListener('click', () => {
         const textToCopy = code.dataset.rawCode || code.innerText;
         navigator.clipboard.writeText(textToCopy).then(() => {
-          copyBtn.textContent = 'Copied!';
+          copyBtn.innerHTML = doneIcon;
           copyBtn.classList.add('copied');
           setTimeout(() => {
-            copyBtn.textContent = 'Copy';
+            copyBtn.innerHTML = copyIcon;
             copyBtn.classList.remove('copied');
           }, 2000);
         }).catch(err => {
@@ -344,7 +424,11 @@ document.addEventListener("DOMContentLoaded", () => {
       pre.parentNode.insertBefore(wrapper, pre);
       wrapper.appendChild(header);
       wrapper.appendChild(pre);
+
+
+      if (isWolfram) makeCell(wrapper);
     });
+    addPeeks(container);
 
     if (window.applyWLCustomizations) {
       window.applyWLCustomizations(container);
@@ -390,9 +474,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const renderCard = (post, prefix = '', showTag = true, showGlyph = false) => {
     const basePath = getSiteBasePath();
-    const primaryTag = post.tags && post.tags.length > 0 ? post.tags[0] : null;
-    const tagHtml = (showTag && primaryTag) 
-      ? `<div class="c-card__tag"><a href="${basePath}/tags/${getTagSlug(primaryTag)}/">${primaryTag}</a></div>`
+    // The main tag first, then the rest; the row fades out where it runs out of room.
+    const tagsHtml = (showTag && post.tags && post.tags.length > 0)
+      ? `<div class="c-card__tags">${post.tags.map(t => `<a href="${basePath}/tags/${getTagSlug(t)}/">${t}</a>`).join('')}</div>`
       : '';
 
     const postGlyph = showGlyph ? `<span class="c-card__badge-glyph c-card__badge-glyph--post" title="Article" aria-label="Article"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></span>` : '';
@@ -424,14 +508,13 @@ document.addEventListener("DOMContentLoaded", () => {
       ? `<a href="${post.url}" rel="noopener noreferrer" target="_blank" class="invert">${post.name}</a>`
       : `<a href="${basePath}/posts/${post.slug}/" class="invert">${post.name}</a>`;
 
-    const metaHtml = `<footer class="c-card__meta"><time datetime="${post.date}">${formatDate(post.date)}</time></footer>`;
+    const metaHtml = `<footer class="c-card__meta"><time datetime="${post.date}">${formatDate(post.date)}</time>${tagsHtml}</footer>`;
 
     return `
       <article class="c-card default ${post.isPlayground ? 'c-card--playground' : ''}">
         ${imageHtml}
         <div class="c-card__wrapper">
           <header class="c-card__header">
-            ${tagHtml}
             <h2 class="c-card__title">
               ${titleLink}
             </h2>
@@ -1365,6 +1448,7 @@ document.addEventListener("DOMContentLoaded", () => {
               ${normalizedBody}
             </div>
             <footer>
+              ${postMeta.notebook ? `<p class="content__notebook"><a href="${basePath}/${postMeta.notebook.replace(/^(\.\.\/|\/)+/, '')}" download>Download this post as a Wolfram notebook</a></p>` : ''}
               ${lastUpdatedHtml}
               <div class="content__tags-share">
                 ${tagsListHtml}
