@@ -1,0 +1,1 @@
+{"MERRA2_ISCCP_Cloud_Albedo_Monthly", "MERRA2_Surface_Albedo_Monthly", "MISR_TOA_Albedo_Average_Red_Monthly", "MODIS_Combined_L3_Black_Sky_Albedo_Daily", "MODIS_Combined_L3_White_Sky_Albedo_Daily", "OMI_Single_Scattering_Albedo"}

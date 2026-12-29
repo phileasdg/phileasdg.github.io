@@ -584,3 +584,6 @@ body.dark-theme .c-card__image {
 /* An opened block chip sits at its line's indent, and so does the code that follows it */
 .wl-assoc-content.wl-assoc-expanded.is-block { margin-left: var(--lead, 0); }
 .wl-assoc-container:has(> .wl-assoc-expanded.is-block)::after { content: ''; display: inline-block; width: var(--lead, 0); }
+
+/* style.css makes tables blocks in narrow windows, whose rows stop short of the border; the wrapper scrolls instead */
+.post__table-wrapper table { display: table; }

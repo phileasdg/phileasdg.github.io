@@ -1016,3 +1016,4 @@ pre code, pre code[class*="language-"], .post pre code[class*="language-"], .wl-
 .wl-arrow > span:nth-child(2) { font-size: 1.3em; }
 pre code sub, pre code sup { font-size: .72em; line-height: 0; }
 pre code sub .token, pre code sup .token, pre code .wl-arrow .token { color: inherit !important; }
+.wl-unit { color: #8a7560; }

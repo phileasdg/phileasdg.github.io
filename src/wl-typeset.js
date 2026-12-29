@@ -1,8 +1,11 @@
 // Draws the parts of Wolfram code that a notebook shows in two dimensions: subscripts, primes,
-// powers of ten, named symbols and labelled reaction arrows. Only the page changes; copying still gives the code.
+// powers of ten, quantities, named symbols and labelled reaction arrows. Only the page changes; copying still gives the code.
 
 // Named characters a notebook shows as a single symbol
 const NAMED = { CenterDot: '·', DirectedEdge: '→', UndirectedEdge: '↔', Infinity: '∞', Gamma: 'γ' };
+
+// Units a notebook writes short after a number, as in "100 km"
+const UNITS = { Kilometers: 'km', Weeks: 'wk' };
 
 // The arguments of the bracket that opens at `open`, and where it closes
 function args(code, open) {
@@ -51,6 +54,8 @@ function form(code, i) {
     }
     return null;
   }
+  const quantity = !/[A-Za-z0-9$`]/.test(code[i - 1] || '') && /^Quantity\[\s*(-?\d+(?:\.\d+)?)\s*,\s*"([A-Za-z]+)"\s*\]/.exec(code.slice(i, i + 40));
+  if (quantity && UNITS[quantity[2]]) return { html: `${quantity[1].replace('-', '−')} <span class="wl-unit">${UNITS[quantity[2]]}</span>`, end: i + quantity[0].length };
   const power = !/[\w.]/.test(code[i - 1] || '') && /^10\^(-?\d+)(?![\d.])/.exec(code.slice(i, i + 12));
   if (power) return { html: `10<sup>${power[1]}</sup>`, end: i + power[0].length };
   const named = /^\\\[([A-Za-z]+)\]/.exec(code.slice(i, i + 20));

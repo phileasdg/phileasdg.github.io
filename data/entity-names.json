@@ -1,4 +1,8 @@
 {
+	"Entity[\"AdministrativeDivision\",{\"Bretagne\",\"France\"}]":[
+		"Brittany, France",
+		"administrative division"
+	],
 	"Entity[\"Source\",\"CIAFactbook\"]":[
 		"The World Factbook",
 		"source"

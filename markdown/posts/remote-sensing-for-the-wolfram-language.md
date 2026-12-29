@@ -26,13 +26,31 @@ You can also view other WSS projects [here](https://www.wolframcloud.com/obj/mic
 
 **Just a heads up: **If you decide to try my paclet, be aware that it is and will likely continue to be a bit of a *work-in-progress*. I have found it to be quite robust, but you may encounter bugs, as well as service outages from the NASA GIBS and AppEEARS APIs. If you encounter issues with my paclet, including bugs or unclear documentation, please do not hesitate to contact me so that I may address them!
 
-**What is the RemoteSensing Paclet? **The [RemoteSensing paclet](https://resources.wolframcloud.com/PacletRepository/resources/PhileasDazeleyGaist/RemoteSensing/) contains various functions that allow you make requests to the GIBS and AρρEEARS APIs for geographic products from various US federal agencies, and work with the returned data in the Wolfram Language. The RemoteSensing GIBS functions can be used with GeoImage and GeoGraphics through the GeoServer option, while the AρρEEARS functions can be used to request scientific grade geographic data product samples.
+**What is the RemoteSensing Paclet? **The [RemoteSensing paclet](https://resources.wolframcloud.com/PacletRepository/resources/PhileasDazeleyGaist/RemoteSensing/) contains various functions that allow you to make requests to the GIBS and AρρEEARS APIs for geographic products from various US federal agencies, and work with the returned data in the Wolfram Language. The RemoteSensing GIBS functions can be used with GeoImage and GeoGraphics through the GeoServer option, while the AρρEEARS functions can be used to request scientific grade geographic data product samples.
 
 ### Installation
 
 To install the RemoteSensing paclet to your version of Wolfram Language, you'll need to run the following lines of code:
 
-![](../../media/posts/remote-sensing-for-the-wolfram-language/Screenshot-2023-07-21-at-18.46.45.png =1290x318)
+:::cell
+```wolfram
+PacletInstall["PhileasDazeleyGaist/RemoteSensing", UpdatePacletSites -> True];
+```
+:::
+
+:::cell
+```wolfram
+PacletObject["PhileasDazeleyGaist/RemoteSensing"]
+```
+
+![Output](https://phileasdg.github.io/media/posts/remote-sensing-for-the-wolfram-language/output-paclet.png =370x48)
+:::
+
+:::cell
+```wolfram
+Needs["PhileasDazeleyGaist`RemoteSensing`"]
+```
+:::
 
 The second line is not strictly necessary, but it will help you to make sure the paclet installed correctly, and you have the latest version (1.0.3 as of Jul 21 2023, when I am writing this blog post). 
 
@@ -44,7 +62,7 @@ Please note: Admittedly, this short blog post leaves out a fairly large number o
 
 <h4>GIBS</h4>
 
-The NASA GIBS (Global Imagery Browse Services) API is a web service provided by NASA used to access and retrieve satellite imagery and related data. The API provides an interface to access a vast collection of global Earth science data through WMTS (Web Map Tile Service).<br/>​​<br/>GIBS provides raster tiles, which can be useful for visualisation and data exploration, but should be avoided for serious research, as it does not provide access to the raw layer data. Its advantages are that is is fast, pretty robust, and very flexible.
+The NASA GIBS (Global Imagery Browse Services) API is a web service provided by NASA used to access and retrieve satellite imagery and related data. The API provides an interface to access a vast collection of global Earth science data through WMTS (Web Map Tile Service).<br/>​​<br/>GIBS provides raster tiles, which can be useful for visualisation and data exploration, but should be avoided for serious research, as it does not provide access to the raw layer data. Its advantages are that it is fast, pretty robust, and very flexible.
 
 To request GIBS data using the RemoteSensing paclet, you'll make use of the following functions:
 
@@ -55,19 +73,57 @@ Here's an example showing how you might use them:
 
 Find a layer of interest:
 
-![](../../media/posts/remote-sensing-for-the-wolfram-language/Screenshot-2023-07-21-at-20.21.34.png =1352x198)
+:::cell
+```wolfram
+Select[GIBSData[], StringContainsQ[#, "Albedo"] &]
+```
+
+```wolfram-output media/posts/remote-sensing-for-the-wolfram-language/data/output-01.wl
+{MERRA2_ISCCP_Cloud_Albedo_Monthly, MERRA2_Surface_Albedo_Monthly, MISR_TOA_Albedo_Average_Red_Monthly, MODIS_Combined_L3_Black_Sky_Albedo_Daily, MODIS_Combined_L3_White_Sky_Albedo_Daily, OMI_Single_Scattering_Albedo}
+```
+:::
 
 Consult information about the layer:
 
-![](../../media/posts/remote-sensing-for-the-wolfram-language/Screenshot-2023-07-21-at-20.22.02.png =519x187)
+:::cell
+```wolfram
+GIBSData["MERRA2_Surface_Albedo_Monthly"] // Dataset
+```
+
+<table class="wl-data">
+<tbody>
+<tr><th>Title</th><td>Surface Albedo (Monthly, MERRA2)</td></tr>
+<tr><th>TileMatrixSet</th><td>GoogleMapsCompatible&#95;Level6</td></tr>
+<tr><th>Template</th><td>…</td></tr>
+<tr><th>DateRange</th><td>{Tue 1 Jan 1980, Thu 1 Jun 2023}</td></tr>
+<tr><th>DateDefault</th><td>Thu 1 Jun 2023</td></tr>
+</tbody>
+</table>
+:::
 
 Visualise layer using either `GeoGraphics` or `GeoImage`:
 
-![](../../media/posts/remote-sensing-for-the-wolfram-language/Screenshot-2023-07-21-at-20.23.39.png =1376x384)
+:::cell
+```wolfram
+{GeoGraphics["World", GeoServer -> GIBSGeoServer["MERRA2_Surface_Albedo_Monthly"]], 
+ GeoImage["World", GeoServer -> GIBSGeoServer["MERRA2_Surface_Albedo_Monthly"]]}
+```
+
+![Output](https://phileasdg.github.io/media/posts/remote-sensing-for-the-wolfram-language/output-world.png =386x127)
+:::
 
 Customise your visualisation as you might with any other `GeoGraphics` or `GeoImage` plot:
 
-![](../../media/posts/remote-sensing-for-the-wolfram-language/Screenshot-2023-07-21-at-20.24.07.png =1316x584)
+:::cell
+```wolfram
+{GeoGraphics["World", GeoServer -> #, GeoProjection -> "LambertAzimuthal"], 
+   GeoImage[Sequence[GeoCenter -> GeoPosition["NorthPole"], GeoRange -> Quantity[4000, "Kilometers"]], 
+    GeoServer -> #, GeoProjection -> "AzimuthalEquidistant"]} & @@ 
+ GIBSGeoServer["MERRA2_Surface_Albedo_Monthly"]
+```
+
+![Output](https://phileasdg.github.io/media/posts/remote-sensing-for-the-wolfram-language/output-projections.png =386x180)
+:::
 
 And there you go! You've made a visualisation using a NASA GIBS WMTS product.
 
@@ -84,19 +140,90 @@ Now, the AρρEEARS workflow is a little different because depending on your tas
 
 Get a list of available AρρEEARS products with `AppEEARSData`:
 
-![](../../media/posts/remote-sensing-for-the-wolfram-language/Screenshot-2023-07-21-at-21.29.03.png =1538x114)
+:::cell
+```wolfram
+AppEEARSData[] // RandomSample[#, 10] &
+```
+
+```wolfram-output media/posts/remote-sensing-for-the-wolfram-language/data/output-02.wl
+{MOD14A2, MYD16A2, MODTBGA, MOD13A3, MOD15A2H, MYD21A1N, MCD12Q2, MYD21A1D, MOD21A1D, MOD09Q1}
+```
+:::
 
 Get information about a product:
 
-![](../../media/posts/remote-sensing-for-the-wolfram-language/Screenshot-2023-07-21-at-21.28.21.png =625x452)
+:::cell
+```wolfram
+AppEEARSData["MYD09GA", "Dataset"]
+```
 
-The above dataset contains the names of available AρρEEARS layers for the MYDO9GA product. Now, to request information about a specific layer, you might do this:
+<table class="wl-data">
+<tbody>
+<tr><th>Layers</th><td>{…20}</td></tr>
+<tr><th>Platform</th><td>Aqua MODIS</td></tr>
+<tr><th>Description</th><td>Surface Reflectance Bands 1-7</td></tr>
+<tr><th>RasterType</th><td>Tile</td></tr>
+<tr><th>Resolution</th><td>500/1000m</td></tr>
+<tr><th>TemporalGranularity</th><td>Daily</td></tr>
+<tr><th>Version</th><td>061</td></tr>
+<tr><th>Available</th><td>True</td></tr>
+<tr><th>DocLink</th><td>https://doi.org/10.5067/MODIS/MYD09GA.061</td></tr>
+<tr><th>Source</th><td>LP DAAC</td></tr>
+<tr><th>TemporalExtentStart</th><td>2002-07-04</td></tr>
+<tr><th>TemporalExtentEnd</th><td>Present</td></tr>
+<tr><th>Deleted</th><td>False</td></tr>
+<tr><th>DOI</th><td>10.5067/MODIS/MYD09GA.061</td></tr>
+<tr><th>Info</th><td></td></tr>
+<tr><th>ProductAndVersion</th><td>MYD09GA.061</td></tr>
+</tbody>
+</table>
+:::
 
-![](../../media/posts/remote-sensing-for-the-wolfram-language/Screenshot-2023-07-21-at-21.27.33.png =617x565)
+The above dataset contains the names of available AρρEEARS layers for the MYD09GA product. Now, to request information about a specific layer, you might do this:
+
+:::cell
+```wolfram
+AppEEARSData[{"MYD09GA", "sur_refl_b03_1"}, "Dataset"]
+```
+
+<table class="wl-data">
+<tbody>
+<tr><th>AddOffset</th><td>0.0</td></tr>
+<tr><th>Available</th><td>True</td></tr>
+<tr><th>DataType</th><td>float32</td></tr>
+<tr><th>Description</th><td>Surface Reflectance Band 3</td></tr>
+<tr><th>Dimensions</th><td>{time, YDim&#95;1, XDim&#95;1}</td></tr>
+<tr><th>FillValue</th><td>−28 672</td></tr>
+<tr><th>FillValueRaw</th><td>−28672</td></tr>
+<tr><th>Group</th><td></td></tr>
+<tr><th>IsQA</th><td>False</td></tr>
+<tr><th>Layer</th><td>sur&#95;refl&#95;b03&#95;1</td></tr>
+<tr><th>OrigDataType</th><td>int16</td></tr>
+<tr><th>OrigValidMax</th><td>16 000</td></tr>
+<tr><th>OrigValidMin</th><td>−100</td></tr>
+<tr><th>QualityLayers</th><td>['QC&#95;500m&#95;1']</td></tr>
+<tr><th>QualityProductAndVersion</th><td>MYD09GA.061</td></tr>
+<tr><th>ScaleFactor</th><td>0.0001</td></tr>
+<tr><th>Units</th><td>Reflectance</td></tr>
+<tr><th>ValidMax</th><td>1.6</td></tr>
+<tr><th>ValidMin</th><td>−0.01</td></tr>
+<tr><th>XSize</th><td>2400</td></tr>
+<tr><th>YSize</th><td>2400</td></tr>
+</tbody>
+</table>
+:::
 
 And you might make a request for AρρEEARS imagery using <code style="font-weight: var(--font-weight-normal);">AppEEARSImages</code> like this (note that this might take some time to process):
 
-![](../../media/posts/remote-sensing-for-the-wolfram-language/Screenshot-2023-07-21-at-21.27.00.png =580x607)
+:::cell
+```wolfram
+AppEEARSImages[{"MYD09GA", "sur_refl_b03_1"}, 
+  <|"BoundingBox" -> Entity["AdministrativeDivision", {"Bretagne", "France"}], 
+   "StartDate" -> DatePlus[Today, Quantity[-1, "Weeks"]], "EndDate" -> Today|>] // Dataset
+```
+
+![Output](https://phileasdg.github.io/media/posts/remote-sensing-for-the-wolfram-language/output-images.png =377x508)
+:::
 
 ## Closing thoughts
 
