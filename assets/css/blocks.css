@@ -86,3 +86,6 @@
 
 /* Navbar links: medium rather than bold */
 body .navbar .navbar__menu li { font-variation-settings: "wght" 500; letter-spacing: .01em; font-size: .92rem; }
+
+/* Gallery images carry no figure margin, so rows sit as close as columns */
+.gallery__item figure { margin: 0; }

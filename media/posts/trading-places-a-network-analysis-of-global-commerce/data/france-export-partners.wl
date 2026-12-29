@@ -1,0 +1,1 @@
+{Entity["Country", "Germany"], Entity["Country", "Spain"], Entity["Country", "Italy"], Entity["Country", "UnitedKingdom"], Entity["Country", "Belgium"], Entity["Country", "UnitedStates"], Entity["Country", "Netherlands"]}

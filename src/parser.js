@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { getResponsiveSrcsetAndSizes } from './images.js';
+import { formatWolframBlock, indentWolfram } from './wl-format.js';
 
 // Entities show as they do in a notebook, in code and in output alike: common name, then type.
 // data/entity-names.json holds what Wolfram calls each one; anything missing is worked out from the expression.
@@ -21,13 +22,16 @@ function processWolframCode(rawCode) {
   const widgets = [];
   
   // 0. Regions marked as iconized in the notebook: (*iconize:Label*) ... (*/iconize*)
-  code = code.replace(/\(\*iconize:([^*]+)\*\)([\s\S]*?)\(\*\/iconize\*\)/g, (match, label, content) => {
+  code = code.replace(/\(\*iconize:([^*]+)\*\)([\s\S]*?)\(\*\/iconize\*\)/g, (match, label, body, offset, whole) => {
+    const content = indentWolfram(body);
+    // how far in the chip's line sits, so an opened chip and the code after it keep that indent
+    const lead = 2 * /^\t*/.exec(whole.slice(whole.lastIndexOf('\n', offset) + 1))[0].length;
     const id = `__WIDGET_ICON_${widgets.length}__`;
     const safe = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     widgets.push({
       id,
       // A list shows as {\u2026} in a notebook, anything else as Head[\u2026]
-      html: `<span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">${label === 'List' ? '{\u2026}' : `${safe(label)}[\u2026]`}</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed${content.includes('\n') ? ' is-block' : ''}" style="display:none;">${safe(content)}</span><span class="wl-assoc-text" style="display: none !important;">${safe(content)}</span></span>`
+      html: `<span class="wl-assoc-container" style="--lead:${lead}ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">${label === 'String' ? '"\u2026"' : label === 'List' ? '{\u2026}' : `${safe(label)}[\u2026]`}</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed${content.includes('\n') ? ' is-block' : ''}" style="display:none;">${processWolframCode(content)}</span><span class="wl-assoc-text" style="display: none !important;">${safe(content)}</span></span>`
     });
     return id;
   });
@@ -122,7 +126,7 @@ function processWolframCode(rawCode) {
   // list's starting column. No line breaks are typed into it, so it fits any screen width.
   code = code.replace(/^([ \t]*)(\{(?:__WIDGET_(?:ENTITY|ICON)_\d+__(?:, )?){4,}\}.*)$/gm, (match, indent, rest) => {
     const open = `__WIDGET_FLOW_${widgets.length}__`;
-    widgets.push({ id: open, html: `<span class="wl-flow" style="width:calc(100% - ${indent.length}ch)">` });
+    widgets.push({ id: open, html: `<span class="wl-flow" style="width:calc(100% - ${indent.replace(/\t/g, '  ').length}ch)">` });
     const close = `__WIDGET_FLOW_${widgets.length}__`;
     widgets.push({ id: close, html: '</span>' });
     return `${indent}${open}${rest}${close}`;
@@ -295,12 +299,12 @@ export function renderTableHTML(headers, alignments, rows) {
   return html.join('\n');
 }
 
-export function parseMarkdown(md) {
+export function parseMarkdown(md, { foldSections = false } = {}) {
   let html = md.replace(/\r\n/g, '\n');
 
   const lines = html.split('\n');
-  // In a post with Wolfram code every section folds, as in a notebook
-  const foldAll = lines.some(l => /^\s*```(wl|wolfram|mathematica)/.test(l));
+  // In every post each section folds, as in a notebook
+  const foldAll = foldSections;
   let inList = false;
   let inCodeBlock = false;
   let codeBlockLines = [];
@@ -366,12 +370,15 @@ export function parseMarkdown(md) {
         unescapedCodeBlockLines = [];
       } else if (inCodeBlock) {
         let rawCode = unescapedCodeBlockLines.join('\n');
+        const isWolfram = codeBlockLang === 'wl' || codeBlockLang === 'wolfram';
+        const laidOut = isWolfram ? formatWolframBlock(rawCode) : rawCode;
+        if (isWolfram) rawCode = laidOut;
         rawCode = rawCode.replace(/\(\*iconize:[^*]+\*\)|\(\*\/iconize\*\)/g, '');
         const rawCodeStr = rawCode.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
         
         let innerHtml = codeBlockLines.join('\n');
-        if (codeBlockLang === 'wl' || codeBlockLang === 'wolfram') {
-           innerHtml = processWolframCode(unescapedCodeBlockLines.join('\n'));
+        if (isWolfram) {
+           innerHtml = processWolframCode(laidOut);
         }
         
         result.push(`<pre><code class="language-${codeBlockLang}" data-raw-code="${rawCodeStr}">${innerHtml}</code></pre>`);

@@ -47,7 +47,7 @@ export function compilePosts() {
       ...data
     };
 
-    const finalHtml = parseMarkdown(content);
+    const finalHtml = parseMarkdown(content, { foldSections: true });
     fs.writeFileSync(path.join(POSTS_OUTPUT_HTML_DIR, `${slug}.html`), finalHtml, 'utf8');
 
     if (indexHtmlTemplate) {

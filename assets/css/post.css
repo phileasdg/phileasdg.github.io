@@ -925,6 +925,12 @@ main.post[data-rendered-route^="posts/"] .content__entry pre{font-size:.8em;line
 @media (min-width:56em){
   main.post[data-rendered-route^="posts/"] .content__entry .post__table-wrapper{width:min(54rem,92vw);max-width:none;margin-left:calc(50% - min(27rem,46vw))}
 }
+/* a table that is a cell's output stays inside the cell, its counts lined up with their headings */
+main.post[data-rendered-route^="posts/"] .content__entry .wl-cell .wl-out .post__table-wrapper{width:auto;margin:.75rem!important}
+.wl-cell .wl-out .post__table-wrapper th,.wl-cell .wl-out .post__table-wrapper td{text-align:left}
+/* no scroll box inside a cell: show every row, with tighter columns so more fit across */
+main.post .content__entry .wl-cell .wl-out .post__table-wrapper{max-height:none}
+.wl-cell .wl-out .post__table-wrapper th,.wl-cell .wl-out .post__table-wrapper td{padding:.35rem .45rem;font-size:12px!important}
 
 /* CV landing page: two plain cards, each clickable all over, and a calmer picture */
 .resume-cv-icon{display:none}
@@ -973,3 +979,12 @@ main.post .content__entry p.codetext{margin-bottom:.4rem;color:#4a5866}
 main.post .code-block-wrapper .code-block-header{top:14px!important;right:14px!important}
 main.post .wl-result>.wl-result-copy{top:-4px}
 main.post .wl-cell:not(.hide-code)>.cell-arrow{top:13px}
+
+/* Data outputs written as real tables: one line per row, scrolling sideways like a notebook */
+.wl-cell .wl-out .post__table-wrapper table.wl-data :is(th,td){white-space:nowrap}
+.wl-cell .wl-out .post__table-wrapper caption{caption-side:top;text-align:left;padding:.35rem .45rem;font-size:12px}
+main.post .content__entry .wl-cell .wl-out .post__table-wrapper table.wl-data :is(th,td){text-align:left!important}
+main.post .content__entry .wl-cell .wl-out .post__table-wrapper table.wl-data caption{height:auto!important;padding:.4rem .45rem!important;margin:0!important}
+
+/* One tab per level of nesting, as narrow as a notebook's indent */
+pre code, pre code[class*="language-"], .post pre code[class*="language-"], .wl-assoc-content { tab-size: 2; -moz-tab-size: 2; }

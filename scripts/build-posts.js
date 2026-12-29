@@ -3,6 +3,7 @@ import { ensureResponsiveImages, measureThumbnails } from '../src/images.js';
 import { compilePosts, compilePages, generateTagsList } from '../src/compilers.js';
 import { fetchOrcidPublications } from './fetch-orcid.js';
 import { applyThemeAndSite } from '../src/theme.js';
+import { generateFeeds } from '../src/feeds.js';
 
 async function main() {
   // Initialize configuration and cache-busting
@@ -22,6 +23,7 @@ async function main() {
   compilePosts();
   compilePages();
   generateTagsList();
+  generateFeeds();
 }
 
 main().catch(err => {

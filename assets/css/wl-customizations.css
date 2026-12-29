@@ -566,3 +566,21 @@ body.dark-theme .c-card__image {
 
 
 
+
+/* On phones, code keeps its lines and indentation and scrolls sideways.
+   Chip lists and opened iconized boxes still wrap to the width. */
+@media (max-width: 37.5em) {
+  .code-block-wrapper pre,
+  .code-block-wrapper pre code {
+    white-space: pre !important;
+    word-wrap: normal !important;
+    overflow-wrap: normal !important;
+  }
+  .code-block-wrapper pre .wl-flow { white-space: normal; }
+  .code-block-wrapper pre .wl-assoc-content { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .code-block-wrapper pre .wl-assoc-content.is-block { max-width: calc(100vw - 4rem); }
+}
+
+/* An opened block chip sits at its line's indent, and so does the code that follows it */
+.wl-assoc-content.wl-assoc-expanded.is-block { margin-left: var(--lead, 0); }
+.wl-assoc-container:has(> .wl-assoc-expanded.is-block)::after { content: ''; display: inline-block; width: var(--lead, 0); }

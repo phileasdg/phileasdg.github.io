@@ -1,4 +1,8 @@
 {
+	"Entity[\"Source\",\"CIAFactbook\"]":[
+		"The World Factbook",
+		"source"
+	],
 	"Entity[\"AdministrativeDivision\",{\"Illinois\",\"UnitedStates\"}]":[
 		"Illinois, United States",
 		"administrative division"

@@ -5,78 +5,78 @@
 <p>Here's a teaser of what we're working toward: Programs that operate on cellular automaton state arrays by applying a list of cellular automata rules to a list of non-overlapping regions of the state, such that each defined region is subject to its own dynamics, determined both by the region's assigned rule and the dynamics near the region boundary.</p>
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="With[
- (*Define params:*)
- {simDuration = 100,
-  rules = ({#1, {2, 1}, {1, 1}} &amp;) /@ {806, 552, 857},
-  init = SparseArray[ConstantArray[0, {101, 101}]],
-  domainMasks =
-   ArrayPad[DiskMatrix[20], 30] + ArrayPad[DiskMatrix[30], 20] +
-    ArrayPad[DiskMatrix[40], 10],
-  cf = ColorData[10]},
+	(*Define params:*)
+	{simDuration = 100,
+		rules = ({#1, {2, 1}, {1, 1}} &amp;) /@ {806, 552, 857},
+		init = SparseArray[ConstantArray[0, {101, 101}]],
+		domainMasks =
+			ArrayPad[DiskMatrix[20], 30] + ArrayPad[DiskMatrix[30], 20] +
+			ArrayPad[DiskMatrix[40], 10],
+		cf = ColorData[10]},
 
- (*Prepare the background and legend:*)
- {background =
-   Colorize[domainMasks,
-    ColorRules ->
-     Prepend[Thread[# -> cf /@ #] &amp;@Range[Length[rules]],
-      0 -> LightGray](*ColorFunction->(cf[1+Length[rules]*#]&amp;)*)],
-  legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
+	(*Prepare the background and legend:*)
+	{background =
+			Colorize[domainMasks,
+			ColorRules ->
+				Prepend[Thread[# -> cf /@ #] &amp;@Range[Length[rules]],
+				0 -> LightGray](*ColorFunction->(cf[1+Length[rules]*#]&amp;)*)],
+		legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
 
- (*Compute trajectory:*)
- {traj = CoexistingCellularAutomata[
-    	(*List of rules:*)rules,
-    	(*Domain masks:*)domainMasks,
-    	(*Initial state:*)init,
-    	(*Number of steps:*)simDuration,
-    	&quot;GlobalMaskFunction&quot; -> (ArrayPad[DiskMatrix[40], 10] &amp;),
-    	&quot;GlobalMaskValueFunction&quot; -> (0 &amp;)
-    ]},
+	(*Compute trajectory:*)
+	{traj = CoexistingCellularAutomata[
+		(*List of rules:*)rules,
+		(*Domain masks:*)domainMasks,
+		(*Initial state:*)init,
+		(*Number of steps:*)simDuration,
+		&quot;GlobalMaskFunction&quot; -> (ArrayPad[DiskMatrix[40], 10] &amp;),
+		&quot;GlobalMaskValueFunction&quot; -> (0 &amp;)
+		]},
 
- (*Animate trajectory frames:*)
- ListAnimate[Map[
-   Labeled[Image[
-      ImageCompose[
-       background,
-       {RemoveBackground[Image[1 - #], White], .5}],
-      ImageSize -> Medium],
-     legend, Right] &amp;, traj]]
- ]">With[
- (*Define params:*)
- {simDuration = 100,
-  rules = ({#1, {2, 1}, {1, 1}} &amp;) /@ {806, 552, 857},
-  init = SparseArray[ConstantArray[0, {101, 101}]],
-  domainMasks =
-   ArrayPad[DiskMatrix[20], 30] + ArrayPad[DiskMatrix[30], 20] +
-    ArrayPad[DiskMatrix[40], 10],
-  cf = ColorData[10]},
+	(*Animate trajectory frames:*)
+	ListAnimate[Map[
+		Labeled[Image[
+			ImageCompose[
+				background,
+				{RemoveBackground[Image[1 - #], White], .5}],
+			ImageSize -> Medium],
+			legend, Right] &amp;, traj]]
+	]">With[
+	(*Define params:*)
+	{simDuration = 100,
+		rules = ({#1, {2, 1}, {1, 1}} &amp;) /@ {806, 552, 857},
+		init = SparseArray[ConstantArray[0, {101, 101}]],
+		domainMasks =
+			ArrayPad[DiskMatrix[20], 30] + ArrayPad[DiskMatrix[30], 20] +
+			ArrayPad[DiskMatrix[40], 10],
+		cf = ColorData[10]},
 
- (*Prepare the background and legend:*)
- {background =
-   Colorize[domainMasks,
-    ColorRules -&gt;
-     Prepend[Thread[# -&gt; cf /@ #] &amp;@Range[Length[rules]],
-      0 -&gt; LightGray](*ColorFunction-&gt;(cf[1+Length[rules]*#]&amp;)*)],
-  legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
+	(*Prepare the background and legend:*)
+	{background =
+			Colorize[domainMasks,
+			ColorRules -&gt;
+				Prepend[Thread[# -&gt; cf /@ #] &amp;@Range[Length[rules]],
+				0 -&gt; LightGray](*ColorFunction-&gt;(cf[1+Length[rules]*#]&amp;)*)],
+		legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
 
- (*Compute trajectory:*)
- {traj = CoexistingCellularAutomata[
-    	(*List of rules:*)rules,
-    	(*Domain masks:*)domainMasks,
-    	(*Initial state:*)init,
-    	(*Number of steps:*)simDuration,
-    	"GlobalMaskFunction" -&gt; (ArrayPad[DiskMatrix[40], 10] &amp;),
-    	"GlobalMaskValueFunction" -&gt; (0 &amp;)
-    ]},
+	(*Compute trajectory:*)
+	{traj = CoexistingCellularAutomata[
+		(*List of rules:*)rules,
+		(*Domain masks:*)domainMasks,
+		(*Initial state:*)init,
+		(*Number of steps:*)simDuration,
+		"GlobalMaskFunction" -&gt; (ArrayPad[DiskMatrix[40], 10] &amp;),
+		"GlobalMaskValueFunction" -&gt; (0 &amp;)
+		]},
 
- (*Animate trajectory frames:*)
- ListAnimate[Map[
-   Labeled[Image[
-      ImageCompose[
-       background,
-       {RemoveBackground[Image[1 - #], White], .5}],
-      ImageSize -&gt; Medium],
-     legend, Right] &amp;, traj]]
- ]</code></pre>
+	(*Animate trajectory frames:*)
+	ListAnimate[Map[
+		Labeled[Image[
+			ImageCompose[
+				background,
+				{RemoveBackground[Image[1 - #], White], .5}],
+			ImageSize -&gt; Medium],
+			legend, Right] &amp;, traj]]
+	]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/cellsetup.gif" alt="cellsetup" width="559" height="406" loading="lazy" /></figure>
 </div>
@@ -90,8 +90,8 @@
 <p class="codetext">Elementary cellular automaton trajectory with periodic boundary conditions:</p>
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="ArrayPlot[CellularAutomaton[28, ArrayPad[{1}, 50], 100],
- ImageSize -> Small]">ArrayPlot[CellularAutomaton[28, ArrayPad[{1}, 50], 100],
- ImageSize -&gt; Small]</code></pre>
+	ImageSize -> Small]">ArrayPlot[CellularAutomaton[28, ArrayPad[{1}, 50], 100],
+	ImageSize -&gt; Small]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-11.31.52.png" alt="Screenshot 2026 01 17 at 11.31.52" width="280" height="281" srcset="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/responsive/Screenshot-2026-01-17-at-11.31.52-xs.png 300w, https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-11.31.52.png 376w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
@@ -113,34 +113,34 @@
 <p class="codetext">Trajectory of a rule 30 CA confined to a small region of the simulation space:</p>
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="With[{steps = 100, rule = 30,
-  ruleRegionMask = ArrayPad[ConstantArray[1, 21], 40],
-  init = ArrayPad[{1}, 50]},
- (*Make a spacetime plot of the trajectory:*)
- ArrayPlot[NestList[
-    (*Compute the next CA state:*)
-    (*
-    1. Multiply the new state by the rule region mask,
-    2. multiply the negative of the rule region mask by the initial state,
-    3. Sum the resulting arrays:*)
-    (CellularAutomaton[rule, #]*
-        ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;, init, steps] +
-   Table[ruleRegionMask, steps + 1],
-  ColorRules -> {0 -> White, 1 -> StandardGreen, 2 -> Black},
-  ImageSize -> Small]]">With[{steps = 100, rule = 30,
-  ruleRegionMask = ArrayPad[ConstantArray[1, 21], 40],
-  init = ArrayPad[{1}, 50]},
- (*Make a spacetime plot of the trajectory:*)
- ArrayPlot[NestList[
-    (*Compute the next CA state:*)
-    (*
-    1. Multiply the new state by the rule region mask,
-    2. multiply the negative of the rule region mask by the initial state,
-    3. Sum the resulting arrays:*)
-    (CellularAutomaton[rule, #]*
-        ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;, init, steps] +
-   Table[ruleRegionMask, steps + 1],
-  ColorRules -&gt; {0 -&gt; White, 1 -&gt; StandardGreen, 2 -&gt; Black},
-  ImageSize -&gt; Small]]</code></pre>
+	ruleRegionMask = ArrayPad[ConstantArray[1, 21], 40],
+	init = ArrayPad[{1}, 50]},
+	(*Make a spacetime plot of the trajectory:*)
+	ArrayPlot[NestList[
+		(*Compute the next CA state:*)
+		(*
+		1. Multiply the new state by the rule region mask,
+		2. multiply the negative of the rule region mask by the initial state,
+		3. Sum the resulting arrays:*)
+		(CellularAutomaton[rule, #]*
+				ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;, init, steps] +
+			Table[ruleRegionMask, steps + 1],
+		ColorRules -> {0 -> White, 1 -> StandardGreen, 2 -> Black},
+		ImageSize -> Small]]">With[{steps = 100, rule = 30,
+	ruleRegionMask = ArrayPad[ConstantArray[1, 21], 40],
+	init = ArrayPad[{1}, 50]},
+	(*Make a spacetime plot of the trajectory:*)
+	ArrayPlot[NestList[
+		(*Compute the next CA state:*)
+		(*
+		1. Multiply the new state by the rule region mask,
+		2. multiply the negative of the rule region mask by the initial state,
+		3. Sum the resulting arrays:*)
+		(CellularAutomaton[rule, #]*
+				ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;, init, steps] +
+			Table[ruleRegionMask, steps + 1],
+		ColorRules -&gt; {0 -&gt; White, 1 -&gt; StandardGreen, 2 -&gt; Black},
+		ImageSize -&gt; Small]]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-11.34.19.png" alt="Screenshot 2026 01 17 at 11.34.19" width="280" height="282" srcset="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/responsive/Screenshot-2026-01-17-at-11.34.19-xs.png 300w, https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-11.34.19.png 374w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
@@ -152,28 +152,28 @@
 <p class="codetext">Trajectory of a rule 30 CA confined to a region that wraps around the periodic boundaries of the simulation space:</p>
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="With[
- {steps = 100, rule = 30,
-  ruleRegionMask = 1 - ArrayPad[ConstantArray[1, 20], 40]},
- {init = ConstantArray[1, 100]*ruleRegionMask},
- (*Make a spacetime plot of the trajectory:*)
- ArrayPlot[NestList[
-    (*Compute the next CA state:*)
-    (CellularAutomaton[rule, #]*
-        ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;, init, steps] +
-   Table[ruleRegionMask, steps + 1],
-  ColorRules -> {0 -> White, 1 -> StandardGreen, 2 -> Black},
-  ImageSize -> Small]]">With[
- {steps = 100, rule = 30,
-  ruleRegionMask = 1 - ArrayPad[ConstantArray[1, 20], 40]},
- {init = ConstantArray[1, 100]*ruleRegionMask},
- (*Make a spacetime plot of the trajectory:*)
- ArrayPlot[NestList[
-    (*Compute the next CA state:*)
-    (CellularAutomaton[rule, #]*
-        ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;, init, steps] +
-   Table[ruleRegionMask, steps + 1],
-  ColorRules -&gt; {0 -&gt; White, 1 -&gt; StandardGreen, 2 -&gt; Black},
-  ImageSize -&gt; Small]]</code></pre>
+	{steps = 100, rule = 30,
+		ruleRegionMask = 1 - ArrayPad[ConstantArray[1, 20], 40]},
+	{init = ConstantArray[1, 100]*ruleRegionMask},
+	(*Make a spacetime plot of the trajectory:*)
+	ArrayPlot[NestList[
+		(*Compute the next CA state:*)
+		(CellularAutomaton[rule, #]*
+				ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;, init, steps] +
+			Table[ruleRegionMask, steps + 1],
+		ColorRules -> {0 -> White, 1 -> StandardGreen, 2 -> Black},
+		ImageSize -> Small]]">With[
+	{steps = 100, rule = 30,
+		ruleRegionMask = 1 - ArrayPad[ConstantArray[1, 20], 40]},
+	{init = ConstantArray[1, 100]*ruleRegionMask},
+	(*Make a spacetime plot of the trajectory:*)
+	ArrayPlot[NestList[
+		(*Compute the next CA state:*)
+		(CellularAutomaton[rule, #]*
+				ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;, init, steps] +
+			Table[ruleRegionMask, steps + 1],
+		ColorRules -&gt; {0 -&gt; White, 1 -&gt; StandardGreen, 2 -&gt; Black},
+		ImageSize -&gt; Small]]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-11.35.45.png" alt="Screenshot 2026 01 17 at 11.35.45" width="280" height="282" srcset="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/responsive/Screenshot-2026-01-17-at-11.35.45-xs.png 300w, https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-11.35.45.png 370w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
@@ -184,48 +184,48 @@
 <p class="codetext">Cellular automaton trajectory with a rule 30 CA confined to a visually identical region as in the previous example, but that does not wrap around the periodic boundaries of the simulation space:</p>
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="Module[
- {steps = 100, rule = 30, neighbourhoodSize = 3, init, ruleRegionMask},
+	{steps = 100, rule = 30, neighbourhoodSize = 3, init, ruleRegionMask},
 
- (*Define the rule region mask and initial state:*)
- ruleRegionMask = 1 - ArrayPad[ConstantArray[1, 20], 40];
- init = ConstantArray[1, 100]*ruleRegionMask;
+	(*Define the rule region mask and initial state:*)
+	ruleRegionMask = 1 - ArrayPad[ConstantArray[1, 20], 40];
+	init = ConstantArray[1, 100]*ruleRegionMask;
 
- (*Pad the region mask:*)
- ruleRegionMask = ArrayPad[ruleRegionMask, neighbourhoodSize];
+	(*Pad the region mask:*)
+	ruleRegionMask = ArrayPad[ruleRegionMask, neighbourhoodSize];
 
- (*Make a spacetime plot of the trajectory:*)
- ArrayPlot[NestList[
-    (*Compute the next CA state, padding, then trimming,
-    to simulate constant 0 boundary conditions:*)
-    ArrayPad[
-      (CellularAutomaton[rule, #]*
-           ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
-       ArrayPad[#, neighbourhoodSize], -neighbourhoodSize] &amp;, init,
-    steps] +
-   Table[ArrayPad[ruleRegionMask, -neighbourhoodSize], steps + 1],
-  ColorRules -> {0 -> White, 1 -> StandardGreen, 2 -> Black},
-  ImageSize -> Small]]">Module[
- {steps = 100, rule = 30, neighbourhoodSize = 3, init, ruleRegionMask},
+	(*Make a spacetime plot of the trajectory:*)
+	ArrayPlot[NestList[
+		(*Compute the next CA state, padding, then trimming,
+		to simulate constant 0 boundary conditions:*)
+		ArrayPad[
+			(CellularAutomaton[rule, #]*
+					ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
+				ArrayPad[#, neighbourhoodSize], -neighbourhoodSize] &amp;, init,
+		steps] +
+			Table[ArrayPad[ruleRegionMask, -neighbourhoodSize], steps + 1],
+		ColorRules -> {0 -> White, 1 -> StandardGreen, 2 -> Black},
+		ImageSize -> Small]]">Module[
+	{steps = 100, rule = 30, neighbourhoodSize = 3, init, ruleRegionMask},
 
- (*Define the rule region mask and initial state:*)
- ruleRegionMask = 1 - ArrayPad[ConstantArray[1, 20], 40];
- init = ConstantArray[1, 100]*ruleRegionMask;
+	(*Define the rule region mask and initial state:*)
+	ruleRegionMask = 1 - ArrayPad[ConstantArray[1, 20], 40];
+	init = ConstantArray[1, 100]*ruleRegionMask;
 
- (*Pad the region mask:*)
- ruleRegionMask = ArrayPad[ruleRegionMask, neighbourhoodSize];
+	(*Pad the region mask:*)
+	ruleRegionMask = ArrayPad[ruleRegionMask, neighbourhoodSize];
 
- (*Make a spacetime plot of the trajectory:*)
- ArrayPlot[NestList[
-    (*Compute the next CA state, padding, then trimming,
-    to simulate constant 0 boundary conditions:*)
-    ArrayPad[
-      (CellularAutomaton[rule, #]*
-           ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
-       ArrayPad[#, neighbourhoodSize], -neighbourhoodSize] &amp;, init,
-    steps] +
-   Table[ArrayPad[ruleRegionMask, -neighbourhoodSize], steps + 1],
-  ColorRules -&gt; {0 -&gt; White, 1 -&gt; StandardGreen, 2 -&gt; Black},
-  ImageSize -&gt; Small]]</code></pre>
+	(*Make a spacetime plot of the trajectory:*)
+	ArrayPlot[NestList[
+		(*Compute the next CA state, padding, then trimming,
+		to simulate constant 0 boundary conditions:*)
+		ArrayPad[
+			(CellularAutomaton[rule, #]*
+					ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
+				ArrayPad[#, neighbourhoodSize], -neighbourhoodSize] &amp;, init,
+		steps] +
+			Table[ArrayPad[ruleRegionMask, -neighbourhoodSize], steps + 1],
+		ColorRules -&gt; {0 -&gt; White, 1 -&gt; StandardGreen, 2 -&gt; Black},
+		ImageSize -&gt; Small]]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-11.36.30.png" alt="Screenshot 2026 01 17 at 11.36.30" width="280" height="281" srcset="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/responsive/Screenshot-2026-01-17-at-11.36.30-xs.png 300w, https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-11.36.30.png 368w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
@@ -235,62 +235,62 @@
 <p class="codetext">Rule 30 CA trajectory confined to a region subject to random and dynamic boundary conditions:</p>
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="Module[
- {steps = 100, rule = 30, neighbourhoodSize = 3,
-  init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
+	{steps = 100, rule = 30, neighbourhoodSize = 3,
+		init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
 
- (*Define the rule region mask and initial state:*)
- ruleRegionMask = 1 - ArrayPad[ConstantArray[1, 20], 40];
- init = ConstantArray[1, 100]*ruleRegionMask;
+	(*Define the rule region mask and initial state:*)
+	ruleRegionMask = 1 - ArrayPad[ConstantArray[1, 20], 40];
+	init = ConstantArray[1, 100]*ruleRegionMask;
 
- (*Pad the region mask:*)
- ruleRegionMask = ArrayPad[ruleRegionMask, neighbourhoodSize];
+	(*Pad the region mask:*)
+	ruleRegionMask = ArrayPad[ruleRegionMask, neighbourhoodSize];
 
- (*Define a space boundary mask and random simulation space boundary conditions:*)
- spaceBoundaryMask =
-  ArrayPad[ConstantArray[0, Dimensions[init]], neighbourhoodSize, 1];
- spaceBoundaryConditions :=
-  spaceBoundaryMask*RandomInteger[1, Dimensions[spaceBoundaryMask]];
+	(*Define a space boundary mask and random simulation space boundary conditions:*)
+	spaceBoundaryMask =
+		ArrayPad[ConstantArray[0, Dimensions[init]], neighbourhoodSize, 1];
+	spaceBoundaryConditions :=
+		spaceBoundaryMask*RandomInteger[1, Dimensions[spaceBoundaryMask]];
 
- (*Make a spacetime plot of the trajectory:*)
- ArrayPlot[NestList[
-    (*Compute the next CA state,
-    applying the specified boundary conditions:*)
-    ArrayPad[
-      (CellularAutomaton[rule, # + spaceBoundaryConditions]*
-           ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
-       ArrayPad[#, neighbourhoodSize], -neighbourhoodSize] &amp;, init,
-    steps] +
-   Table[ArrayPad[ruleRegionMask, -neighbourhoodSize], steps + 1],
-  ColorRules -> {0 -> White, 1 -> StandardGreen, 2 -> Black},
-  ImageSize -> Small]]">Module[
- {steps = 100, rule = 30, neighbourhoodSize = 3,
-  init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
+	(*Make a spacetime plot of the trajectory:*)
+	ArrayPlot[NestList[
+		(*Compute the next CA state,
+		applying the specified boundary conditions:*)
+		ArrayPad[
+			(CellularAutomaton[rule, # + spaceBoundaryConditions]*
+					ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
+				ArrayPad[#, neighbourhoodSize], -neighbourhoodSize] &amp;, init,
+		steps] +
+			Table[ArrayPad[ruleRegionMask, -neighbourhoodSize], steps + 1],
+		ColorRules -> {0 -> White, 1 -> StandardGreen, 2 -> Black},
+		ImageSize -> Small]]">Module[
+	{steps = 100, rule = 30, neighbourhoodSize = 3,
+		init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
 
- (*Define the rule region mask and initial state:*)
- ruleRegionMask = 1 - ArrayPad[ConstantArray[1, 20], 40];
- init = ConstantArray[1, 100]*ruleRegionMask;
+	(*Define the rule region mask and initial state:*)
+	ruleRegionMask = 1 - ArrayPad[ConstantArray[1, 20], 40];
+	init = ConstantArray[1, 100]*ruleRegionMask;
 
- (*Pad the region mask:*)
- ruleRegionMask = ArrayPad[ruleRegionMask, neighbourhoodSize];
+	(*Pad the region mask:*)
+	ruleRegionMask = ArrayPad[ruleRegionMask, neighbourhoodSize];
 
- (*Define a space boundary mask and random simulation space boundary conditions:*)
- spaceBoundaryMask =
-  ArrayPad[ConstantArray[0, Dimensions[init]], neighbourhoodSize, 1];
- spaceBoundaryConditions :=
-  spaceBoundaryMask*RandomInteger[1, Dimensions[spaceBoundaryMask]];
+	(*Define a space boundary mask and random simulation space boundary conditions:*)
+	spaceBoundaryMask =
+		ArrayPad[ConstantArray[0, Dimensions[init]], neighbourhoodSize, 1];
+	spaceBoundaryConditions :=
+		spaceBoundaryMask*RandomInteger[1, Dimensions[spaceBoundaryMask]];
 
- (*Make a spacetime plot of the trajectory:*)
- ArrayPlot[NestList[
-    (*Compute the next CA state,
-    applying the specified boundary conditions:*)
-    ArrayPad[
-      (CellularAutomaton[rule, # + spaceBoundaryConditions]*
-           ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
-       ArrayPad[#, neighbourhoodSize], -neighbourhoodSize] &amp;, init,
-    steps] +
-   Table[ArrayPad[ruleRegionMask, -neighbourhoodSize], steps + 1],
-  ColorRules -&gt; {0 -&gt; White, 1 -&gt; StandardGreen, 2 -&gt; Black},
-  ImageSize -&gt; Small]]</code></pre>
+	(*Make a spacetime plot of the trajectory:*)
+	ArrayPlot[NestList[
+		(*Compute the next CA state,
+		applying the specified boundary conditions:*)
+		ArrayPad[
+			(CellularAutomaton[rule, # + spaceBoundaryConditions]*
+					ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
+				ArrayPad[#, neighbourhoodSize], -neighbourhoodSize] &amp;, init,
+		steps] +
+			Table[ArrayPad[ruleRegionMask, -neighbourhoodSize], steps + 1],
+		ColorRules -&gt; {0 -&gt; White, 1 -&gt; StandardGreen, 2 -&gt; Black},
+		ImageSize -&gt; Small]]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-11.37.05.png" alt="Screenshot 2026 01 17 at 11.37.05" width="280" height="281" srcset="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/responsive/Screenshot-2026-01-17-at-11.37.05-xs.png 300w, https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-11.37.05.png 368w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
@@ -304,34 +304,34 @@
 <p class="codetext">Dynamics of a totalistic 9-neighbor CA confined to a square region of the simulation space:</p>
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="With[{
-  rule = {10, {2, 1}, {1, 1}},
-  init = ArrayPad[ConstantArray[1, {10, 10}], 45],
-  ruleRegionMask = ArrayPad[ConstantArray[1, {50, 50}], 25]},
- ListAnimate[
-  Map[ArrayPlot[# + ruleRegionMask,
-     ColorRules -> {0 -> White, 1 -> StandardGreen, 2 -> Black},
-     ImageSize -> Small] &amp;, NestList[
-    (*Compute the next CA state:*)
-    (*
-    1. Multiply the new state by the rule region mask,
-    2. multiply the negative of the rule region mask by the initial state,
-    3. Sum the resulting arrays:*)
-    (CellularAutomaton[rule, #]*
-        ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;, init, 30]]]]">With[{
-  rule = {10, {2, 1}, {1, 1}},
-  init = ArrayPad[ConstantArray[1, {10, 10}], 45],
-  ruleRegionMask = ArrayPad[ConstantArray[1, {50, 50}], 25]},
- ListAnimate[
-  Map[ArrayPlot[# + ruleRegionMask,
-     ColorRules -&gt; {0 -&gt; White, 1 -&gt; StandardGreen, 2 -&gt; Black},
-     ImageSize -&gt; Small] &amp;, NestList[
-    (*Compute the next CA state:*)
-    (*
-    1. Multiply the new state by the rule region mask,
-    2. multiply the negative of the rule region mask by the initial state,
-    3. Sum the resulting arrays:*)
-    (CellularAutomaton[rule, #]*
-        ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;, init, 30]]]]</code></pre>
+	rule = {10, {2, 1}, {1, 1}},
+	init = ArrayPad[ConstantArray[1, {10, 10}], 45],
+	ruleRegionMask = ArrayPad[ConstantArray[1, {50, 50}], 25]},
+	ListAnimate[
+		Map[ArrayPlot[# + ruleRegionMask,
+			ColorRules -> {0 -> White, 1 -> StandardGreen, 2 -> Black},
+			ImageSize -> Small] &amp;, NestList[
+				(*Compute the next CA state:*)
+				(*
+				1. Multiply the new state by the rule region mask,
+				2. multiply the negative of the rule region mask by the initial state,
+				3. Sum the resulting arrays:*)
+				(CellularAutomaton[rule, #]*
+						ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;, init, 30]]]]">With[{
+	rule = {10, {2, 1}, {1, 1}},
+	init = ArrayPad[ConstantArray[1, {10, 10}], 45],
+	ruleRegionMask = ArrayPad[ConstantArray[1, {50, 50}], 25]},
+	ListAnimate[
+		Map[ArrayPlot[# + ruleRegionMask,
+			ColorRules -&gt; {0 -&gt; White, 1 -&gt; StandardGreen, 2 -&gt; Black},
+			ImageSize -&gt; Small] &amp;, NestList[
+				(*Compute the next CA state:*)
+				(*
+				1. Multiply the new state by the rule region mask,
+				2. multiply the negative of the rule region mask by the initial state,
+				3. Sum the resulting arrays:*)
+				(CellularAutomaton[rule, #]*
+						ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;, init, 30]]]]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/squaresetup.gif" alt="squaresetup" width="280" height="280" loading="lazy" /></figure>
 </div>
@@ -351,48 +351,48 @@
 <p class="codetext">Totalistic 9-neighbor CA dynamics constrained to a region with an isolated central component subject to fixed zero boundary conditions, and a surrounding component subject to the periodic boundary conditions of the simulation space:</p>
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="With[{
-  rule = {10, {2, 1}, {1, 1}},
-  init =
-   ReplacePart[
-    ArrayPad[
-     ConstantArray[1, {11, 11}], {{45, 45}, {15, 75}}], {51, 51} -> 1],
-  ruleRegionMask =
-   Clip[Dilation[CrossMatrix[50], 10] +
-      ArrayPad[ConstantArray[1, {41, 41}], 30]] -
-    ArrayPad[ConstantArray[1, {31, 31}], 35] +
-    ArrayPad[ConstantArray[1, {21, 21}], 40]},
- ListAnimate[
-  Map[ArrayPlot[# + ruleRegionMask,
-     ColorRules -> {0 -> White, 1 -> StandardGreen, 2 -> Black},
-     ImageSize -> Small] &amp;, NestList[
-    (*Compute the next CA state:*)
-    (*
-    1. Multiply the new state by the rule region mask,
-    2. multiply the negative of the rule region mask by the initial state,
-    3. Sum the resulting arrays:*)
-    (CellularAutomaton[rule, #]*
-        ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;, init, 100]]]]">With[{
-  rule = {10, {2, 1}, {1, 1}},
-  init =
-   ReplacePart[
-    ArrayPad[
-     ConstantArray[1, {11, 11}], {{45, 45}, {15, 75}}], {51, 51} -&gt; 1],
-  ruleRegionMask =
-   Clip[Dilation[CrossMatrix[50], 10] +
-      ArrayPad[ConstantArray[1, {41, 41}], 30]] -
-    ArrayPad[ConstantArray[1, {31, 31}], 35] +
-    ArrayPad[ConstantArray[1, {21, 21}], 40]},
- ListAnimate[
-  Map[ArrayPlot[# + ruleRegionMask,
-     ColorRules -&gt; {0 -&gt; White, 1 -&gt; StandardGreen, 2 -&gt; Black},
-     ImageSize -&gt; Small] &amp;, NestList[
-    (*Compute the next CA state:*)
-    (*
-    1. Multiply the new state by the rule region mask,
-    2. multiply the negative of the rule region mask by the initial state,
-    3. Sum the resulting arrays:*)
-    (CellularAutomaton[rule, #]*
-        ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;, init, 100]]]]</code></pre>
+	rule = {10, {2, 1}, {1, 1}},
+	init =
+		ReplacePart[
+		ArrayPad[
+			ConstantArray[1, {11, 11}], {{45, 45}, {15, 75}}], {51, 51} -> 1],
+	ruleRegionMask =
+		Clip[Dilation[CrossMatrix[50], 10] +
+			ArrayPad[ConstantArray[1, {41, 41}], 30]] -
+	ArrayPad[ConstantArray[1, {31, 31}], 35] +
+		ArrayPad[ConstantArray[1, {21, 21}], 40]},
+	ListAnimate[
+		Map[ArrayPlot[# + ruleRegionMask,
+			ColorRules -> {0 -> White, 1 -> StandardGreen, 2 -> Black},
+			ImageSize -> Small] &amp;, NestList[
+				(*Compute the next CA state:*)
+				(*
+				1. Multiply the new state by the rule region mask,
+				2. multiply the negative of the rule region mask by the initial state,
+				3. Sum the resulting arrays:*)
+				(CellularAutomaton[rule, #]*
+						ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;, init, 100]]]]">With[{
+	rule = {10, {2, 1}, {1, 1}},
+	init =
+		ReplacePart[
+		ArrayPad[
+			ConstantArray[1, {11, 11}], {{45, 45}, {15, 75}}], {51, 51} -&gt; 1],
+	ruleRegionMask =
+		Clip[Dilation[CrossMatrix[50], 10] +
+			ArrayPad[ConstantArray[1, {41, 41}], 30]] -
+	ArrayPad[ConstantArray[1, {31, 31}], 35] +
+		ArrayPad[ConstantArray[1, {21, 21}], 40]},
+	ListAnimate[
+		Map[ArrayPlot[# + ruleRegionMask,
+			ColorRules -&gt; {0 -&gt; White, 1 -&gt; StandardGreen, 2 -&gt; Black},
+			ImageSize -&gt; Small] &amp;, NestList[
+				(*Compute the next CA state:*)
+				(*
+				1. Multiply the new state by the rule region mask,
+				2. multiply the negative of the rule region mask by the initial state,
+				3. Sum the resulting arrays:*)
+				(CellularAutomaton[rule, #]*
+						ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;, init, 100]]]]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/crosssetupperiodic.gif" alt="crosssetupperiodic" width="300" height="300" loading="lazy" /></figure>
 </div>
@@ -400,14 +400,14 @@
 <p>You can think of the space as wrapping around a torus like this:</p>
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="ParametricPlot3D[{(2 + Cos[v]) Cos[u], (2 + Cos[v]) Sin[u],
-  Sin[v]}, {u, 0, 2 Pi}, {v, 0, 2 Pi}, Mesh -> None,
- PlotStyle -> Texture[Import[&quot;https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/code-torus-texture.png&quot;]],
- PerformanceGoal -> &quot;Quality&quot;, Axes -> False, Boxed -> False,
- PlotRangePadding -> None, PlotRange -> All]">ParametricPlot3D[{(2 + Cos[v]) Cos[u], (2 + Cos[v]) Sin[u],
-  Sin[v]}, {u, 0, 2 Pi}, {v, 0, 2 Pi}, Mesh -&gt; None,
- PlotStyle -&gt; Texture[Import["https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/code-torus-texture.png"]],
- PerformanceGoal -&gt; "Quality", Axes -&gt; False, Boxed -&gt; False,
- PlotRangePadding -&gt; None, PlotRange -&gt; All]</code></pre>
+	Sin[v]}, {u, 0, 2 Pi}, {v, 0, 2 Pi}, Mesh -> None,
+	PlotStyle -> Texture[Import[&quot;https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/code-torus-texture.png&quot;]],
+	PerformanceGoal -> &quot;Quality&quot;, Axes -> False, Boxed -> False,
+	PlotRangePadding -> None, PlotRange -> All]">ParametricPlot3D[{(2 + Cos[v]) Cos[u], (2 + Cos[v]) Sin[u],
+	Sin[v]}, {u, 0, 2 Pi}, {v, 0, 2 Pi}, Mesh -&gt; None,
+	PlotStyle -&gt; Texture[Import["https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/code-torus-texture.png"]],
+	PerformanceGoal -&gt; "Quality", Axes -&gt; False, Boxed -&gt; False,
+	PlotRangePadding -&gt; None, PlotRange -&gt; All]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-11.45.55.png" alt="Screenshot 2026 01 17 at 11.45.55" width="225" height="205" srcset="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/responsive/Screenshot-2026-01-17-at-11.45.55-xs.png 300w, https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-11.45.55.png 402w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
@@ -416,74 +416,74 @@
 <p class="codetext">Totalistic 9-neighbor CA dynamics constrained to a region with an isolated central component subject to fixed zero boundary conditions, and a surrounding component also subject to fixed boundary conditions:</p>
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="Module[
- {steps = 100, rule = {10, {2, 1}, {1, 1}}, paddingRange = 1,
-  init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
+	{steps = 100, rule = {10, {2, 1}, {1, 1}}, paddingRange = 1,
+		init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
 
- (*Define the rule region mask and initial state:*)
- ruleRegionMask =
-  Clip[Dilation[CrossMatrix[50], 10] +
-     ArrayPad[ConstantArray[1, {41, 41}], 30]] -
-   ArrayPad[ConstantArray[1, {31, 31}], 35] +
-   ArrayPad[ConstantArray[1, {21, 21}], 40];
- init = ReplacePart[
-   ArrayPad[
-    ConstantArray[1, {11, 11}], {{45, 45}, {15, 75}}], {51, 51} -> 1];
+	(*Define the rule region mask and initial state:*)
+	ruleRegionMask =
+		Clip[Dilation[CrossMatrix[50], 10] +
+			ArrayPad[ConstantArray[1, {41, 41}], 30]] -
+	ArrayPad[ConstantArray[1, {31, 31}], 35] +
+		ArrayPad[ConstantArray[1, {21, 21}], 40];
+	init = ReplacePart[
+		ArrayPad[
+			ConstantArray[1, {11, 11}], {{45, 45}, {15, 75}}], {51, 51} -> 1];
 
- (*Pad the region mask:*)
- ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
+	(*Pad the region mask:*)
+	ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
 
- (*Define a space boundary mask and random simulation space boundary conditions:*)
- spaceBoundaryMask =
-  ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
- spaceBoundaryConditions =
-  spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
+	(*Define a space boundary mask and random simulation space boundary conditions:*)
+	spaceBoundaryMask =
+		ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
+	spaceBoundaryConditions =
+		spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
 
- (*Make a spacetime plot of the trajectory:*)
- ListAnimate[Map[
-   ArrayPlot[# + ArrayPad[ruleRegionMask, -paddingRange],
-     ColorRules -> {0 -> White, 1 -> StandardGreen, 2 -> Black},
-     ImageSize -> Small] &amp;,
-   NestList[
-    (*Compute the next CA state,
-    applying the specified boundary conditions:*)
-    ArrayPad[
-      (CellularAutomaton[rule, # + spaceBoundaryConditions]*
-           ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
-       ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]]]]">Module[
- {steps = 100, rule = {10, {2, 1}, {1, 1}}, paddingRange = 1,
-  init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
+	(*Make a spacetime plot of the trajectory:*)
+	ListAnimate[Map[
+		ArrayPlot[# + ArrayPad[ruleRegionMask, -paddingRange],
+			ColorRules -> {0 -> White, 1 -> StandardGreen, 2 -> Black},
+			ImageSize -> Small] &amp;,
+		NestList[
+			(*Compute the next CA state,
+			applying the specified boundary conditions:*)
+			ArrayPad[
+				(CellularAutomaton[rule, # + spaceBoundaryConditions]*
+						ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
+					ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]]]]">Module[
+	{steps = 100, rule = {10, {2, 1}, {1, 1}}, paddingRange = 1,
+		init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
 
- (*Define the rule region mask and initial state:*)
- ruleRegionMask =
-  Clip[Dilation[CrossMatrix[50], 10] +
-     ArrayPad[ConstantArray[1, {41, 41}], 30]] -
-   ArrayPad[ConstantArray[1, {31, 31}], 35] +
-   ArrayPad[ConstantArray[1, {21, 21}], 40];
- init = ReplacePart[
-   ArrayPad[
-    ConstantArray[1, {11, 11}], {{45, 45}, {15, 75}}], {51, 51} -&gt; 1];
+	(*Define the rule region mask and initial state:*)
+	ruleRegionMask =
+		Clip[Dilation[CrossMatrix[50], 10] +
+			ArrayPad[ConstantArray[1, {41, 41}], 30]] -
+	ArrayPad[ConstantArray[1, {31, 31}], 35] +
+		ArrayPad[ConstantArray[1, {21, 21}], 40];
+	init = ReplacePart[
+		ArrayPad[
+			ConstantArray[1, {11, 11}], {{45, 45}, {15, 75}}], {51, 51} -&gt; 1];
 
- (*Pad the region mask:*)
- ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
+	(*Pad the region mask:*)
+	ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
 
- (*Define a space boundary mask and random simulation space boundary conditions:*)
- spaceBoundaryMask =
-  ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
- spaceBoundaryConditions =
-  spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
+	(*Define a space boundary mask and random simulation space boundary conditions:*)
+	spaceBoundaryMask =
+		ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
+	spaceBoundaryConditions =
+		spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
 
- (*Make a spacetime plot of the trajectory:*)
- ListAnimate[Map[
-   ArrayPlot[# + ArrayPad[ruleRegionMask, -paddingRange],
-     ColorRules -&gt; {0 -&gt; White, 1 -&gt; StandardGreen, 2 -&gt; Black},
-     ImageSize -&gt; Small] &amp;,
-   NestList[
-    (*Compute the next CA state,
-    applying the specified boundary conditions:*)
-    ArrayPad[
-      (CellularAutomaton[rule, # + spaceBoundaryConditions]*
-           ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
-       ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]]]]</code></pre>
+	(*Make a spacetime plot of the trajectory:*)
+	ListAnimate[Map[
+		ArrayPlot[# + ArrayPad[ruleRegionMask, -paddingRange],
+			ColorRules -&gt; {0 -&gt; White, 1 -&gt; StandardGreen, 2 -&gt; Black},
+			ImageSize -&gt; Small] &amp;,
+		NestList[
+			(*Compute the next CA state,
+			applying the specified boundary conditions:*)
+			ArrayPad[
+				(CellularAutomaton[rule, # + spaceBoundaryConditions]*
+						ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
+					ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]]]]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/crosssetupconstantzero-2.gif" alt="crosssetupconstantzero 2" width="280" height="280" loading="lazy" /></figure>
 </div>
@@ -493,74 +493,74 @@
 <p class="codetext">Totalistic 9-neighbor CA dynamics constrained to a region with an isolated central component subject to fixed zero boundary conditions, and a surrounding component subject to random dynamic boundary conditions:</p>
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="Module[
- {steps = 100, rule = {10, {2, 1}, {1, 1}}, paddingRange = 1,
-  init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
+	{steps = 100, rule = {10, {2, 1}, {1, 1}}, paddingRange = 1,
+		init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
 
- (*Define the rule region mask and initial state:*)
- ruleRegionMask =
-  Clip[Dilation[CrossMatrix[50], 10] +
-     ArrayPad[ConstantArray[1, {41, 41}], 30]] -
-   ArrayPad[ConstantArray[1, {31, 31}], 35] +
-   ArrayPad[ConstantArray[1, {21, 21}], 40];
- init = ReplacePart[
-   ArrayPad[
-    ConstantArray[1, {11, 11}], {{45, 45}, {15, 75}}], {51, 51} -> 1];
+	(*Define the rule region mask and initial state:*)
+	ruleRegionMask =
+		Clip[Dilation[CrossMatrix[50], 10] +
+			ArrayPad[ConstantArray[1, {41, 41}], 30]] -
+	ArrayPad[ConstantArray[1, {31, 31}], 35] +
+		ArrayPad[ConstantArray[1, {21, 21}], 40];
+	init = ReplacePart[
+		ArrayPad[
+			ConstantArray[1, {11, 11}], {{45, 45}, {15, 75}}], {51, 51} -> 1];
 
- (*Pad the region mask:*)
- ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
+	(*Pad the region mask:*)
+	ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
 
- (*Define a space boundary mask and random simulation space boundary conditions:*)
- spaceBoundaryMask =
-  ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
- spaceBoundaryConditions :=
-  spaceBoundaryMask*RandomInteger[1, Dimensions[spaceBoundaryMask]];
+	(*Define a space boundary mask and random simulation space boundary conditions:*)
+	spaceBoundaryMask =
+		ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
+	spaceBoundaryConditions :=
+		spaceBoundaryMask*RandomInteger[1, Dimensions[spaceBoundaryMask]];
 
- (*Make a spacetime plot of the trajectory:*)
- ListAnimate[Map[
-   ArrayPlot[# + ArrayPad[ruleRegionMask, -paddingRange],
-     ColorRules -> {0 -> White, 1 -> StandardGreen, 2 -> Black},
-     ImageSize -> Small] &amp;,
-   NestList[
-    (*Compute the next CA state,
-    applying the specified boundary conditions:*)
-    ArrayPad[
-      (CellularAutomaton[rule, # + spaceBoundaryConditions]*
-           ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
-       ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]]]]">Module[
- {steps = 100, rule = {10, {2, 1}, {1, 1}}, paddingRange = 1,
-  init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
+	(*Make a spacetime plot of the trajectory:*)
+	ListAnimate[Map[
+		ArrayPlot[# + ArrayPad[ruleRegionMask, -paddingRange],
+			ColorRules -> {0 -> White, 1 -> StandardGreen, 2 -> Black},
+			ImageSize -> Small] &amp;,
+		NestList[
+			(*Compute the next CA state,
+			applying the specified boundary conditions:*)
+			ArrayPad[
+				(CellularAutomaton[rule, # + spaceBoundaryConditions]*
+						ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
+					ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]]]]">Module[
+	{steps = 100, rule = {10, {2, 1}, {1, 1}}, paddingRange = 1,
+		init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
 
- (*Define the rule region mask and initial state:*)
- ruleRegionMask =
-  Clip[Dilation[CrossMatrix[50], 10] +
-     ArrayPad[ConstantArray[1, {41, 41}], 30]] -
-   ArrayPad[ConstantArray[1, {31, 31}], 35] +
-   ArrayPad[ConstantArray[1, {21, 21}], 40];
- init = ReplacePart[
-   ArrayPad[
-    ConstantArray[1, {11, 11}], {{45, 45}, {15, 75}}], {51, 51} -&gt; 1];
+	(*Define the rule region mask and initial state:*)
+	ruleRegionMask =
+		Clip[Dilation[CrossMatrix[50], 10] +
+			ArrayPad[ConstantArray[1, {41, 41}], 30]] -
+	ArrayPad[ConstantArray[1, {31, 31}], 35] +
+		ArrayPad[ConstantArray[1, {21, 21}], 40];
+	init = ReplacePart[
+		ArrayPad[
+			ConstantArray[1, {11, 11}], {{45, 45}, {15, 75}}], {51, 51} -&gt; 1];
 
- (*Pad the region mask:*)
- ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
+	(*Pad the region mask:*)
+	ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
 
- (*Define a space boundary mask and random simulation space boundary conditions:*)
- spaceBoundaryMask =
-  ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
- spaceBoundaryConditions :=
-  spaceBoundaryMask*RandomInteger[1, Dimensions[spaceBoundaryMask]];
+	(*Define a space boundary mask and random simulation space boundary conditions:*)
+	spaceBoundaryMask =
+		ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
+	spaceBoundaryConditions :=
+		spaceBoundaryMask*RandomInteger[1, Dimensions[spaceBoundaryMask]];
 
- (*Make a spacetime plot of the trajectory:*)
- ListAnimate[Map[
-   ArrayPlot[# + ArrayPad[ruleRegionMask, -paddingRange],
-     ColorRules -&gt; {0 -&gt; White, 1 -&gt; StandardGreen, 2 -&gt; Black},
-     ImageSize -&gt; Small] &amp;,
-   NestList[
-    (*Compute the next CA state,
-    applying the specified boundary conditions:*)
-    ArrayPad[
-      (CellularAutomaton[rule, # + spaceBoundaryConditions]*
-           ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
-       ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]]]]</code></pre>
+	(*Make a spacetime plot of the trajectory:*)
+	ListAnimate[Map[
+		ArrayPlot[# + ArrayPad[ruleRegionMask, -paddingRange],
+			ColorRules -&gt; {0 -&gt; White, 1 -&gt; StandardGreen, 2 -&gt; Black},
+			ImageSize -&gt; Small] &amp;,
+		NestList[
+			(*Compute the next CA state,
+			applying the specified boundary conditions:*)
+			ArrayPad[
+				(CellularAutomaton[rule, # + spaceBoundaryConditions]*
+						ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
+					ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]]]]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/crosssetupdynamicrandom.gif" alt="crosssetupdynamicrandom" width="301" height="301" loading="lazy" /></figure>
 </div>
@@ -572,68 +572,68 @@
 <p class="codetext">Dynamics of a 3D CA confined to a complex 3D region:</p>
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="Module[
- {steps = 20, rule = {14, {2, 1}, {1, 1, 1}}, paddingRange = 1,
-  init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
+	{steps = 20, rule = {14, {2, 1}, {1, 1, 1}}, paddingRange = 1,
+		init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
 
- (*Define the rule region mask and initial state:*)
- ruleRegionMask = CellularAutomaton[rule, {{{{1}}}, 0}, {{{10}}}];
- init = ReplacePart[
-   ConstantArray[0,
-    Dimensions[ruleRegionMask]], {{1, -1, 1} -> 1, {1, -6, 6} -> 1}];
+	(*Define the rule region mask and initial state:*)
+	ruleRegionMask = CellularAutomaton[rule, {{{{1}}}, 0}, {{{10}}}];
+	init = ReplacePart[
+		ConstantArray[0,
+			Dimensions[ruleRegionMask]], {{1, -1, 1} -> 1, {1, -6, 6} -> 1}];
 
- (*Pad the region mask:*)
- ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
+	(*Pad the region mask:*)
+	ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
 
- (*Define a space boundary mask and random simulation space boundary conditions:*)
- spaceBoundaryMask =
-  ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
- spaceBoundaryConditions =
-  spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
+	(*Define a space boundary mask and random simulation space boundary conditions:*)
+	spaceBoundaryMask =
+		ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
+	spaceBoundaryConditions =
+		spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
 
- (*Make a spacetime plot of the trajectory:*)
- ListAnimate[Map[
-   ArrayPlot3D[# + ArrayPad[ruleRegionMask, -paddingRange],
-     ColorRules -> {0 | 0. -> White, 1 | 1. -> StandardGreen,
-       2 | 2. -> Black}, ImageSize -> Small] &amp;,
-   NestList[
-    (*Compute the next CA state,
-    applying the specified boundary conditions:*)
-    ArrayPad[
-      (CellularAutomaton[rule, # + spaceBoundaryConditions]*
-           ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
-       ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]],
-  AnimationRunning -> False]]">Module[
- {steps = 20, rule = {14, {2, 1}, {1, 1, 1}}, paddingRange = 1,
-  init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
+	(*Make a spacetime plot of the trajectory:*)
+	ListAnimate[Map[
+		ArrayPlot3D[# + ArrayPad[ruleRegionMask, -paddingRange],
+			ColorRules -> {0 | 0. -> White, 1 | 1. -> StandardGreen,
+				2 | 2. -> Black}, ImageSize -> Small] &amp;,
+		NestList[
+			(*Compute the next CA state,
+			applying the specified boundary conditions:*)
+			ArrayPad[
+				(CellularAutomaton[rule, # + spaceBoundaryConditions]*
+						ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
+					ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]],
+		AnimationRunning -> False]]">Module[
+	{steps = 20, rule = {14, {2, 1}, {1, 1, 1}}, paddingRange = 1,
+		init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
 
- (*Define the rule region mask and initial state:*)
- ruleRegionMask = CellularAutomaton[rule, {{{{1}}}, 0}, {{{10}}}];
- init = ReplacePart[
-   ConstantArray[0,
-    Dimensions[ruleRegionMask]], {{1, -1, 1} -&gt; 1, {1, -6, 6} -&gt; 1}];
+	(*Define the rule region mask and initial state:*)
+	ruleRegionMask = CellularAutomaton[rule, {{{{1}}}, 0}, {{{10}}}];
+	init = ReplacePart[
+		ConstantArray[0,
+			Dimensions[ruleRegionMask]], {{1, -1, 1} -&gt; 1, {1, -6, 6} -&gt; 1}];
 
- (*Pad the region mask:*)
- ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
+	(*Pad the region mask:*)
+	ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
 
- (*Define a space boundary mask and random simulation space boundary conditions:*)
- spaceBoundaryMask =
-  ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
- spaceBoundaryConditions =
-  spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
+	(*Define a space boundary mask and random simulation space boundary conditions:*)
+	spaceBoundaryMask =
+		ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
+	spaceBoundaryConditions =
+		spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
 
- (*Make a spacetime plot of the trajectory:*)
- ListAnimate[Map[
-   ArrayPlot3D[# + ArrayPad[ruleRegionMask, -paddingRange],
-     ColorRules -&gt; {0 | 0. -&gt; White, 1 | 1. -&gt; StandardGreen,
-       2 | 2. -&gt; Black}, ImageSize -&gt; Small] &amp;,
-   NestList[
-    (*Compute the next CA state,
-    applying the specified boundary conditions:*)
-    ArrayPad[
-      (CellularAutomaton[rule, # + spaceBoundaryConditions]*
-           ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
-       ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]],
-  AnimationRunning -&gt; False]]</code></pre>
+	(*Make a spacetime plot of the trajectory:*)
+	ListAnimate[Map[
+		ArrayPlot3D[# + ArrayPad[ruleRegionMask, -paddingRange],
+			ColorRules -&gt; {0 | 0. -&gt; White, 1 | 1. -&gt; StandardGreen,
+				2 | 2. -&gt; Black}, ImageSize -&gt; Small] &amp;,
+		NestList[
+			(*Compute the next CA state,
+			applying the specified boundary conditions:*)
+			ArrayPad[
+				(CellularAutomaton[rule, # + spaceBoundaryConditions]*
+						ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
+					ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]],
+		AnimationRunning -&gt; False]]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/3Dsetup.gif" alt="3Dsetup" width="300" height="326" loading="lazy" /></figure>
 </div>
@@ -641,62 +641,62 @@
 <p>And here's a simulation of the process in six dimensions, just for fun, although there's no longer a simple way to visualize its output, so all I'll show you is this preview of the final state array:</p>
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="Module[
-  {steps = 1, rule = {14, {2, 1}, Table[1, 6]}, paddingRange = 1,
-   init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
+	{steps = 1, rule = {14, {2, 1}, Table[1, 6]}, paddingRange = 1,
+		init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
 
-  (*Define the rule region mask and initial state:*)
-  ruleRegionMask =
-   CellularAutomaton[rule, RandomInteger[1, Table[3, 6]], {{{20}}}];
-  init =
-   ReplacePart[ConstantArray[0, Dimensions[ruleRegionMask]],
-    RandomInteger[3, 6] -> 1];
+	(*Define the rule region mask and initial state:*)
+	ruleRegionMask =
+		CellularAutomaton[rule, RandomInteger[1, Table[3, 6]], {{{20}}}];
+	init =
+		ReplacePart[ConstantArray[0, Dimensions[ruleRegionMask]],
+		RandomInteger[3, 6] -> 1];
 
-  (*Pad the region mask:*)
-  ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
+	(*Pad the region mask:*)
+	ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
 
-  (*Define a space boundary mask and random simulation space boundary conditions:*)
-  spaceBoundaryMask =
-   ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
-  spaceBoundaryConditions =
-   spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
+	(*Define a space boundary mask and random simulation space boundary conditions:*)
+	spaceBoundaryMask =
+		ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
+	spaceBoundaryConditions =
+		spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
 
-  (*Make a spacetime plot of the trajectory:*)
-  NestList[
-   (*Compute the next CA state,
-   applying the specified boundary conditions:*)
-   ArrayPad[
-     (CellularAutomaton[rule, # + spaceBoundaryConditions]*
-          ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
-      ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]
-  ] // Short">Module[
-  {steps = 1, rule = {14, {2, 1}, Table[1, 6]}, paddingRange = 1,
-   init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
+	(*Make a spacetime plot of the trajectory:*)
+	NestList[
+		(*Compute the next CA state,
+		applying the specified boundary conditions:*)
+		ArrayPad[
+			(CellularAutomaton[rule, # + spaceBoundaryConditions]*
+					ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
+				ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]
+	] // Short">Module[
+	{steps = 1, rule = {14, {2, 1}, Table[1, 6]}, paddingRange = 1,
+		init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
 
-  (*Define the rule region mask and initial state:*)
-  ruleRegionMask =
-   CellularAutomaton[rule, RandomInteger[1, Table[3, 6]], {{{20}}}];
-  init =
-   ReplacePart[ConstantArray[0, Dimensions[ruleRegionMask]],
-    RandomInteger[3, 6] -&gt; 1];
+	(*Define the rule region mask and initial state:*)
+	ruleRegionMask =
+		CellularAutomaton[rule, RandomInteger[1, Table[3, 6]], {{{20}}}];
+	init =
+		ReplacePart[ConstantArray[0, Dimensions[ruleRegionMask]],
+		RandomInteger[3, 6] -&gt; 1];
 
-  (*Pad the region mask:*)
-  ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
+	(*Pad the region mask:*)
+	ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
 
-  (*Define a space boundary mask and random simulation space boundary conditions:*)
-  spaceBoundaryMask =
-   ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
-  spaceBoundaryConditions =
-   spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
+	(*Define a space boundary mask and random simulation space boundary conditions:*)
+	spaceBoundaryMask =
+		ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
+	spaceBoundaryConditions =
+		spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
 
-  (*Make a spacetime plot of the trajectory:*)
-  NestList[
-   (*Compute the next CA state,
-   applying the specified boundary conditions:*)
-   ArrayPad[
-     (CellularAutomaton[rule, # + spaceBoundaryConditions]*
-          ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
-      ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]
-  ] // Short</code></pre>
+	(*Make a spacetime plot of the trajectory:*)
+	NestList[
+		(*Compute the next CA state,
+		applying the specified boundary conditions:*)
+		ArrayPad[
+			(CellularAutomaton[rule, # + spaceBoundaryConditions]*
+					ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
+				ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]
+	] // Short</code></pre>
 <div class="wl-out">
 <div class="wl-result"><div class="wl-result-text">{{{&lt;&lt;1&gt;&gt;},{&lt;&lt;1&gt;&gt;},{{&lt;&lt;1&gt;&gt;},{{&lt;&lt;1&gt;&gt;},&lt;&lt;1&gt;&gt;,{{{0,0,0},{0,0,0},{0,0,0}},&lt;&lt;1&gt;&gt;,&lt;&lt;1&gt;&gt;}},{&lt;&lt;1&gt;&gt;}}},{&lt;&lt;1&gt;&gt;}}</div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/patchwork-with-coexisting-cellular-automata/data/output-14.wl"></button></div>
 </div>
@@ -708,41 +708,41 @@
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="SeedRandom[0];
 maze = With[{dims = {10, 10}, s = 40},
-   1 - ImageData[
-     Binarize[
-      ImageCrop[
-       ColorConvert[
-        Rasterize[
-         Graph[FindSpanningTree[
-           GridGraph[dims,
-            EdgeWeight ->
-             RandomReal[10, (2 Times @@ dims) - Total[dims]]]],
-          {BaseStyle -> {Directive[Black, EdgeForm[], Opacity[1]]},
-           VertexShapeFunction -> (Rectangle[#1 + First[dims]/s, #1 -
-                Last[dims]/s] &amp;),
-           EdgeShapeFunction -> (Rectangle[#1[[1]] +
-                First[dims]/s, #1[[2]] - Last[dims]/s] &amp;)},
-          ImageSize -> Medium, PlotRangePadding -> None],
-         RasterSize -> {101, 101}], &quot;Grayscale&quot;]]]]];
+	1 - ImageData[
+		Binarize[
+			ImageCrop[
+				ColorConvert[
+					Rasterize[
+						Graph[FindSpanningTree[
+							GridGraph[dims,
+								EdgeWeight ->
+									RandomReal[10, (2 Times @@ dims) - Total[dims]]]],
+							{BaseStyle -> {Directive[Black, EdgeForm[], Opacity[1]]},
+								VertexShapeFunction -> (Rectangle[#1 + First[dims]/s, #1 -
+									Last[dims]/s] &amp;),
+								EdgeShapeFunction -> (Rectangle[#1[[1]] +
+										First[dims]/s, #1[[2]] - Last[dims]/s] &amp;)},
+							ImageSize -> Medium, PlotRangePadding -> None],
+						RasterSize -> {101, 101}], &quot;Grayscale&quot;]]]]];
 
 ArrayPlot[maze, ImageSize -> Small]">SeedRandom[0];
 maze = With[{dims = {10, 10}, s = 40},
-   1 - ImageData[
-     Binarize[
-      ImageCrop[
-       ColorConvert[
-        Rasterize[
-         Graph[FindSpanningTree[
-           GridGraph[dims,
-            EdgeWeight -&gt;
-             RandomReal[10, (2 Times @@ dims) - Total[dims]]]],
-          {BaseStyle -&gt; {Directive[Black, EdgeForm[], Opacity[1]]},
-           VertexShapeFunction -&gt; (Rectangle[#1 + First[dims]/s, #1 -
-                Last[dims]/s] &amp;),
-           EdgeShapeFunction -&gt; (Rectangle[#1[[1]] +
-                First[dims]/s, #1[[2]] - Last[dims]/s] &amp;)},
-          ImageSize -&gt; Medium, PlotRangePadding -&gt; None],
-         RasterSize -&gt; {101, 101}], "Grayscale"]]]]];
+	1 - ImageData[
+		Binarize[
+			ImageCrop[
+				ColorConvert[
+					Rasterize[
+						Graph[FindSpanningTree[
+							GridGraph[dims,
+								EdgeWeight -&gt;
+									RandomReal[10, (2 Times @@ dims) - Total[dims]]]],
+							{BaseStyle -&gt; {Directive[Black, EdgeForm[], Opacity[1]]},
+								VertexShapeFunction -&gt; (Rectangle[#1 + First[dims]/s, #1 -
+									Last[dims]/s] &amp;),
+								EdgeShapeFunction -&gt; (Rectangle[#1[[1]] +
+										First[dims]/s, #1[[2]] - Last[dims]/s] &amp;)},
+							ImageSize -&gt; Medium, PlotRangePadding -&gt; None],
+						RasterSize -&gt; {101, 101}], "Grayscale"]]]]];
 
 ArrayPlot[maze, ImageSize -&gt; Small]</code></pre>
 <div class="wl-out">
@@ -752,66 +752,66 @@ ArrayPlot[maze, ImageSize -&gt; Small]</code></pre>
 <p class="codetext">Compute the trajectory of a 9-neighbour 2D totalistic CA confined by the mask:</p>
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="Module[
- {steps = 200, rule = {10(*RandomInteger[511]*2*), {2, 1}, {1, 1}},
-  paddingRange = 1,
-  init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
+	{steps = 200, rule = {10(*RandomInteger[511]*2*), {2, 1}, {1, 1}},
+		paddingRange = 1,
+		init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
 
- (*Define the rule region mask and initial state:*)
- ruleRegionMask = maze;
- init = ReplacePart[
-   ConstantArray[0, Dimensions[ruleRegionMask]], {3, 2} -> 1];
+	(*Define the rule region mask and initial state:*)
+	ruleRegionMask = maze;
+	init = ReplacePart[
+		ConstantArray[0, Dimensions[ruleRegionMask]], {3, 2} -> 1];
 
- (*Pad the region mask:*)
- ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
+	(*Pad the region mask:*)
+	ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
 
- (*Define a space boundary mask and random simulation space boundary conditions:*)
- spaceBoundaryMask =
-  ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
- spaceBoundaryConditions =
-  spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
+	(*Define a space boundary mask and random simulation space boundary conditions:*)
+	spaceBoundaryMask =
+		ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
+	spaceBoundaryConditions =
+		spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
 
- (*Make a spacetime plot of the trajectory:*)
- ListAnimate[Map[
-   ArrayPlot[# + ArrayPad[ruleRegionMask, -paddingRange],
-     ColorRules -> {0 | 0. -> White, 1 | 1. -> StandardGreen,
-       2 | 2. -> Black}, ImageSize -> Small] &amp;,
-   NestList[
-    (*Compute the next CA state,
-    applying the specified boundary conditions:*)
-    ArrayPad[
-      (CellularAutomaton[rule, # + spaceBoundaryConditions]*
-           ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
-       ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]]]]">Module[
- {steps = 200, rule = {10(*RandomInteger[511]*2*), {2, 1}, {1, 1}},
-  paddingRange = 1,
-  init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
+	(*Make a spacetime plot of the trajectory:*)
+	ListAnimate[Map[
+		ArrayPlot[# + ArrayPad[ruleRegionMask, -paddingRange],
+			ColorRules -> {0 | 0. -> White, 1 | 1. -> StandardGreen,
+				2 | 2. -> Black}, ImageSize -> Small] &amp;,
+		NestList[
+			(*Compute the next CA state,
+			applying the specified boundary conditions:*)
+			ArrayPad[
+				(CellularAutomaton[rule, # + spaceBoundaryConditions]*
+						ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
+					ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]]]]">Module[
+	{steps = 200, rule = {10(*RandomInteger[511]*2*), {2, 1}, {1, 1}},
+		paddingRange = 1,
+		init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
 
- (*Define the rule region mask and initial state:*)
- ruleRegionMask = maze;
- init = ReplacePart[
-   ConstantArray[0, Dimensions[ruleRegionMask]], {3, 2} -&gt; 1];
+	(*Define the rule region mask and initial state:*)
+	ruleRegionMask = maze;
+	init = ReplacePart[
+		ConstantArray[0, Dimensions[ruleRegionMask]], {3, 2} -&gt; 1];
 
- (*Pad the region mask:*)
- ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
+	(*Pad the region mask:*)
+	ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
 
- (*Define a space boundary mask and random simulation space boundary conditions:*)
- spaceBoundaryMask =
-  ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
- spaceBoundaryConditions =
-  spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
+	(*Define a space boundary mask and random simulation space boundary conditions:*)
+	spaceBoundaryMask =
+		ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
+	spaceBoundaryConditions =
+		spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
 
- (*Make a spacetime plot of the trajectory:*)
- ListAnimate[Map[
-   ArrayPlot[# + ArrayPad[ruleRegionMask, -paddingRange],
-     ColorRules -&gt; {0 | 0. -&gt; White, 1 | 1. -&gt; StandardGreen,
-       2 | 2. -&gt; Black}, ImageSize -&gt; Small] &amp;,
-   NestList[
-    (*Compute the next CA state,
-    applying the specified boundary conditions:*)
-    ArrayPad[
-      (CellularAutomaton[rule, # + spaceBoundaryConditions]*
-           ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
-       ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]]]]</code></pre>
+	(*Make a spacetime plot of the trajectory:*)
+	ListAnimate[Map[
+		ArrayPlot[# + ArrayPad[ruleRegionMask, -paddingRange],
+			ColorRules -&gt; {0 | 0. -&gt; White, 1 | 1. -&gt; StandardGreen,
+				2 | 2. -&gt; Black}, ImageSize -&gt; Small] &amp;,
+		NestList[
+			(*Compute the next CA state,
+			applying the specified boundary conditions:*)
+			ArrayPad[
+				(CellularAutomaton[rule, # + spaceBoundaryConditions]*
+						ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
+					ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]]]]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/mazesetup.gif" alt="mazesetup" width="300" height="300" loading="lazy" /></figure>
 </div>
@@ -830,66 +830,66 @@ ArrayPlot[inkFlower, ImageSize -&gt; Small]</code></pre>
 <p class="codetext">Compute the trajectory of a 9-neighbour 2D totalistic CA confined by the mask:</p>
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="Module[
- {steps = 200, rule = {10(*RandomInteger[511]*2*), {2, 1}, {1, 1}},
-  paddingRange = 1,
-  init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
+	{steps = 200, rule = {10(*RandomInteger[511]*2*), {2, 1}, {1, 1}},
+		paddingRange = 1,
+		init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
 
- (*Define the rule region mask and initial state:*)
- ruleRegionMask = maze;
- init = ReplacePart[
-   ConstantArray[0, Dimensions[ruleRegionMask]], {3, 2} -> 1];
+	(*Define the rule region mask and initial state:*)
+	ruleRegionMask = maze;
+	init = ReplacePart[
+		ConstantArray[0, Dimensions[ruleRegionMask]], {3, 2} -> 1];
 
- (*Pad the region mask:*)
- ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
+	(*Pad the region mask:*)
+	ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
 
- (*Define a space boundary mask and random simulation space boundary conditions:*)
- spaceBoundaryMask =
-  ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
- spaceBoundaryConditions =
-  spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
+	(*Define a space boundary mask and random simulation space boundary conditions:*)
+	spaceBoundaryMask =
+		ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
+	spaceBoundaryConditions =
+		spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
 
- (*Make a spacetime plot of the trajectory:*)
- ListAnimate[Map[
-   ArrayPlot[# + ArrayPad[ruleRegionMask, -paddingRange],
-     ColorRules -> {0 | 0. -> White, 1 | 1. -> StandardGreen,
-       2 | 2. -> Black}, ImageSize -> Small] &amp;,
-   NestList[
-    (*Compute the next CA state,
-    applying the specified boundary conditions:*)
-    ArrayPad[
-      (CellularAutomaton[rule, # + spaceBoundaryConditions]*
-           ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
-       ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]]]]">Module[
- {steps = 200, rule = {10(*RandomInteger[511]*2*), {2, 1}, {1, 1}},
-  paddingRange = 1,
-  init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
+	(*Make a spacetime plot of the trajectory:*)
+	ListAnimate[Map[
+		ArrayPlot[# + ArrayPad[ruleRegionMask, -paddingRange],
+			ColorRules -> {0 | 0. -> White, 1 | 1. -> StandardGreen,
+				2 | 2. -> Black}, ImageSize -> Small] &amp;,
+		NestList[
+			(*Compute the next CA state,
+			applying the specified boundary conditions:*)
+			ArrayPad[
+				(CellularAutomaton[rule, # + spaceBoundaryConditions]*
+						ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
+					ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]]]]">Module[
+	{steps = 200, rule = {10(*RandomInteger[511]*2*), {2, 1}, {1, 1}},
+		paddingRange = 1,
+		init, ruleRegionMask, spaceBoundaryMask, spaceBoundaryConditions},
 
- (*Define the rule region mask and initial state:*)
- ruleRegionMask = maze;
- init = ReplacePart[
-   ConstantArray[0, Dimensions[ruleRegionMask]], {3, 2} -&gt; 1];
+	(*Define the rule region mask and initial state:*)
+	ruleRegionMask = maze;
+	init = ReplacePart[
+		ConstantArray[0, Dimensions[ruleRegionMask]], {3, 2} -&gt; 1];
 
- (*Pad the region mask:*)
- ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
+	(*Pad the region mask:*)
+	ruleRegionMask = ArrayPad[ruleRegionMask, paddingRange];
 
- (*Define a space boundary mask and random simulation space boundary conditions:*)
- spaceBoundaryMask =
-  ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
- spaceBoundaryConditions =
-  spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
+	(*Define a space boundary mask and random simulation space boundary conditions:*)
+	spaceBoundaryMask =
+		ArrayPad[ConstantArray[0, Dimensions[init]], paddingRange, 1];
+	spaceBoundaryConditions =
+		spaceBoundaryMask*ConstantArray[0, Dimensions[spaceBoundaryMask]];
 
- (*Make a spacetime plot of the trajectory:*)
- ListAnimate[Map[
-   ArrayPlot[# + ArrayPad[ruleRegionMask, -paddingRange],
-     ColorRules -&gt; {0 | 0. -&gt; White, 1 | 1. -&gt; StandardGreen,
-       2 | 2. -&gt; Black}, ImageSize -&gt; Small] &amp;,
-   NestList[
-    (*Compute the next CA state,
-    applying the specified boundary conditions:*)
-    ArrayPad[
-      (CellularAutomaton[rule, # + spaceBoundaryConditions]*
-           ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
-       ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]]]]</code></pre>
+	(*Make a spacetime plot of the trajectory:*)
+	ListAnimate[Map[
+		ArrayPlot[# + ArrayPad[ruleRegionMask, -paddingRange],
+			ColorRules -&gt; {0 | 0. -&gt; White, 1 | 1. -&gt; StandardGreen,
+				2 | 2. -&gt; Black}, ImageSize -&gt; Small] &amp;,
+		NestList[
+			(*Compute the next CA state,
+			applying the specified boundary conditions:*)
+			ArrayPad[
+				(CellularAutomaton[rule, # + spaceBoundaryConditions]*
+						ruleRegionMask) + (#*(1 - ruleRegionMask)) &amp;@
+					ArrayPad[#, paddingRange], -paddingRange] &amp;, init, steps]]]]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/flowersetup.gif" alt="flowersetup" width="300" height="308" loading="lazy" /></figure>
 </div>
@@ -942,69 +942,72 @@ ArrayPlot[inkFlower, ImageSize -&gt; Small]</code></pre>
 <p>This next code snippet demonstrates the process I settled on in my final implementation to compute a single Coexisting CA simulation step. I've included comments to describe the process alongside the code, and calls to Echo and EchoFunction to show key variables generated or used throughout its execution.</p>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="With[
-  {dims = {10, 10}},
-  (*Define a list of rules and an initial state:*)
-  {rules = ({#1, {2, 1}, {1, 1}} &amp;) /@ {806, 552},
-   init = EchoFunction[&quot;Initial state:&quot;, ArrayPlot[#, ImageSize -> Tiny]&amp; ]@ReplacePart[
-      ConstantArray[1, dims],
-      Map[If[EvenQ[#], Floor[#/2], Floor[#/2 + 1]] &amp;, dims] -> 0]},
-  (*Define the spatial domains of each rule*)
-  {(*spatialDomains is an array where each cell is a positive integer corresponding to the index of the rule in the supplied rule list,
-   or zero to define regions that are not the domain of any rule:*)
-   spatialDomains =
-    EchoFunction[&quot;Spatial domains array:&quot;, ArrayPlot[#, ImageSize -> Tiny]
- &amp; ]@Array[If[#2 > Last[dims]/2, 2, 1] &amp;, dims]},
-  {(*Define domain binary masks using the spatialDomains array:*)
-   domainMasks = Echo[#, &quot;Binary rule domain masks:&quot;] &amp;@Map[
+	{dims = {10, 10}},
+	(*Define a list of rules and an initial state:*)
+	{rules = ({#1, {2, 1}, {1, 1}} &amp;) /@ {806, 552},
+		init = EchoFunction[&quot;Initial state:&quot;, ArrayPlot[#, ImageSize -> Tiny]&amp;]@ReplacePart[
+			ConstantArray[1, dims],
+			Map[If[EvenQ[#], Floor[#/2], Floor[#/2 + 1]] &amp;, dims] -> 0]},
+	(*Define the spatial domains of each rule*)
+	{(*spatialDomains is an array where each cell is a positive integer corresponding to the index of the rule in the supplied rule list,
+		or zero to define regions that are not the domain of any rule:*)
+		spatialDomains =
+			EchoFunction[
+			&quot;Spatial domains array:&quot;,
+			ArrayPlot[#, ImageSize -> Tiny] &amp;]@Array[If[#2 > Last[dims]/2, 2, 1] &amp;, dims]},
+	{(*Define domain binary masks using the spatialDomains array:*)
+		domainMasks = Echo[#, &quot;Binary rule domain masks:&quot;] &amp;@Map[
 
-      SparseArray[Thread[Position[spatialDomains, #] -> 1],
-        Dimensions[init]] &amp;,
-      			Range[Length[rules]]],
-   (*Define boundary conditions as functions of the state array:*)
-   (*Mask along the perimeter of the state array:*)
-   globalMask = (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][
-         Dimensions[init]] &amp;)[init],
-   (*With zeros in the mask region:*)globalMaskValues = (0 &amp;)[init]},
-  (*Apply the rules to the state array,
-  clip the results to their domain masks,
-  take the sum of the resulting state array parts,
-  and apply the global boundary conditions:*)
-  Total[MapThread[
-      CellularAutomaton[#1, init, {{{1}}}] #2 &amp;, {rules,
-       domainMasks}]] globalMask + (1 - globalMask) globalMaskValues
-  ] // ArrayPlot[#, PlotLegends -> Automatic, ImageSize -> Small] &amp;">With[
-  {dims = {10, 10}},
-  (*Define a list of rules and an initial state:*)
-  {rules = ({#1, {2, 1}, {1, 1}} &amp;) /@ {806, 552},
-   init = <span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">EchoFunction[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">EchoFunction["Initial state:", ArrayPlot[#, ImageSize -&gt; Tiny]&amp; ]</span><span class="wl-assoc-text" style="display: none !important;">EchoFunction["Initial state:", ArrayPlot[#, ImageSize -&gt; Tiny]&amp; ]</span></span>@ReplacePart[
-      ConstantArray[1, dims],
-      Map[If[EvenQ[#], Floor[#/2], Floor[#/2 + 1]] &amp;, dims] -&gt; 0]},
-  (*Define the spatial domains of each rule*)
-  {(*spatialDomains is an array where each cell is a positive integer corresponding to the index of the rule in the supplied rule list,
-   or zero to define regions that are not the domain of any rule:*)
-   spatialDomains =
-    <span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">EchoFunction[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">EchoFunction["Spatial domains array:", ArrayPlot[#, ImageSize -&gt; Tiny]
- &amp; ]</span><span class="wl-assoc-text" style="display: none !important;">EchoFunction["Spatial domains array:", ArrayPlot[#, ImageSize -&gt; Tiny]
- &amp; ]</span></span>@Array[If[#2 &gt; Last[dims]/2, 2, 1] &amp;, dims]},
-  {(*Define domain binary masks using the spatialDomains array:*)
-   domainMasks = <span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Echo[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Echo[#, "Binary rule domain masks:"]</span><span class="wl-assoc-text" style="display: none !important;">Echo[#, "Binary rule domain masks:"]</span></span> &amp;@Map[
+			SparseArray[Thread[Position[spatialDomains, #] -> 1],
+				Dimensions[init]] &amp;,
+			Range[Length[rules]]],
+		(*Define boundary conditions as functions of the state array:*)
+		(*Mask along the perimeter of the state array:*)
+		globalMask = (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][
+			Dimensions[init]] &amp;)[init],
+		(*With zeros in the mask region:*)globalMaskValues = (0 &amp;)[init]},
+	(*Apply the rules to the state array,
+	clip the results to their domain masks,
+	take the sum of the resulting state array parts,
+	and apply the global boundary conditions:*)
+	Total[MapThread[
+		CellularAutomaton[#1, init, {{{1}}}] #2 &amp;, {rules,
+			domainMasks}]] globalMask + (1 - globalMask) globalMaskValues
+	] // ArrayPlot[#, PlotLegends -> Automatic, ImageSize -> Small] &amp;">With[
+	{dims = {10, 10}},
+	(*Define a list of rules and an initial state:*)
+	{rules = ({#1, {2, 1}, {1, 1}} &amp;) /@ {806, 552},
+		init = <span class="wl-assoc-container" style="--lead:4ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">EchoFunction[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">EchoFunction["Initial state:", ArrayPlot[#, ImageSize -&gt; Tiny]&amp;]</span><span class="wl-assoc-text" style="display: none !important;">EchoFunction["Initial state:", ArrayPlot[#, ImageSize -&gt; Tiny]&amp;]</span></span>@ReplacePart[
+			ConstantArray[1, dims],
+			Map[If[EvenQ[#], Floor[#/2], Floor[#/2 + 1]] &amp;, dims] -&gt; 0]},
+	(*Define the spatial domains of each rule*)
+	{(*spatialDomains is an array where each cell is a positive integer corresponding to the index of the rule in the supplied rule list,
+		or zero to define regions that are not the domain of any rule:*)
+		spatialDomains =
+			<span class="wl-assoc-container" style="--lead:6ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">EchoFunction[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">EchoFunction[
+	"Spatial domains array:",
+	ArrayPlot[#, ImageSize -&gt; Tiny] &amp;]</span><span class="wl-assoc-text" style="display: none !important;">EchoFunction[
+	"Spatial domains array:",
+	ArrayPlot[#, ImageSize -&gt; Tiny] &amp;]</span></span>@Array[If[#2 &gt; Last[dims]/2, 2, 1] &amp;, dims]},
+	{(*Define domain binary masks using the spatialDomains array:*)
+		domainMasks = <span class="wl-assoc-container" style="--lead:4ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Echo[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Echo[#, "Binary rule domain masks:"]</span><span class="wl-assoc-text" style="display: none !important;">Echo[#, "Binary rule domain masks:"]</span></span> &amp;@Map[
 
-      SparseArray[Thread[Position[spatialDomains, #] -&gt; 1],
-        Dimensions[init]] &amp;,
-      			Range[Length[rules]]],
-   (*Define boundary conditions as functions of the state array:*)
-   (*Mask along the perimeter of the state array:*)
-   globalMask = (1 - ResourceFunction["PerimeterMaskArray"][
-         Dimensions[init]] &amp;)[init],
-   (*With zeros in the mask region:*)globalMaskValues = (0 &amp;)[init]},
-  (*Apply the rules to the state array,
-  clip the results to their domain masks,
-  take the sum of the resulting state array parts,
-  and apply the global boundary conditions:*)
-  Total[MapThread[
-      CellularAutomaton[#1, init, {{{1}}}] #2 &amp;, {rules,
-       domainMasks}]] globalMask + (1 - globalMask) globalMaskValues
-  ] // ArrayPlot[#, PlotLegends -&gt; Automatic, ImageSize -&gt; Small] &amp;</code></pre>
+			SparseArray[Thread[Position[spatialDomains, #] -&gt; 1],
+				Dimensions[init]] &amp;,
+			Range[Length[rules]]],
+		(*Define boundary conditions as functions of the state array:*)
+		(*Mask along the perimeter of the state array:*)
+		globalMask = (1 - ResourceFunction["PerimeterMaskArray"][
+			Dimensions[init]] &amp;)[init],
+		(*With zeros in the mask region:*)globalMaskValues = (0 &amp;)[init]},
+	(*Apply the rules to the state array,
+	clip the results to their domain masks,
+	take the sum of the resulting state array parts,
+	and apply the global boundary conditions:*)
+	Total[MapThread[
+		CellularAutomaton[#1, init, {{{1}}}] #2 &amp;, {rules,
+			domainMasks}]] globalMask + (1 - globalMask) globalMaskValues
+	] // ArrayPlot[#, PlotLegends -&gt; Automatic, ImageSize -&gt; Small] &amp;</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-12.03.30.png" alt="Screenshot 2026 01 17 at 12.03.30" width="600" height="496" srcset="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/responsive/Screenshot-2026-01-17-at-12.03.30-xs.png 300w, https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/responsive/Screenshot-2026-01-17-at-12.03.30-sm.png 480w, https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/responsive/Screenshot-2026-01-17-at-12.03.30-md.png 768w, https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-12.03.30.png 1166w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
@@ -1057,17 +1060,17 @@ background = Colorize[domainMasks, ColorFunction -&gt; (cf[1 + n*#] &amp;)]</cod
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="ClearAll[traj]
 traj = CoexistingCellularAutomata[
-   	(*List of rules:*)rules,
-   	(*Domain masks:*)domainMasks,
-   	(*Initial state:*)init,
-   	(*Number of steps:*)100];
+	(*List of rules:*)rules,
+	(*Domain masks:*)domainMasks,
+	(*Initial state:*)init,
+	(*Number of steps:*)100];
 
 Shallow[traj]">ClearAll[traj]
 traj = CoexistingCellularAutomata[
-   	(*List of rules:*)rules,
-   	(*Domain masks:*)domainMasks,
-   	(*Initial state:*)init,
-   	(*Number of steps:*)100];
+	(*List of rules:*)rules,
+	(*Domain masks:*)domainMasks,
+	(*Initial state:*)init,
+	(*Number of steps:*)100];
 
 Shallow[traj]</code></pre>
 <div class="wl-out">
@@ -1078,18 +1081,18 @@ Shallow[traj]</code></pre>
 <p class="codetext">Animate the resulting simulation of interacting CAs, using the masks to colour the frames:</p>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="With[{legend = SwatchLegend[cf /@ Range[n], rules]}, ListAnimate[Map[
-   Labeled[Image[
-      ImageCompose[
-       background,
-       {RemoveBackground[Image[#], White], .5}],
-      ImageSize -> Medium],
-     legend, Right] &amp;, traj]]]">With[{legend = SwatchLegend[cf /@ Range[n], rules]}, ListAnimate[Map[
-   Labeled[Image[
-      ImageCompose[
-       background,
-       {RemoveBackground[Image[#], White], .5}],
-      ImageSize -&gt; Medium],
-     legend, Right] &amp;, traj]]]</code></pre>
+	Labeled[Image[
+		ImageCompose[
+			background,
+			{RemoveBackground[Image[#], White], .5}],
+		ImageSize -> Medium],
+		legend, Right] &amp;, traj]]]">With[{legend = SwatchLegend[cf /@ Range[n], rules]}, ListAnimate[Map[
+	Labeled[Image[
+		ImageCompose[
+			background,
+			{RemoveBackground[Image[#], White], .5}],
+		ImageSize -&gt; Medium],
+		legend, Right] &amp;, traj]]]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/voronoisetup-2.gif" alt="voronoisetup 2" width="650" height="473" loading="lazy" /></figure>
 </div>
@@ -1102,10 +1105,10 @@ Shallow[traj]</code></pre>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="ClearAll[pictureMask]
 pictureMask = With[{img = ImageResize[Import[&quot;https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/code-selfie-source.png&quot;], 100, Resampling -> &quot;Nearest&quot;]},
-   Image[Binarize[img, .5] + Binarize[img, .6], ImageSize -> Medium]];
+	Image[Binarize[img, .5] + Binarize[img, .6], ImageSize -> Medium]];
 ImageAdjust[pictureMask]">ClearAll[pictureMask]
 pictureMask = With[{img = ImageResize[Import["https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/code-selfie-source.png"], 100, Resampling -&gt; "Nearest"]},
-   Image[Binarize[img, .5] + Binarize[img, .6], ImageSize -&gt; Medium]];
+	Image[Binarize[img, .5] + Binarize[img, .6], ImageSize -&gt; Medium]];
 ImageAdjust[pictureMask]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-12.15.31.png" alt="Screenshot 2026 01 17 at 12.15.31" width="302" height="192" srcset="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/responsive/Screenshot-2026-01-17-at-12.15.31-xs.png 300w, https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/responsive/Screenshot-2026-01-17-at-12.15.31-sm.png 480w, https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-12.15.31.png 512w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
@@ -1114,74 +1117,74 @@ ImageAdjust[pictureMask]</code></pre>
 <p class="codetext">Set up and run a 20 step simulation with the chosen rules, rule domains defined by the image mask, and an initial condition array made of all zeros:</p>
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="With[
- (*Define parameters of the simulation:*)
- {simDuration = 20,
-  rules = ({#1, {2, 1}, {1, 1}} &amp;) /@ {945, 92},
-  init = ConstantArray[0, Reverse[ImageDimensions[pictureMask]]],
-  domainMasks = Rationalize[(2 - ImageData[pictureMask])],
-  cf = ColorData[10]},
+	(*Define parameters of the simulation:*)
+	{simDuration = 20,
+		rules = ({#1, {2, 1}, {1, 1}} &amp;) /@ {945, 92},
+		init = ConstantArray[0, Reverse[ImageDimensions[pictureMask]]],
+		domainMasks = Rationalize[(2 - ImageData[pictureMask])],
+		cf = ColorData[10]},
 
- (*Prepare the background and legend:*)
- {background =
-   Colorize[domainMasks,
-    ColorRules ->
-     Prepend[Thread[# -> cf /@ #] &amp;@Range[Length[rules]],
-      0 -> LightGray]],
-  legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
+	(*Prepare the background and legend:*)
+	{background =
+			Colorize[domainMasks,
+			ColorRules ->
+				Prepend[Thread[# -> cf /@ #] &amp;@Range[Length[rules]],
+				0 -> LightGray]],
+		legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
 
- (*Compute trajectory:*)
- {traj = CoexistingCellularAutomata[
-    	(*List of rules:*)rules,
-    	(*Domain masks:*)domainMasks,
-    	(*Initial state:*)init,
-    	(*Number of steps:*)simDuration,
-    	&quot;GlobalMaskFunction&quot; -> (1 &amp;),
-    	&quot;GlobalMaskValueFunction&quot; -> (0 &amp;)
-    ]},
+	(*Compute trajectory:*)
+	{traj = CoexistingCellularAutomata[
+		(*List of rules:*)rules,
+		(*Domain masks:*)domainMasks,
+		(*Initial state:*)init,
+		(*Number of steps:*)simDuration,
+		&quot;GlobalMaskFunction&quot; -> (1 &amp;),
+		&quot;GlobalMaskValueFunction&quot; -> (0 &amp;)
+		]},
 
- (*Animate trajectory frames:*)
- ListAnimate[Map[
-   Labeled[Image[
-      ImageCompose[
-       background,
-       {RemoveBackground[Image[1 - #], White], .5}],
-      ImageSize -> Medium],
-     legend, Right] &amp;, traj]]
- ]">With[
- (*Define parameters of the simulation:*)
- {simDuration = 20,
-  rules = ({#1, {2, 1}, {1, 1}} &amp;) /@ {945, 92},
-  init = ConstantArray[0, Reverse[ImageDimensions[pictureMask]]],
-  domainMasks = Rationalize[(2 - ImageData[pictureMask])],
-  cf = ColorData[10]},
+	(*Animate trajectory frames:*)
+	ListAnimate[Map[
+		Labeled[Image[
+			ImageCompose[
+				background,
+				{RemoveBackground[Image[1 - #], White], .5}],
+			ImageSize -> Medium],
+			legend, Right] &amp;, traj]]
+	]">With[
+	(*Define parameters of the simulation:*)
+	{simDuration = 20,
+		rules = ({#1, {2, 1}, {1, 1}} &amp;) /@ {945, 92},
+		init = ConstantArray[0, Reverse[ImageDimensions[pictureMask]]],
+		domainMasks = Rationalize[(2 - ImageData[pictureMask])],
+		cf = ColorData[10]},
 
- (*Prepare the background and legend:*)
- {background =
-   Colorize[domainMasks,
-    ColorRules -&gt;
-     Prepend[Thread[# -&gt; cf /@ #] &amp;@Range[Length[rules]],
-      0 -&gt; LightGray]],
-  legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
+	(*Prepare the background and legend:*)
+	{background =
+			Colorize[domainMasks,
+			ColorRules -&gt;
+				Prepend[Thread[# -&gt; cf /@ #] &amp;@Range[Length[rules]],
+				0 -&gt; LightGray]],
+		legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
 
- (*Compute trajectory:*)
- {traj = CoexistingCellularAutomata[
-    	(*List of rules:*)rules,
-    	(*Domain masks:*)domainMasks,
-    	(*Initial state:*)init,
-    	(*Number of steps:*)simDuration,
-    	"GlobalMaskFunction" -&gt; (1 &amp;),
-    	"GlobalMaskValueFunction" -&gt; (0 &amp;)
-    ]},
+	(*Compute trajectory:*)
+	{traj = CoexistingCellularAutomata[
+		(*List of rules:*)rules,
+		(*Domain masks:*)domainMasks,
+		(*Initial state:*)init,
+		(*Number of steps:*)simDuration,
+		"GlobalMaskFunction" -&gt; (1 &amp;),
+		"GlobalMaskValueFunction" -&gt; (0 &amp;)
+		]},
 
- (*Animate trajectory frames:*)
- ListAnimate[Map[
-   Labeled[Image[
-      ImageCompose[
-       background,
-       {RemoveBackground[Image[1 - #], White], .5}],
-      ImageSize -&gt; Medium],
-     legend, Right] &amp;, traj]]
- ]</code></pre>
+	(*Animate trajectory frames:*)
+	ListAnimate[Map[
+		Labeled[Image[
+			ImageCompose[
+				background,
+				{RemoveBackground[Image[1 - #], White], .5}],
+			ImageSize -&gt; Medium],
+			legend, Right] &amp;, traj]]
+	]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/picturesetup.gif" alt="picturesetup" width="671" height="366" loading="lazy" /></figure>
 </div>
@@ -1193,63 +1196,63 @@ ImageAdjust[pictureMask]</code></pre>
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="SeedRandom[0];
 With[
- (*Define params:*)
- {simDuration = 100,
-  rules = {10, 90},
-  init = RandomInteger[1, 100],
-  domainMasks = Join[Table[1, 50], Table[2, 50]],
-  cf = ColorData[97]},
+	(*Define params:*)
+	{simDuration = 100,
+		rules = {10, 90},
+		init = RandomInteger[1, 100],
+		domainMasks = Join[Table[1, 50], Table[2, 50]],
+		cf = ColorData[97]},
 
- (*Prepare the background and legend:*)
- {background =
-   Colorize[{domainMasks},
-    ColorRules ->
-     Prepend[Thread[# -> cf /@ #] &amp;@Range[Length[rules]],
-      0 -> LightGray](*ColorFunction->(cf[1+Length[rules]*#]&amp;)*)],
-  legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
+	(*Prepare the background and legend:*)
+	{background =
+			Colorize[{domainMasks},
+			ColorRules ->
+				Prepend[Thread[# -> cf /@ #] &amp;@Range[Length[rules]],
+				0 -> LightGray](*ColorFunction->(cf[1+Length[rules]*#]&amp;)*)],
+		legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
 
- (*Compute trajectory:*)
- {traj = CoexistingCellularAutomata[
-    	(*List of rules:*)rules,
-    	(*Domain masks:*)domainMasks,
-    	(*Initial state:*)init,
-    	(*Number of steps:*)simDuration
-    ]},
+	(*Compute trajectory:*)
+	{traj = CoexistingCellularAutomata[
+		(*List of rules:*)rules,
+		(*Domain masks:*)domainMasks,
+		(*Initial state:*)init,
+		(*Number of steps:*)simDuration
+		]},
 
- (*Make a spacetime plot of the trajectory:*)
- Labeled[Image[ImageCompose[
-    ImageAssemble[List /@ Table[background, simDuration + 1]],
-    {Image[1 - traj], .5}], ImageSize -> Small], legend, Right]
- ]">SeedRandom[0];
+	(*Make a spacetime plot of the trajectory:*)
+	Labeled[Image[ImageCompose[
+		ImageAssemble[List /@ Table[background, simDuration + 1]],
+		{Image[1 - traj], .5}], ImageSize -> Small], legend, Right]
+	]">SeedRandom[0];
 With[
- (*Define params:*)
- {simDuration = 100,
-  rules = {10, 90},
-  init = RandomInteger[1, 100],
-  domainMasks = Join[Table[1, 50], Table[2, 50]],
-  cf = ColorData[97]},
+	(*Define params:*)
+	{simDuration = 100,
+		rules = {10, 90},
+		init = RandomInteger[1, 100],
+		domainMasks = Join[Table[1, 50], Table[2, 50]],
+		cf = ColorData[97]},
 
- (*Prepare the background and legend:*)
- {background =
-   Colorize[{domainMasks},
-    ColorRules -&gt;
-     Prepend[Thread[# -&gt; cf /@ #] &amp;@Range[Length[rules]],
-      0 -&gt; LightGray](*ColorFunction-&gt;(cf[1+Length[rules]*#]&amp;)*)],
-  legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
+	(*Prepare the background and legend:*)
+	{background =
+			Colorize[{domainMasks},
+			ColorRules -&gt;
+				Prepend[Thread[# -&gt; cf /@ #] &amp;@Range[Length[rules]],
+				0 -&gt; LightGray](*ColorFunction-&gt;(cf[1+Length[rules]*#]&amp;)*)],
+		legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
 
- (*Compute trajectory:*)
- {traj = CoexistingCellularAutomata[
-    	(*List of rules:*)rules,
-    	(*Domain masks:*)domainMasks,
-    	(*Initial state:*)init,
-    	(*Number of steps:*)simDuration
-    ]},
+	(*Compute trajectory:*)
+	{traj = CoexistingCellularAutomata[
+		(*List of rules:*)rules,
+		(*Domain masks:*)domainMasks,
+		(*Initial state:*)init,
+		(*Number of steps:*)simDuration
+		]},
 
- (*Make a spacetime plot of the trajectory:*)
- Labeled[Image[ImageCompose[
-    ImageAssemble[List /@ Table[background, simDuration + 1]],
-    {Image[1 - traj], .5}], ImageSize -&gt; Small], legend, Right]
- ]</code></pre>
+	(*Make a spacetime plot of the trajectory:*)
+	Labeled[Image[ImageCompose[
+		ImageAssemble[List /@ Table[background, simDuration + 1]],
+		{Image[1 - traj], .5}], ImageSize -&gt; Small], legend, Right]
+	]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-12.29.51.png" alt="Screenshot 2026 01 17 at 12.29.51" width="251" height="212" srcset="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/responsive/Screenshot-2026-01-17-at-12.29.51-xs.png 300w, https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-12.29.51.png 448w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
@@ -1264,67 +1267,67 @@ With[
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="SeedRandom[0];
 With[
- (*Define params:*)
- {simDuration = 100,
-  rules = {10, 90},
-  init = RandomInteger[1, 100],
-  domainMasks = Join[Table[1, 50], Table[2, 50]],
-  cf = ColorData[97]},
+	(*Define params:*)
+	{simDuration = 100,
+		rules = {10, 90},
+		init = RandomInteger[1, 100],
+		domainMasks = Join[Table[1, 50], Table[2, 50]],
+		cf = ColorData[97]},
 
- (*Prepare the background and legend:*)
- {background =
-   Colorize[{domainMasks},
-    ColorRules ->
-     Prepend[Thread[# -> cf /@ #] &amp;@Range[Length[rules]],
-      0 -> LightGray](*ColorFunction->(cf[1+Length[rules]*#]&amp;)*)],
-  legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
+	(*Prepare the background and legend:*)
+	{background =
+			Colorize[{domainMasks},
+			ColorRules ->
+				Prepend[Thread[# -> cf /@ #] &amp;@Range[Length[rules]],
+				0 -> LightGray](*ColorFunction->(cf[1+Length[rules]*#]&amp;)*)],
+		legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
 
- (*Compute trajectory:*)
- {traj = CoexistingCellularAutomata[
-    	(*List of rules:*)rules,
-    	(*Domain masks:*)domainMasks,
-    	(*Initial state:*)init,
-    	(*Number of steps:*)simDuration,
-    &quot;GlobalMaskFunction&quot; -> (ArrayPad[ConstantArray[1, 90], 5] &amp;),
-    &quot;GlobalMaskValueFunction&quot; -> (0 &amp;)
-    ]},
+	(*Compute trajectory:*)
+	{traj = CoexistingCellularAutomata[
+		(*List of rules:*)rules,
+		(*Domain masks:*)domainMasks,
+		(*Initial state:*)init,
+		(*Number of steps:*)simDuration,
+		&quot;GlobalMaskFunction&quot; -> (ArrayPad[ConstantArray[1, 90], 5] &amp;),
+		&quot;GlobalMaskValueFunction&quot; -> (0 &amp;)
+		]},
 
- (*Make a spacetime plot of the trajectory:*)
- Labeled[Image[ImageCompose[
-    ImageAssemble[List /@ Table[background, simDuration + 1]],
-    {Image[1 - traj], .5}], ImageSize -> Small], legend, Right]
- ]">SeedRandom[0];
+	(*Make a spacetime plot of the trajectory:*)
+	Labeled[Image[ImageCompose[
+		ImageAssemble[List /@ Table[background, simDuration + 1]],
+		{Image[1 - traj], .5}], ImageSize -> Small], legend, Right]
+	]">SeedRandom[0];
 With[
- (*Define params:*)
- {simDuration = 100,
-  rules = {10, 90},
-  init = RandomInteger[1, 100],
-  domainMasks = Join[Table[1, 50], Table[2, 50]],
-  cf = ColorData[97]},
+	(*Define params:*)
+	{simDuration = 100,
+		rules = {10, 90},
+		init = RandomInteger[1, 100],
+		domainMasks = Join[Table[1, 50], Table[2, 50]],
+		cf = ColorData[97]},
 
- (*Prepare the background and legend:*)
- {background =
-   Colorize[{domainMasks},
-    ColorRules -&gt;
-     Prepend[Thread[# -&gt; cf /@ #] &amp;@Range[Length[rules]],
-      0 -&gt; LightGray](*ColorFunction-&gt;(cf[1+Length[rules]*#]&amp;)*)],
-  legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
+	(*Prepare the background and legend:*)
+	{background =
+			Colorize[{domainMasks},
+			ColorRules -&gt;
+				Prepend[Thread[# -&gt; cf /@ #] &amp;@Range[Length[rules]],
+				0 -&gt; LightGray](*ColorFunction-&gt;(cf[1+Length[rules]*#]&amp;)*)],
+		legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
 
- (*Compute trajectory:*)
- {traj = CoexistingCellularAutomata[
-    	(*List of rules:*)rules,
-    	(*Domain masks:*)domainMasks,
-    	(*Initial state:*)init,
-    	(*Number of steps:*)simDuration,
-    "GlobalMaskFunction" -&gt; (ArrayPad[ConstantArray[1, 90], 5] &amp;),
-    "GlobalMaskValueFunction" -&gt; (0 &amp;)
-    ]},
+	(*Compute trajectory:*)
+	{traj = CoexistingCellularAutomata[
+		(*List of rules:*)rules,
+		(*Domain masks:*)domainMasks,
+		(*Initial state:*)init,
+		(*Number of steps:*)simDuration,
+		"GlobalMaskFunction" -&gt; (ArrayPad[ConstantArray[1, 90], 5] &amp;),
+		"GlobalMaskValueFunction" -&gt; (0 &amp;)
+		]},
 
- (*Make a spacetime plot of the trajectory:*)
- Labeled[Image[ImageCompose[
-    ImageAssemble[List /@ Table[background, simDuration + 1]],
-    {Image[1 - traj], .5}], ImageSize -&gt; Small], legend, Right]
- ]</code></pre>
+	(*Make a spacetime plot of the trajectory:*)
+	Labeled[Image[ImageCompose[
+		ImageAssemble[List /@ Table[background, simDuration + 1]],
+		{Image[1 - traj], .5}], ImageSize -&gt; Small], legend, Right]
+	]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-12.31.40.png" alt="Screenshot 2026 01 17 at 12.31.40" width="250" height="214" srcset="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/responsive/Screenshot-2026-01-17-at-12.31.40-xs.png 300w, https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-12.31.40.png 448w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
@@ -1337,67 +1340,67 @@ With[
 <div class="wl-cell" data-hide="input">
 <pre><code class="language-wolfram" data-raw-code="SeedRandom[0];
 With[
- (*Define params:*)
- {simDuration = 100,
-  rules = {110, 25},
-  init = RandomInteger[1, 100],
-  domainMasks = Join[Table[1, 50], Table[2, 50]],
-  cf = ColorData[97]},
+	(*Define params:*)
+	{simDuration = 100,
+		rules = {110, 25},
+		init = RandomInteger[1, 100],
+		domainMasks = Join[Table[1, 50], Table[2, 50]],
+		cf = ColorData[97]},
 
- (*Prepare the background and legend:*)
- {background =
-   Colorize[{domainMasks},
-    ColorRules ->
-     Prepend[Thread[# -> cf /@ #] &amp;@Range[Length[rules]],
-      0 -> LightGray](*ColorFunction->(cf[1+Length[rules]*#]&amp;)*)],
-  legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
+	(*Prepare the background and legend:*)
+	{background =
+			Colorize[{domainMasks},
+			ColorRules ->
+				Prepend[Thread[# -> cf /@ #] &amp;@Range[Length[rules]],
+				0 -> LightGray](*ColorFunction->(cf[1+Length[rules]*#]&amp;)*)],
+		legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
 
- (*Compute trajectory:*)
- {traj = CoexistingCellularAutomata[
-    	(*List of rules:*)rules,
-    	(*Domain masks:*)domainMasks,
-    	(*Initial state:*)init,
-    	(*Number of steps:*)simDuration,
-    &quot;GlobalMaskFunction&quot; -> (ArrayPad[ConstantArray[1, 90], 5] &amp;),
-    &quot;GlobalMaskValueFunction&quot; -> (RandomInteger[1, 100] &amp;)
-    ]},
+	(*Compute trajectory:*)
+	{traj = CoexistingCellularAutomata[
+		(*List of rules:*)rules,
+		(*Domain masks:*)domainMasks,
+		(*Initial state:*)init,
+		(*Number of steps:*)simDuration,
+		&quot;GlobalMaskFunction&quot; -> (ArrayPad[ConstantArray[1, 90], 5] &amp;),
+		&quot;GlobalMaskValueFunction&quot; -> (RandomInteger[1, 100] &amp;)
+		]},
 
- (*Make a spacetime plot of the trajectory:*)
- Labeled[Image[ImageCompose[
-    ImageAssemble[List /@ Table[background, simDuration + 1]],
-    {Image[1 - traj], .5}], ImageSize -> Small], legend, Right]
- ]">SeedRandom[0];
+	(*Make a spacetime plot of the trajectory:*)
+	Labeled[Image[ImageCompose[
+		ImageAssemble[List /@ Table[background, simDuration + 1]],
+		{Image[1 - traj], .5}], ImageSize -> Small], legend, Right]
+	]">SeedRandom[0];
 With[
- (*Define params:*)
- {simDuration = 100,
-  rules = {110, 25},
-  init = RandomInteger[1, 100],
-  domainMasks = Join[Table[1, 50], Table[2, 50]],
-  cf = ColorData[97]},
+	(*Define params:*)
+	{simDuration = 100,
+		rules = {110, 25},
+		init = RandomInteger[1, 100],
+		domainMasks = Join[Table[1, 50], Table[2, 50]],
+		cf = ColorData[97]},
 
- (*Prepare the background and legend:*)
- {background =
-   Colorize[{domainMasks},
-    ColorRules -&gt;
-     Prepend[Thread[# -&gt; cf /@ #] &amp;@Range[Length[rules]],
-      0 -&gt; LightGray](*ColorFunction-&gt;(cf[1+Length[rules]*#]&amp;)*)],
-  legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
+	(*Prepare the background and legend:*)
+	{background =
+			Colorize[{domainMasks},
+			ColorRules -&gt;
+				Prepend[Thread[# -&gt; cf /@ #] &amp;@Range[Length[rules]],
+				0 -&gt; LightGray](*ColorFunction-&gt;(cf[1+Length[rules]*#]&amp;)*)],
+		legend = SwatchLegend[cf /@ Range[Length[rules]], rules]},
 
- (*Compute trajectory:*)
- {traj = CoexistingCellularAutomata[
-    	(*List of rules:*)rules,
-    	(*Domain masks:*)domainMasks,
-    	(*Initial state:*)init,
-    	(*Number of steps:*)simDuration,
-    "GlobalMaskFunction" -&gt; (ArrayPad[ConstantArray[1, 90], 5] &amp;),
-    "GlobalMaskValueFunction" -&gt; (RandomInteger[1, 100] &amp;)
-    ]},
+	(*Compute trajectory:*)
+	{traj = CoexistingCellularAutomata[
+		(*List of rules:*)rules,
+		(*Domain masks:*)domainMasks,
+		(*Initial state:*)init,
+		(*Number of steps:*)simDuration,
+		"GlobalMaskFunction" -&gt; (ArrayPad[ConstantArray[1, 90], 5] &amp;),
+		"GlobalMaskValueFunction" -&gt; (RandomInteger[1, 100] &amp;)
+		]},
 
- (*Make a spacetime plot of the trajectory:*)
- Labeled[Image[ImageCompose[
-    ImageAssemble[List /@ Table[background, simDuration + 1]],
-    {Image[1 - traj], .5}], ImageSize -&gt; Small], legend, Right]
- ]</code></pre>
+	(*Make a spacetime plot of the trajectory:*)
+	Labeled[Image[ImageCompose[
+		ImageAssemble[List /@ Table[background, simDuration + 1]],
+		{Image[1 - traj], .5}], ImageSize -&gt; Small], legend, Right]
+	]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-12.33.11.png" alt="Screenshot 2026 01 17 at 12.33.11" width="250" height="207" srcset="https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/responsive/Screenshot-2026-01-17-at-12.33.11-xs.png 300w, https://phileasdg.github.io/media/posts/patchwork-with-coexisting-cellular-automata/Screenshot-2026-01-17-at-12.33.11.png 464w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
@@ -1415,357 +1418,336 @@ With[
 <pre><code class="language-wolfram" data-raw-code="ClearAll[CoexistingCellularAutomataStep, CoexistingCellularAutomata]
 
 Options[CoexistingCellularAutomataStep] =
-  Options[CoexistingCellularAutomata] = {&quot;GlobalMaskFunction&quot; -> (1 &amp;),
-     &quot;GlobalMaskValueFunction&quot; -> (0 &amp;)};
+	Options[CoexistingCellularAutomata] = {&quot;GlobalMaskFunction&quot; -> (1 &amp;),
+	&quot;GlobalMaskValueFunction&quot; -> (0 &amp;)};
 
 (*1. Given a list of rules and a list of sparse array domain masks:*)
 CoexistingCellularAutomataStep[rules_List, domainMasks_List,
-  init_?ArrayQ, OptionsPattern[]] :=
- 	With[{
-    		globalMask = OptionValue[&quot;GlobalMaskFunction&quot;][init],
-    		globalMaskValues = OptionValue[&quot;GlobalMaskValueFunction&quot;][init]},
-   		(Total[
-       			MapThread[
-        				CellularAutomaton[#1, init, {{{1}}}]*#2 &amp;,
-        				{rules, domainMasks}
-        				]]*globalMask) + ((1 - globalMask)*globalMaskValues)
-   		] /; AllTrue[domainMasks, SparseArrayQ[#] &amp;]
+	init_?ArrayQ, OptionsPattern[]] :=
+	With[{
+	globalMask = OptionValue[&quot;GlobalMaskFunction&quot;][init],
+	globalMaskValues = OptionValue[&quot;GlobalMaskValueFunction&quot;][init]},
+	(Total[
+		MapThread[
+			CellularAutomaton[#1, init, {{{1}}}]*#2 &amp;,
+			{rules, domainMasks}
+			]]*globalMask) + ((1 - globalMask)*globalMaskValues)
+	] /; AllTrue[domainMasks, SparseArrayQ[#] &amp;]
 
 (*2. Given a list of rules and a spatial domains raster array:*)
 CoexistingCellularAutomata[rules_List, spatialDomains_?ArrayQ,
-  init_?ArrayQ, OptionsPattern[]] :=
- 	With[
-  		{domainMasks = Map[
-     			SparseArray[
-       Thread[Position[
-          If[SparseArrayQ[spatialDomains], Normal[spatialDomains],
-           spatialDomains], # | N[#]] -> 1], Dimensions[init]] &amp;,
-     			Range[Length[rules]]],
-   		globalMask = OptionValue[&quot;GlobalMaskFunction&quot;][init],
-   		globalMaskValues = OptionValue[&quot;GlobalMaskValueFunction&quot;][init]},
-  		(*{state,domainMasks,globalMask,globalMaskValues}*)
-  		CoexistingCellularAutomataStep[
-   			rules, domainMasks,
-   			(*Apply global BCs to the initial state:*)
-   			(init*globalMask) + ((1 - globalMask)*globalMaskValues),
-   			(*Option inheritance::*)
-   			Thread[Rule @@ {#, OptionValue[#]}] &amp;@
-    Keys[Options[CoexistingCellularAutomataStep]]]
-  ]
+	init_?ArrayQ, OptionsPattern[]] :=
+	With[
+	{domainMasks = Map[
+		SparseArray[
+			Thread[Position[
+				If[SparseArrayQ[spatialDomains], Normal[spatialDomains],
+					spatialDomains], # | N[#]] -> 1], Dimensions[init]] &amp;,
+		Range[Length[rules]]],
+		globalMask = OptionValue[&quot;GlobalMaskFunction&quot;][init],
+		globalMaskValues = OptionValue[&quot;GlobalMaskValueFunction&quot;][init]},
+	(*{state,domainMasks,globalMask,globalMaskValues}*)
+	CoexistingCellularAutomataStep[
+		rules, domainMasks,
+		(*Apply global BCs to the initial state:*)
+		(init*globalMask) + ((1 - globalMask)*globalMaskValues),
+		(*Option inheritance::*)
+		Thread[Rule @@ {#, OptionValue[#]}] &amp;@
+			Keys[Options[CoexistingCellularAutomataStep]]]
+	]
 
 (*3. Multiple steps: all steps 0 through nSteps*)
 CoexistingCellularAutomata[rules_List, spatialDomains_?ArrayQ,
-  init_?ArrayQ, nSteps_Integer, OptionsPattern[]] :=
- 	With[{
-   		globalMask = OptionValue[&quot;GlobalMaskFunction&quot;][init],
-   		globalMaskValues = OptionValue[&quot;GlobalMaskValueFunction&quot;][init]},
-  		NestList[
-   		CoexistingCellularAutomata[
-     			rules, spatialDomains, #,
-     			Thread[Rule @@ {#, OptionValue[#]}] &amp;@
-      Keys[Options[CoexistingCellularAutomata]]] &amp;,
-   		(*Apply global BCs to the initial state:*)
-   		(init*globalMask) + ((1 - globalMask)*globalMaskValues),
-   		nSteps]
-  	]
+	init_?ArrayQ, nSteps_Integer, OptionsPattern[]] :=
+	With[{
+	globalMask = OptionValue[&quot;GlobalMaskFunction&quot;][init],
+	globalMaskValues = OptionValue[&quot;GlobalMaskValueFunction&quot;][init]},
+	NestList[
+		CoexistingCellularAutomata[
+			rules, spatialDomains, #,
+			Thread[Rule @@ {#, OptionValue[#]}] &amp;@
+				Keys[Options[CoexistingCellularAutomata]]] &amp;,
+		(*Apply global BCs to the initial state:*)
+		(init*globalMask) + ((1 - globalMask)*globalMaskValues),
+		nSteps]
+	]
 
 (*4. Multiple steps: a list containing only step n*)
 CoexistingCellularAutomata[rules_List, spatialDomains_?ArrayQ,
-  init_?ArrayQ, {nSteps_Integer}, OptionsPattern[]] :=
- 	With[{
-   		globalMask = OptionValue[&quot;GlobalMaskFunction&quot;][init],
-   		globalMaskValues = OptionValue[&quot;GlobalMaskValueFunction&quot;][init]},
-  		{Nest[
-    		CoexistingCellularAutomata[
-      			rules, spatialDomains, #,
+	init_?ArrayQ, {nSteps_Integer}, OptionsPattern[]] :=
+	With[{
+	globalMask = OptionValue[&quot;GlobalMaskFunction&quot;][init],
+	globalMaskValues = OptionValue[&quot;GlobalMaskValueFunction&quot;][init]},
+	{Nest[
+		CoexistingCellularAutomata[
+			rules, spatialDomains, #,
 
-      Thread[Rule @@ {#, OptionValue[#]}] &amp;@
-       Keys[Options[CoexistingCellularAutomata]]] &amp;,
-    		(*Apply global BCs to the initial state:*)
-    		(init*globalMask) + ((1 - globalMask)*globalMaskValues),
-    		nSteps]}
-  	]
+			Thread[Rule @@ {#, OptionValue[#]}] &amp;@
+				Keys[Options[CoexistingCellularAutomata]]] &amp;,
+		(*Apply global BCs to the initial state:*)
+		(init*globalMask) + ((1 - globalMask)*globalMaskValues),
+		nSteps]}
+	]
 
 (*5. Multiple steps: step n alone*)
 CoexistingCellularAutomata[rules_List, spatialDomains_?ArrayQ,
-  init_?ArrayQ, {{nSteps_Integer}}, OptionsPattern[]] :=
- 	With[{
-   		globalMask = OptionValue[&quot;GlobalMaskFunction&quot;][init],
-   		globalMaskValues = OptionValue[&quot;GlobalMaskValueFunction&quot;][init]},
-  		Nest[
-   		CoexistingCellularAutomata[
-     			rules, spatialDomains, #,
-     			Thread[Rule @@ {#, OptionValue[#]}] &amp;@
-      Keys[Options[CoexistingCellularAutomata]]] &amp;,
-   		(*Apply global BCs to the initial state:*)
-   		(init*globalMask) + ((1 - globalMask)*globalMaskValues),
-   		nSteps]
-  	]
+	init_?ArrayQ, {{nSteps_Integer}}, OptionsPattern[]] :=
+	With[{
+	globalMask = OptionValue[&quot;GlobalMaskFunction&quot;][init],
+	globalMaskValues = OptionValue[&quot;GlobalMaskValueFunction&quot;][init]},
+	Nest[
+		CoexistingCellularAutomata[
+			rules, spatialDomains, #,
+			Thread[Rule @@ {#, OptionValue[#]}] &amp;@
+				Keys[Options[CoexistingCellularAutomata]]] &amp;,
+		(*Apply global BCs to the initial state:*)
+		(init*globalMask) + ((1 - globalMask)*globalMaskValues),
+		nSteps]
+	]
 
 (*6. Multiple steps: steps t1 through t2*)
 CoexistingCellularAutomata[rules_List, spatialDomains_?ArrayQ,
-  init_?ArrayQ, {t1_Integer, t2_Integer}, OptionsPattern[]] :=
- 	With[{
-   		globalMask = OptionValue[&quot;GlobalMaskFunction&quot;][init],
-   		globalMaskValues = OptionValue[&quot;GlobalMaskValueFunction&quot;][init]},
-  		NestList[
-    		CoexistingCellularAutomata[
-      			rules, spatialDomains, #,
+	init_?ArrayQ, {t1_Integer, t2_Integer}, OptionsPattern[]] :=
+	With[{
+	globalMask = OptionValue[&quot;GlobalMaskFunction&quot;][init],
+	globalMaskValues = OptionValue[&quot;GlobalMaskValueFunction&quot;][init]},
+	NestList[
+		CoexistingCellularAutomata[
+			rules, spatialDomains, #,
 
-      Thread[Rule @@ {#, OptionValue[#]}] &amp;@
-       Keys[Options[CoexistingCellularAutomata]]] &amp;,
-    		(*Apply global BCs to the initial state:*)
-    		(init*globalMask) + ((1 - globalMask)*globalMaskValues), t2][[
-   t1 ;; t2]]
-  	]
+			Thread[Rule @@ {#, OptionValue[#]}] &amp;@
+				Keys[Options[CoexistingCellularAutomata]]] &amp;,
+		(*Apply global BCs to the initial state:*)
+		(init*globalMask) + ((1 - globalMask)*globalMaskValues), t2][[
+		t1 ;; t2]]
+	]
 
 (*7. Multiple steps: steps t1 through t2 with jump dt*)
 CoexistingCellularAutomata[rules_List, spatialDomains_?ArrayQ,
-  init_?ArrayQ, {t1_Integer, t2_Integer, dt_Integer},
-  OptionsPattern[]] :=
- 	With[{
-   		globalMask = OptionValue[&quot;GlobalMaskFunction&quot;][init],
-   		globalMaskValues = OptionValue[&quot;GlobalMaskValueFunction&quot;][init]},
-  		NestList[
-    		CoexistingCellularAutomata[
-      			rules, spatialDomains, #,
+	init_?ArrayQ, {t1_Integer, t2_Integer, dt_Integer},
+	OptionsPattern[]] :=
+	With[{
+	globalMask = OptionValue[&quot;GlobalMaskFunction&quot;][init],
+	globalMaskValues = OptionValue[&quot;GlobalMaskValueFunction&quot;][init]},
+	NestList[
+		CoexistingCellularAutomata[
+			rules, spatialDomains, #,
 
-      Thread[Rule @@ {#, OptionValue[#]}] &amp;@
-       Keys[Options[CoexistingCellularAutomata]]] &amp;,
-    		(*Apply global BCs to the initial state:*)
-    		(init*globalMask) + ((1 - globalMask)*globalMaskValues), t2][[
-   t1 ;; t2 ;; dt]]
-  	]">ClearAll[CoexistingCellularAutomataStep, CoexistingCellularAutomata]
+			Thread[Rule @@ {#, OptionValue[#]}] &amp;@
+				Keys[Options[CoexistingCellularAutomata]]] &amp;,
+		(*Apply global BCs to the initial state:*)
+		(init*globalMask) + ((1 - globalMask)*globalMaskValues), t2][[
+		t1 ;; t2 ;; dt]]
+	]">ClearAll[CoexistingCellularAutomataStep, CoexistingCellularAutomata]
 
 Options[CoexistingCellularAutomataStep] =
-  Options[CoexistingCellularAutomata] = {"GlobalMaskFunction" -&gt; (1 &amp;),
-     "GlobalMaskValueFunction" -&gt; (0 &amp;)};
+	Options[CoexistingCellularAutomata] = {"GlobalMaskFunction" -&gt; (1 &amp;),
+	"GlobalMaskValueFunction" -&gt; (0 &amp;)};
 
 (*1. Given a list of rules and a list of sparse array domain masks:*)
 CoexistingCellularAutomataStep[rules_List, domainMasks_List,
-  init_?ArrayQ, OptionsPattern[]] :=
- 	With[{
-    		globalMask = OptionValue["GlobalMaskFunction"][init],
-    		globalMaskValues = OptionValue["GlobalMaskValueFunction"][init]},
-   		(Total[
-       			MapThread[
-        				CellularAutomaton[#1, init, {{{1}}}]*#2 &amp;,
-        				{rules, domainMasks}
-        				]]*globalMask) + ((1 - globalMask)*globalMaskValues)
-   		] /; AllTrue[domainMasks, SparseArrayQ[#] &amp;]
+	init_?ArrayQ, OptionsPattern[]] :=
+	With[{
+	globalMask = OptionValue["GlobalMaskFunction"][init],
+	globalMaskValues = OptionValue["GlobalMaskValueFunction"][init]},
+	(Total[
+		MapThread[
+			CellularAutomaton[#1, init, {{{1}}}]*#2 &amp;,
+			{rules, domainMasks}
+			]]*globalMask) + ((1 - globalMask)*globalMaskValues)
+	] /; AllTrue[domainMasks, SparseArrayQ[#] &amp;]
 
 (*2. Given a list of rules and a spatial domains raster array:*)
 CoexistingCellularAutomata[rules_List, spatialDomains_?ArrayQ,
-  init_?ArrayQ, OptionsPattern[]] :=
- 	With[
-  		{domainMasks = Map[
-     			SparseArray[
-       Thread[Position[
-          If[SparseArrayQ[spatialDomains], Normal[spatialDomains],
-           spatialDomains], # | N[#]] -&gt; 1], Dimensions[init]] &amp;,
-     			Range[Length[rules]]],
-   		globalMask = OptionValue["GlobalMaskFunction"][init],
-   		globalMaskValues = OptionValue["GlobalMaskValueFunction"][init]},
-  		(*{state,domainMasks,globalMask,globalMaskValues}*)
-  		CoexistingCellularAutomataStep[
-   			rules, domainMasks,
-   			(*Apply global BCs to the initial state:*)
-   			(init*globalMask) + ((1 - globalMask)*globalMaskValues),
-   			(*Option inheritance::*)
-   			Thread[Rule @@ {#, OptionValue[#]}] &amp;@
-    Keys[Options[CoexistingCellularAutomataStep]]]
-  ]
+	init_?ArrayQ, OptionsPattern[]] :=
+	With[
+	{domainMasks = Map[
+		SparseArray[
+			Thread[Position[
+				If[SparseArrayQ[spatialDomains], Normal[spatialDomains],
+					spatialDomains], # | N[#]] -&gt; 1], Dimensions[init]] &amp;,
+		Range[Length[rules]]],
+		globalMask = OptionValue["GlobalMaskFunction"][init],
+		globalMaskValues = OptionValue["GlobalMaskValueFunction"][init]},
+	(*{state,domainMasks,globalMask,globalMaskValues}*)
+	CoexistingCellularAutomataStep[
+		rules, domainMasks,
+		(*Apply global BCs to the initial state:*)
+		(init*globalMask) + ((1 - globalMask)*globalMaskValues),
+		(*Option inheritance::*)
+		Thread[Rule @@ {#, OptionValue[#]}] &amp;@
+			Keys[Options[CoexistingCellularAutomataStep]]]
+	]
 
 (*3. Multiple steps: all steps 0 through nSteps*)
 CoexistingCellularAutomata[rules_List, spatialDomains_?ArrayQ,
-  init_?ArrayQ, nSteps_Integer, OptionsPattern[]] :=
- 	With[{
-   		globalMask = OptionValue["GlobalMaskFunction"][init],
-   		globalMaskValues = OptionValue["GlobalMaskValueFunction"][init]},
-  		NestList[
-   		CoexistingCellularAutomata[
-     			rules, spatialDomains, #,
-     			Thread[Rule @@ {#, OptionValue[#]}] &amp;@
-      Keys[Options[CoexistingCellularAutomata]]] &amp;,
-   		(*Apply global BCs to the initial state:*)
-   		(init*globalMask) + ((1 - globalMask)*globalMaskValues),
-   		nSteps]
-  	]
+	init_?ArrayQ, nSteps_Integer, OptionsPattern[]] :=
+	With[{
+	globalMask = OptionValue["GlobalMaskFunction"][init],
+	globalMaskValues = OptionValue["GlobalMaskValueFunction"][init]},
+	NestList[
+		CoexistingCellularAutomata[
+			rules, spatialDomains, #,
+			Thread[Rule @@ {#, OptionValue[#]}] &amp;@
+				Keys[Options[CoexistingCellularAutomata]]] &amp;,
+		(*Apply global BCs to the initial state:*)
+		(init*globalMask) + ((1 - globalMask)*globalMaskValues),
+		nSteps]
+	]
 
 (*4. Multiple steps: a list containing only step n*)
 CoexistingCellularAutomata[rules_List, spatialDomains_?ArrayQ,
-  init_?ArrayQ, {nSteps_Integer}, OptionsPattern[]] :=
- 	With[{
-   		globalMask = OptionValue["GlobalMaskFunction"][init],
-   		globalMaskValues = OptionValue["GlobalMaskValueFunction"][init]},
-  		{Nest[
-    		CoexistingCellularAutomata[
-      			rules, spatialDomains, #,
+	init_?ArrayQ, {nSteps_Integer}, OptionsPattern[]] :=
+	With[{
+	globalMask = OptionValue["GlobalMaskFunction"][init],
+	globalMaskValues = OptionValue["GlobalMaskValueFunction"][init]},
+	{Nest[
+		CoexistingCellularAutomata[
+			rules, spatialDomains, #,
 
-      Thread[Rule @@ {#, OptionValue[#]}] &amp;@
-       Keys[Options[CoexistingCellularAutomata]]] &amp;,
-    		(*Apply global BCs to the initial state:*)
-    		(init*globalMask) + ((1 - globalMask)*globalMaskValues),
-    		nSteps]}
-  	]
+			Thread[Rule @@ {#, OptionValue[#]}] &amp;@
+				Keys[Options[CoexistingCellularAutomata]]] &amp;,
+		(*Apply global BCs to the initial state:*)
+		(init*globalMask) + ((1 - globalMask)*globalMaskValues),
+		nSteps]}
+	]
 
 (*5. Multiple steps: step n alone*)
 CoexistingCellularAutomata[rules_List, spatialDomains_?ArrayQ,
-  init_?ArrayQ, {{nSteps_Integer}}, OptionsPattern[]] :=
- 	With[{
-   		globalMask = OptionValue["GlobalMaskFunction"][init],
-   		globalMaskValues = OptionValue["GlobalMaskValueFunction"][init]},
-  		Nest[
-   		CoexistingCellularAutomata[
-     			rules, spatialDomains, #,
-     			Thread[Rule @@ {#, OptionValue[#]}] &amp;@
-      Keys[Options[CoexistingCellularAutomata]]] &amp;,
-   		(*Apply global BCs to the initial state:*)
-   		(init*globalMask) + ((1 - globalMask)*globalMaskValues),
-   		nSteps]
-  	]
+	init_?ArrayQ, {{nSteps_Integer}}, OptionsPattern[]] :=
+	With[{
+	globalMask = OptionValue["GlobalMaskFunction"][init],
+	globalMaskValues = OptionValue["GlobalMaskValueFunction"][init]},
+	Nest[
+		CoexistingCellularAutomata[
+			rules, spatialDomains, #,
+			Thread[Rule @@ {#, OptionValue[#]}] &amp;@
+				Keys[Options[CoexistingCellularAutomata]]] &amp;,
+		(*Apply global BCs to the initial state:*)
+		(init*globalMask) + ((1 - globalMask)*globalMaskValues),
+		nSteps]
+	]
 
 (*6. Multiple steps: steps t1 through t2*)
 CoexistingCellularAutomata[rules_List, spatialDomains_?ArrayQ,
-  init_?ArrayQ, {t1_Integer, t2_Integer}, OptionsPattern[]] :=
- 	With[{
-   		globalMask = OptionValue["GlobalMaskFunction"][init],
-   		globalMaskValues = OptionValue["GlobalMaskValueFunction"][init]},
-  		NestList[
-    		CoexistingCellularAutomata[
-      			rules, spatialDomains, #,
+	init_?ArrayQ, {t1_Integer, t2_Integer}, OptionsPattern[]] :=
+	With[{
+	globalMask = OptionValue["GlobalMaskFunction"][init],
+	globalMaskValues = OptionValue["GlobalMaskValueFunction"][init]},
+	NestList[
+		CoexistingCellularAutomata[
+			rules, spatialDomains, #,
 
-      Thread[Rule @@ {#, OptionValue[#]}] &amp;@
-       Keys[Options[CoexistingCellularAutomata]]] &amp;,
-    		(*Apply global BCs to the initial state:*)
-    		(init*globalMask) + ((1 - globalMask)*globalMaskValues), t2][[
-   t1 ;; t2]]
-  	]
+			Thread[Rule @@ {#, OptionValue[#]}] &amp;@
+				Keys[Options[CoexistingCellularAutomata]]] &amp;,
+		(*Apply global BCs to the initial state:*)
+		(init*globalMask) + ((1 - globalMask)*globalMaskValues), t2][[
+		t1 ;; t2]]
+	]
 
 (*7. Multiple steps: steps t1 through t2 with jump dt*)
 CoexistingCellularAutomata[rules_List, spatialDomains_?ArrayQ,
-  init_?ArrayQ, {t1_Integer, t2_Integer, dt_Integer},
-  OptionsPattern[]] :=
- 	With[{
-   		globalMask = OptionValue["GlobalMaskFunction"][init],
-   		globalMaskValues = OptionValue["GlobalMaskValueFunction"][init]},
-  		NestList[
-    		CoexistingCellularAutomata[
-      			rules, spatialDomains, #,
+	init_?ArrayQ, {t1_Integer, t2_Integer, dt_Integer},
+	OptionsPattern[]] :=
+	With[{
+	globalMask = OptionValue["GlobalMaskFunction"][init],
+	globalMaskValues = OptionValue["GlobalMaskValueFunction"][init]},
+	NestList[
+		CoexistingCellularAutomata[
+			rules, spatialDomains, #,
 
-      Thread[Rule @@ {#, OptionValue[#]}] &amp;@
-       Keys[Options[CoexistingCellularAutomata]]] &amp;,
-    		(*Apply global BCs to the initial state:*)
-    		(init*globalMask) + ((1 - globalMask)*globalMaskValues), t2][[
-   t1 ;; t2 ;; dt]]
-  	]</code></pre>
+			Thread[Rule @@ {#, OptionValue[#]}] &amp;@
+				Keys[Options[CoexistingCellularAutomata]]] &amp;,
+		(*Apply global BCs to the initial state:*)
+		(init*globalMask) + ((1 - globalMask)*globalMaskValues), t2][[
+		t1 ;; t2 ;; dt]]
+	]</code></pre>
 </div>
 <details class="post__fold post__fold--4"><summary><span class="fold-handle" title="Open or close this section"></span><h4>Examples with default global BCs (toroidal space)</h4></summary>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*1.*)
-CoexistingCellularAutomataStep[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
- With[{spatialDomains = generateVoronoiCASpatialDomains[3, {100, 100}]},
-   SparseArray[
-     Thread[Position[spatialDomains, #] -> 1], {100, 100}] &amp; /@
-   Range[3]], ConstantArray[0, {100, 100}]]">(*1.*)
-CoexistingCellularAutomataStep[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
- With[{spatialDomains = generateVoronoiCASpatialDomains[3, {100, 100}]},
-   SparseArray[
-     Thread[Position[spatialDomains, #] -&gt; 1], {100, 100}] &amp; /@
-   Range[3]], ConstantArray[0, {100, 100}]]</code></pre>
+CoexistingCellularAutomataStep[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	With[{spatialDomains = generateVoronoiCASpatialDomains[3, {100, 100}]},
+		SparseArray[
+			Thread[Position[spatialDomains, #] -> 1], {100, 100}] &amp; /@
+			Range[3]], ConstantArray[0, {100, 100}]]">(*1.*)
+CoexistingCellularAutomataStep[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	With[{spatialDomains = generateVoronoiCASpatialDomains[3, {100, 100}]},
+		SparseArray[
+			Thread[Position[spatialDomains, #] -&gt; 1], {100, 100}] &amp; /@
+			Range[3]], ConstantArray[0, {100, 100}]]</code></pre>
 <div class="wl-out">
 <div class="wl-result"><div class="wl-objects"><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-31-1.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 3978</small><small>Dimensions: {100, 100}</small></span></span></div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/patchwork-with-coexisting-cellular-automata/data/output-31.wl"></button></div>
 </div>
 </div>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*2*)
-CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
- generateVoronoiCASpatialDomains[3, {100, 100}],
- ConstantArray[0, {100, 100}]]">(*2*)
-CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
- generateVoronoiCASpatialDomains[3, {100, 100}],
- ConstantArray[0, {100, 100}]]</code></pre>
+CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	ConstantArray[0, {100, 100}]]">(*2*)
+CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	ConstantArray[0, {100, 100}]]</code></pre>
 <div class="wl-out">
 <div class="wl-result"><div class="wl-objects"><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-32-1.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 2480</small><small>Dimensions: {100, 100}</small></span></span></div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/patchwork-with-coexisting-cellular-automata/data/output-32.wl"></button></div>
 </div>
 </div>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*3*)
-CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
- generateVoronoiCASpatialDomains[3, {100, 100}],
- SparseArray@ConstantArray[0, {100, 100}], 10]">(*3*)
-CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
- generateVoronoiCASpatialDomains[3, {100, 100}],
- SparseArray@ConstantArray[0, {100, 100}], 10]</code></pre>
+CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], 10]">(*3*)
+CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], 10]</code></pre>
 <div class="wl-out">
 <div class="wl-result"><div class="wl-objects is-list"><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-33-1.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 0</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-33-2.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 6061</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-33-3.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 5872</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-33-4.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 5830</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-33-5.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 5663</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-33-6.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 5776</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-33-7.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 5401</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-33-8.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 5583</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-33-9.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 5277</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-33-10.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 5308</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-33-11.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 5001</small><small>Dimensions: {100, 100}</small></span></span></div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/patchwork-with-coexisting-cellular-automata/data/output-33.wl"></button></div>
 </div>
 </div>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*4*)
-CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
- generateVoronoiCASpatialDomains[3, {100, 100}],
- SparseArray@ConstantArray[0, {100, 100}], {10}]">(*4*)
-CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
- generateVoronoiCASpatialDomains[3, {100, 100}],
- SparseArray@ConstantArray[0, {100, 100}], {10}]</code></pre>
+CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {10}]">(*4*)
+CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {10}]</code></pre>
 <div class="wl-out">
 <div class="wl-result"><div class="wl-objects is-list"><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-34-1.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 2916</small><small>Dimensions: {100, 100}</small></span></span></div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/patchwork-with-coexisting-cellular-automata/data/output-34.wl"></button></div>
 </div>
 </div>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*5*)
-CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
- generateVoronoiCASpatialDomains[3, {100, 100}],
- SparseArray@ConstantArray[0, {100, 100}], {{10}}]">(*5*)
-CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
- generateVoronoiCASpatialDomains[3, {100, 100}],
- SparseArray@ConstantArray[0, {100, 100}], {{10}}]</code></pre>
+CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {{10}}]">(*5*)
+CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {{10}}]</code></pre>
 <div class="wl-out">
 <div class="wl-result"><div class="wl-objects"><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-35-1.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 7238</small><small>Dimensions: {100, 100}</small></span></span></div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/patchwork-with-coexisting-cellular-automata/data/output-35.wl"></button></div>
 </div>
 </div>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*6*)
-CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
- generateVoronoiCASpatialDomains[3, {100, 100}],
- SparseArray@ConstantArray[0, {100, 100}], {5, 10}]">(*6*)
-CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
- generateVoronoiCASpatialDomains[3, {100, 100}],
- SparseArray@ConstantArray[0, {100, 100}], {5, 10}]</code></pre>
+CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {5, 10}]">(*6*)
+CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {5, 10}]</code></pre>
 <div class="wl-out">
 <div class="wl-result"><div class="wl-objects is-list"><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-36-1.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 2738</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-36-2.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 5975</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-36-3.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 3325</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-36-4.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 5990</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-36-5.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 3980</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-36-6.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 6037</small><small>Dimensions: {100, 100}</small></span></span></div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/patchwork-with-coexisting-cellular-automata/data/output-36.wl"></button></div>
 </div>
 </div>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*7*)
-CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
- generateVoronoiCASpatialDomains[3, {100, 100}],
- SparseArray@ConstantArray[0, {100, 100}], {10, 20, 2}]">(*7*)
-CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
- generateVoronoiCASpatialDomains[3, {100, 100}],
- SparseArray@ConstantArray[0, {100, 100}], {10, 20, 2}]</code></pre>
+CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {10, 20, 2}]">(*7*)
+CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {10, 20, 2}]</code></pre>
 <div class="wl-out">
 <div class="wl-result"><div class="wl-objects is-list"><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-37-1.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 2730</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-37-2.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 3127</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-37-3.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 3108</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-37-4.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 3751</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-37-5.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 3820</small><small>Dimensions: {100, 100}</small></span></span><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-37-6.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 4075</small><small>Dimensions: {100, 100}</small></span></span></div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/patchwork-with-coexisting-cellular-automata/data/output-37.wl"></button></div>
 </div>
@@ -1774,124 +1756,106 @@ RandomInteger[1023, 3]]</span></span>,</span>
 <details class="post__fold post__fold--4"><summary><span class="fold-handle" title="Open or close this section"></span><h4>Examples with custom global static BCs</h4></summary>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*1.*)
-CoexistingCellularAutomataStep[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
- With[{spatialDomains = generateVoronoiCASpatialDomains[3, {100, 100}]},
-   SparseArray[
-     Thread[Position[spatialDomains, #] -> 1], {100, 100}] &amp; /@
-   Range[3]], ConstantArray[0, {100, 100}],
- &quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
-      10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (0 &amp;)]">(*1.*)
-CoexistingCellularAutomataStep[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
- With[{spatialDomains = generateVoronoiCASpatialDomains[3, {100, 100}]},
-   SparseArray[
-     Thread[Position[spatialDomains, #] -&gt; 1], {100, 100}] &amp; /@
-   Range[3]], ConstantArray[0, {100, 100}],
- "GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
-      10] &amp;), "GlobalMaskValueFunction" -&gt; (0 &amp;)]</code></pre>
+CoexistingCellularAutomataStep[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	With[{spatialDomains = generateVoronoiCASpatialDomains[3, {100, 100}]},
+		SparseArray[
+			Thread[Position[spatialDomains, #] -> 1], {100, 100}] &amp; /@
+			Range[3]], ConstantArray[0, {100, 100}],
+	&quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
+		10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (0 &amp;)]">(*1.*)
+CoexistingCellularAutomataStep[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	With[{spatialDomains = generateVoronoiCASpatialDomains[3, {100, 100}]},
+		SparseArray[
+			Thread[Position[spatialDomains, #] -&gt; 1], {100, 100}] &amp; /@
+			Range[3]], ConstantArray[0, {100, 100}],
+	"GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
+		10] &amp;), "GlobalMaskValueFunction" -&gt; (0 &amp;)]</code></pre>
 <div class="wl-out">
 <div class="wl-result"><div class="wl-objects"><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-38-1.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 10000</small><small>Dimensions: {100, 100}</small></span></span></div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/patchwork-with-coexisting-cellular-automata/data/output-38.wl"></button></div>
 </div>
 </div>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*2*)
-CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
-  generateVoronoiCASpatialDomains[3, {100, 100}],
-  ConstantArray[1, {100, 100}],
-  &quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
-       10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (0 &amp;)] // ArrayPlot">(*2*)
-CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
-  generateVoronoiCASpatialDomains[3, {100, 100}],
-  ConstantArray[1, {100, 100}],
-  "GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
-       10] &amp;), "GlobalMaskValueFunction" -&gt; (0 &amp;)] // ArrayPlot</code></pre>
+CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	ConstantArray[1, {100, 100}],
+	&quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
+		10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (0 &amp;)] // ArrayPlot">(*2*)
+CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	ConstantArray[1, {100, 100}],
+	"GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
+		10] &amp;), "GlobalMaskValueFunction" -&gt; (0 &amp;)] // ArrayPlot</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="media/posts/patchwork-with-coexisting-cellular-automata/code-output-46.png" alt="code output 46" width="360" height="360" srcset="media/posts/patchwork-with-coexisting-cellular-automata/responsive/code-output-46-xs.png 300w, media/posts/patchwork-with-coexisting-cellular-automata/responsive/code-output-46-sm.png 480w, media/posts/patchwork-with-coexisting-cellular-automata/code-output-46.png 720w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
 </div>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*3*)
-CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
-   generateVoronoiCASpatialDomains[3, {100, 100}],
-   SparseArray@ConstantArray[0, {100, 100}], 10,
-   &quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
-        10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (0 &amp;)] // Mean //
- ArrayPlot[#, ColorFunction -> &quot;SunsetColors&quot;, FrameTicks -> True] &amp;">(*3*)
-CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
-   generateVoronoiCASpatialDomains[3, {100, 100}],
-   SparseArray@ConstantArray[0, {100, 100}], 10,
-   "GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
-        10] &amp;), "GlobalMaskValueFunction" -&gt; (0 &amp;)] // Mean //
- ArrayPlot[#, ColorFunction -&gt; "SunsetColors", FrameTicks -&gt; True] &amp;</code></pre>
+CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], 10,
+	&quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
+		10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (0 &amp;)] // Mean //
+	ArrayPlot[#, ColorFunction -> &quot;SunsetColors&quot;, FrameTicks -> True] &amp;">(*3*)
+CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], 10,
+	"GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
+		10] &amp;), "GlobalMaskValueFunction" -&gt; (0 &amp;)] // Mean //
+	ArrayPlot[#, ColorFunction -&gt; "SunsetColors", FrameTicks -&gt; True] &amp;</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="media/posts/patchwork-with-coexisting-cellular-automata/code-output-47.png" alt="code output 47" width="360" height="348" srcset="media/posts/patchwork-with-coexisting-cellular-automata/responsive/code-output-47-xs.png 300w, media/posts/patchwork-with-coexisting-cellular-automata/responsive/code-output-47-sm.png 480w, media/posts/patchwork-with-coexisting-cellular-automata/code-output-47.png 720w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
 </div>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*4*)
-CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
-   generateVoronoiCASpatialDomains[3, {100, 100}],
-   SparseArray@ConstantArray[0, {100, 100}], {100},
-   &quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
-        10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (0 &amp;)] //
-  First // ArrayPlot">(*4*)
-CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
-   generateVoronoiCASpatialDomains[3, {100, 100}],
-   SparseArray@ConstantArray[0, {100, 100}], {100},
-   "GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
-        10] &amp;), "GlobalMaskValueFunction" -&gt; (0 &amp;)] //
-  First // ArrayPlot</code></pre>
+CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {100},
+	&quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
+		10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (0 &amp;)] //
+	First // ArrayPlot">(*4*)
+CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {100},
+	"GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
+		10] &amp;), "GlobalMaskValueFunction" -&gt; (0 &amp;)] //
+	First // ArrayPlot</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="media/posts/patchwork-with-coexisting-cellular-automata/code-output-48.png" alt="code output 48" width="360" height="360" srcset="media/posts/patchwork-with-coexisting-cellular-automata/responsive/code-output-48-xs.png 300w, media/posts/patchwork-with-coexisting-cellular-automata/responsive/code-output-48-sm.png 480w, media/posts/patchwork-with-coexisting-cellular-automata/code-output-48.png 720w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
 </div>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*5*)
-CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
-  generateVoronoiCASpatialDomains[3, {100, 100}],
-  SparseArray@ConstantArray[0, {100, 100}], {{10}},
-  &quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
-       10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (0 &amp;)] // ArrayPlot">(*5*)
-CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
-  generateVoronoiCASpatialDomains[3, {100, 100}],
-  SparseArray@ConstantArray[0, {100, 100}], {{10}},
-  "GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
-       10] &amp;), "GlobalMaskValueFunction" -&gt; (0 &amp;)] // ArrayPlot</code></pre>
+CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {{10}},
+	&quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
+		10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (0 &amp;)] // ArrayPlot">(*5*)
+CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {{10}},
+	"GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
+		10] &amp;), "GlobalMaskValueFunction" -&gt; (0 &amp;)] // ArrayPlot</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="media/posts/patchwork-with-coexisting-cellular-automata/code-output-49.png" alt="code output 49" width="360" height="360" srcset="media/posts/patchwork-with-coexisting-cellular-automata/responsive/code-output-49-xs.png 300w, media/posts/patchwork-with-coexisting-cellular-automata/responsive/code-output-49-sm.png 480w, media/posts/patchwork-with-coexisting-cellular-automata/code-output-49.png 720w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
 </div>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*6*)
-CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
-   generateVoronoiCASpatialDomains[3, {100, 100}],
-   SparseArray@ConstantArray[0, {100, 100}], {5, 10},
-   &quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
-        10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (0 &amp;)] // Mean //
- ArrayPlot[#, ColorFunction -> &quot;SunsetColors&quot;] &amp;">(*6*)
-CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
-   generateVoronoiCASpatialDomains[3, {100, 100}],
-   SparseArray@ConstantArray[0, {100, 100}], {5, 10},
-   "GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
-        10] &amp;), "GlobalMaskValueFunction" -&gt; (0 &amp;)] // Mean //
- ArrayPlot[#, ColorFunction -&gt; "SunsetColors"] &amp;</code></pre>
+CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {5, 10},
+	&quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
+		10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (0 &amp;)] // Mean //
+	ArrayPlot[#, ColorFunction -> &quot;SunsetColors&quot;] &amp;">(*6*)
+CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {5, 10},
+	"GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
+		10] &amp;), "GlobalMaskValueFunction" -&gt; (0 &amp;)] // Mean //
+	ArrayPlot[#, ColorFunction -&gt; "SunsetColors"] &amp;</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="media/posts/patchwork-with-coexisting-cellular-automata/code-output-50.png" alt="code output 50" width="360" height="360" srcset="media/posts/patchwork-with-coexisting-cellular-automata/responsive/code-output-50-xs.png 300w, media/posts/patchwork-with-coexisting-cellular-automata/responsive/code-output-50-sm.png 480w, media/posts/patchwork-with-coexisting-cellular-automata/code-output-50.png 720w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
@@ -1900,134 +1864,116 @@ RandomInteger[1023, 3]]</span></span>,</span>
 <details class="post__fold post__fold--4"><summary><span class="fold-handle" title="Open or close this section"></span><h4>Examples with custom global dynamic value BCs</h4></summary>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*1.*)
-CoexistingCellularAutomataStep[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
- With[{spatialDomains = generateVoronoiCASpatialDomains[3, {100, 100}]},
-   SparseArray[
-     Thread[Position[spatialDomains, #] -> 1], {100, 100}] &amp; /@
-   Range[3]], ConstantArray[0, {100, 100}],
- &quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
-      10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (RandomInteger[1,
-     Dimensions[#]] &amp;)]">(*1.*)
-CoexistingCellularAutomataStep[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
- With[{spatialDomains = generateVoronoiCASpatialDomains[3, {100, 100}]},
-   SparseArray[
-     Thread[Position[spatialDomains, #] -&gt; 1], {100, 100}] &amp; /@
-   Range[3]], ConstantArray[0, {100, 100}],
- "GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
-      10] &amp;), "GlobalMaskValueFunction" -&gt; (RandomInteger[1,
-     Dimensions[#]] &amp;)]</code></pre>
+CoexistingCellularAutomataStep[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	With[{spatialDomains = generateVoronoiCASpatialDomains[3, {100, 100}]},
+		SparseArray[
+			Thread[Position[spatialDomains, #] -> 1], {100, 100}] &amp; /@
+			Range[3]], ConstantArray[0, {100, 100}],
+	&quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
+		10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (RandomInteger[1,
+		Dimensions[#]] &amp;)]">(*1.*)
+CoexistingCellularAutomataStep[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	With[{spatialDomains = generateVoronoiCASpatialDomains[3, {100, 100}]},
+		SparseArray[
+			Thread[Position[spatialDomains, #] -&gt; 1], {100, 100}] &amp; /@
+			Range[3]], ConstantArray[0, {100, 100}],
+	"GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
+		10] &amp;), "GlobalMaskValueFunction" -&gt; (RandomInteger[1,
+		Dimensions[#]] &amp;)]</code></pre>
 <div class="wl-out">
 <div class="wl-result"><div class="wl-objects"><span class="wl-object"><img src="media/posts/patchwork-with-coexisting-cellular-automata/data/thumb-44-1.png" alt="" width="40" height="40" loading="lazy"><span><b>SparseArray</b><small>Specified elements: 7610</small><small>Dimensions: {100, 100}</small></span></span></div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/patchwork-with-coexisting-cellular-automata/data/output-44.wl"></button></div>
 </div>
 </div>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*2*)
-CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
-  generateVoronoiCASpatialDomains[3, {100, 100}],
-  ConstantArray[1, {100, 100}],
-  &quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
-       10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (RandomInteger[1,
-      Dimensions[#]] &amp;)] // ArrayPlot">(*2*)
-CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
-  generateVoronoiCASpatialDomains[3, {100, 100}],
-  ConstantArray[1, {100, 100}],
-  "GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
-       10] &amp;), "GlobalMaskValueFunction" -&gt; (RandomInteger[1,
-      Dimensions[#]] &amp;)] // ArrayPlot</code></pre>
+CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	ConstantArray[1, {100, 100}],
+	&quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
+		10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (RandomInteger[1,
+		Dimensions[#]] &amp;)] // ArrayPlot">(*2*)
+CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	ConstantArray[1, {100, 100}],
+	"GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
+		10] &amp;), "GlobalMaskValueFunction" -&gt; (RandomInteger[1,
+		Dimensions[#]] &amp;)] // ArrayPlot</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="media/posts/patchwork-with-coexisting-cellular-automata/code-output-52.png" alt="code output 52" width="100" height="100" loading="lazy" /></figure>
 </div>
 </div>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*3*)
-CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
-   generateVoronoiCASpatialDomains[3, {100, 100}],
-   SparseArray@ConstantArray[0, {100, 100}], 10,
-   &quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
-        10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (RandomInteger[1,
-       Dimensions[#]] &amp;)] // Mean //
- ArrayPlot[#, ColorFunction -> &quot;SunsetColors&quot;, FrameTicks -> True] &amp;">(*3*)
-CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
-   generateVoronoiCASpatialDomains[3, {100, 100}],
-   SparseArray@ConstantArray[0, {100, 100}], 10,
-   "GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
-        10] &amp;), "GlobalMaskValueFunction" -&gt; (RandomInteger[1,
-       Dimensions[#]] &amp;)] // Mean //
- ArrayPlot[#, ColorFunction -&gt; "SunsetColors", FrameTicks -&gt; True] &amp;</code></pre>
+CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], 10,
+	&quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
+		10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (RandomInteger[1,
+		Dimensions[#]] &amp;)] // Mean //
+	ArrayPlot[#, ColorFunction -> &quot;SunsetColors&quot;, FrameTicks -> True] &amp;">(*3*)
+CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], 10,
+	"GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
+		10] &amp;), "GlobalMaskValueFunction" -&gt; (RandomInteger[1,
+		Dimensions[#]] &amp;)] // Mean //
+	ArrayPlot[#, ColorFunction -&gt; "SunsetColors", FrameTicks -&gt; True] &amp;</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="media/posts/patchwork-with-coexisting-cellular-automata/code-output-53.png" alt="code output 53" width="100" height="89" loading="lazy" /></figure>
 </div>
 </div>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*4*)
-CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
-   generateVoronoiCASpatialDomains[3, {100, 100}],
-   SparseArray@ConstantArray[0, {100, 100}], {100},
-   &quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
-        10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (RandomInteger[1,
-       Dimensions[#]] &amp;)] // First // ArrayPlot">(*4*)
-CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
-   generateVoronoiCASpatialDomains[3, {100, 100}],
-   SparseArray@ConstantArray[0, {100, 100}], {100},
-   "GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
-        10] &amp;), "GlobalMaskValueFunction" -&gt; (RandomInteger[1,
-       Dimensions[#]] &amp;)] // First // ArrayPlot</code></pre>
+CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {100},
+	&quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
+		10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (RandomInteger[1,
+		Dimensions[#]] &amp;)] // First // ArrayPlot">(*4*)
+CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {100},
+	"GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
+		10] &amp;), "GlobalMaskValueFunction" -&gt; (RandomInteger[1,
+		Dimensions[#]] &amp;)] // First // ArrayPlot</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="media/posts/patchwork-with-coexisting-cellular-automata/code-output-54.png" alt="code output 54" width="100" height="100" loading="lazy" /></figure>
 </div>
 </div>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*5*)
-CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
-  generateVoronoiCASpatialDomains[3, {100, 100}],
-  SparseArray@ConstantArray[0, {100, 100}], {{10}},
-  &quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
-       10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (RandomInteger[1,
-      Dimensions[#]] &amp;)] // ArrayPlot">(*5*)
-CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
-  generateVoronoiCASpatialDomains[3, {100, 100}],
-  SparseArray@ConstantArray[0, {100, 100}], {{10}},
-  "GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
-       10] &amp;), "GlobalMaskValueFunction" -&gt; (RandomInteger[1,
-      Dimensions[#]] &amp;)] // ArrayPlot</code></pre>
+CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {{10}},
+	&quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
+		10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (RandomInteger[1,
+		Dimensions[#]] &amp;)] // ArrayPlot">(*5*)
+CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {{10}},
+	"GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
+		10] &amp;), "GlobalMaskValueFunction" -&gt; (RandomInteger[1,
+		Dimensions[#]] &amp;)] // ArrayPlot</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="media/posts/patchwork-with-coexisting-cellular-automata/code-output-55.png" alt="code output 55" width="100" height="100" loading="lazy" /></figure>
 </div>
 </div>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="(*6*)
-CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]],
-   generateVoronoiCASpatialDomains[3, {100, 100}],
-   SparseArray@ConstantArray[0, {100, 100}], {5, 10},
-   &quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
-        10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (RandomInteger[1,
-       Dimensions[#]] &amp;)] // Mean //
- ArrayPlot[#, ColorFunction -> &quot;SunsetColors&quot;] &amp;">(*6*)
-CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp; ,
-RandomInteger[1023, 3]]</span></span>,</span>
-   generateVoronoiCASpatialDomains[3, {100, 100}],
-   SparseArray@ConstantArray[0, {100, 100}], {5, 10},
-   "GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
-        10] &amp;), "GlobalMaskValueFunction" -&gt; (RandomInteger[1,
-       Dimensions[#]] &amp;)] // Mean //
- ArrayPlot[#, ColorFunction -&gt; "SunsetColors"] &amp;</code></pre>
+CoexistingCellularAutomata[Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]],
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {5, 10},
+	&quot;GlobalMaskFunction&quot; -> (1 - ResourceFunction[&quot;PerimeterMaskArray&quot;][Dimensions[#],
+		10] &amp;), &quot;GlobalMaskValueFunction&quot; -> (RandomInteger[1,
+		Dimensions[#]] &amp;)] // Mean //
+	ArrayPlot[#, ColorFunction -> &quot;SunsetColors&quot;] &amp;">(*6*)
+CoexistingCellularAutomata[<span class="wl-keep"><span class="wl-assoc-container" style="--lead:0ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Map[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span><span class="wl-assoc-text" style="display: none !important;">Map[{#, {2, 1}, {1, 1}}&amp;, RandomInteger[1023, 3]]</span></span>,</span>
+	generateVoronoiCASpatialDomains[3, {100, 100}],
+	SparseArray@ConstantArray[0, {100, 100}], {5, 10},
+	"GlobalMaskFunction" -&gt; (1 - ResourceFunction["PerimeterMaskArray"][Dimensions[#],
+		10] &amp;), "GlobalMaskValueFunction" -&gt; (RandomInteger[1,
+		Dimensions[#]] &amp;)] // Mean //
+	ArrayPlot[#, ColorFunction -&gt; "SunsetColors"] &amp;</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="media/posts/patchwork-with-coexisting-cellular-automata/code-output-56.png" alt="code output 56" width="100" height="100" loading="lazy" /></figure>
 </div>
@@ -2039,13 +1985,13 @@ RandomInteger[1023, 3]]</span></span>,</span>
 <div class="wl-cell is-init" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="ClearAll[ruleSpaceSize]
 ruleSpaceSize[
-  kStates_Integer : 2,(*The number of cells in a neighbourhood*)
-  neighborhoodSize_Integer : 3] :=
- kStates^kStates^neighborhoodSize /; TrueQ[kStates > 1]">ClearAll[ruleSpaceSize]
+	kStates_Integer : 2,(*The number of cells in a neighbourhood*)
+	neighborhoodSize_Integer : 3] :=
+	kStates^kStates^neighborhoodSize /; TrueQ[kStates > 1]">ClearAll[ruleSpaceSize]
 ruleSpaceSize[
-  kStates_Integer : 2,(*The number of cells in a neighbourhood*)
-  neighborhoodSize_Integer : 3] :=
- kStates^kStates^neighborhoodSize /; TrueQ[kStates &gt; 1]</code></pre>
+	kStates_Integer : 2,(*The number of cells in a neighbourhood*)
+	neighborhoodSize_Integer : 3] :=
+	kStates^kStates^neighborhoodSize /; TrueQ[kStates &gt; 1]</code></pre>
 </div>
 </details>
 <details class="post__fold post__fold--3"><summary><span class="fold-handle" title="Open or close this section"></span><h3>Implementation: generateVoronoiCASpatialDomains</h3></summary>
@@ -2053,84 +1999,84 @@ ruleSpaceSize[
 <div class="wl-cell is-init" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="ClearAll[generateVoronoiCASpatialDomains]
 generateVoronoiCASpatialDomains[n_Integer : 20,
-  dims_List : {100, 100}] := With[
-  {cf = ColorData[10],
-   pts = Transpose[Map[RandomInteger[{1, #}, n] &amp;, dims]]},
-  {regions =
-    MeshPrimitives[VoronoiMesh[pts, Transpose[{{1, 1}, dims}]], 2]},
+	dims_List : {100, 100}] := With[
+	{cf = ColorData[10],
+		pts = Transpose[Map[RandomInteger[{1, #}, n] &amp;, dims]]},
+	{regions =
+			MeshPrimitives[VoronoiMesh[pts, Transpose[{{1, 1}, dims}]], 2]},
 
-  (ImageData[ColorConvert[#, &quot;Grayscale&quot;]] /.
-      (Thread[ReverseSort[#] -> Range[Length[#]]] &amp;@
-        DeleteDuplicates[Flatten[ImageData[#]]])) &amp;@
-   Rasterize[
-    Style[Graphics[
-      Thread[{Map[GrayLevel, Range[Length[regions]]/n], regions}],
-      PlotRangePadding -> None, ImagePadding -> None],
-     Antialiasing -> False],
-    RasterSize -> dims]
-  ]
+	(ImageData[ColorConvert[#, &quot;Grayscale&quot;]] /.
+			(Thread[ReverseSort[#] -> Range[Length[#]]] &amp;@
+				DeleteDuplicates[Flatten[ImageData[#]]])) &amp;@
+		Rasterize[
+		Style[Graphics[
+			Thread[{Map[GrayLevel, Range[Length[regions]]/n], regions}],
+			PlotRangePadding -> None, ImagePadding -> None],
+			Antialiasing -> False],
+		RasterSize -> dims]
+	]
 
 generateVoronoiCASpatialDomains[points_List, dims_List : {100, 100}] :=
-  With[
-  {cf = ColorData[10]},
-  {regions =
-    MeshPrimitives[VoronoiMesh[points, Transpose[{{1, 1}, dims}]], 2]},
+	With[
+	{cf = ColorData[10]},
+	{regions =
+			MeshPrimitives[VoronoiMesh[points, Transpose[{{1, 1}, dims}]], 2]},
 
-  (ImageData[ColorConvert[#, &quot;Grayscale&quot;]] /.
-      (Thread[ReverseSort[#] -> Range[Length[#]]] &amp;@
-        DeleteDuplicates[Flatten[ImageData[#]]])) &amp;@
-   Rasterize[
-    Style[Graphics[
-      Thread[{Map[GrayLevel, Range[Length[regions]]/Length[points]],
-        regions}],
-      PlotRangePadding -> None, ImagePadding -> None],
-     Antialiasing -> False],
-    RasterSize -> dims]
-  ]">ClearAll[generateVoronoiCASpatialDomains]
+	(ImageData[ColorConvert[#, &quot;Grayscale&quot;]] /.
+			(Thread[ReverseSort[#] -> Range[Length[#]]] &amp;@
+				DeleteDuplicates[Flatten[ImageData[#]]])) &amp;@
+		Rasterize[
+		Style[Graphics[
+			Thread[{Map[GrayLevel, Range[Length[regions]]/Length[points]],
+				regions}],
+			PlotRangePadding -> None, ImagePadding -> None],
+			Antialiasing -> False],
+		RasterSize -> dims]
+	]">ClearAll[generateVoronoiCASpatialDomains]
 generateVoronoiCASpatialDomains[n_Integer : 20,
-  dims_List : {100, 100}] := With[
-  {cf = ColorData[10],
-   pts = Transpose[Map[RandomInteger[{1, #}, n] &amp;, dims]]},
-  {regions =
-    MeshPrimitives[VoronoiMesh[pts, Transpose[{{1, 1}, dims}]], 2]},
+	dims_List : {100, 100}] := With[
+	{cf = ColorData[10],
+		pts = Transpose[Map[RandomInteger[{1, #}, n] &amp;, dims]]},
+	{regions =
+			MeshPrimitives[VoronoiMesh[pts, Transpose[{{1, 1}, dims}]], 2]},
 
-  (ImageData[ColorConvert[#, "Grayscale"]] /.
-      (Thread[ReverseSort[#] -&gt; Range[Length[#]]] &amp;@
-        DeleteDuplicates[Flatten[ImageData[#]]])) &amp;@
-   Rasterize[
-    Style[Graphics[
-      Thread[{Map[GrayLevel, Range[Length[regions]]/n], regions}],
-      PlotRangePadding -&gt; None, ImagePadding -&gt; None],
-     Antialiasing -&gt; False],
-    RasterSize -&gt; dims]
-  ]
+	(ImageData[ColorConvert[#, "Grayscale"]] /.
+			(Thread[ReverseSort[#] -&gt; Range[Length[#]]] &amp;@
+				DeleteDuplicates[Flatten[ImageData[#]]])) &amp;@
+		Rasterize[
+		Style[Graphics[
+			Thread[{Map[GrayLevel, Range[Length[regions]]/n], regions}],
+			PlotRangePadding -&gt; None, ImagePadding -&gt; None],
+			Antialiasing -&gt; False],
+		RasterSize -&gt; dims]
+	]
 
 generateVoronoiCASpatialDomains[points_List, dims_List : {100, 100}] :=
-  With[
-  {cf = ColorData[10]},
-  {regions =
-    MeshPrimitives[VoronoiMesh[points, Transpose[{{1, 1}, dims}]], 2]},
+	With[
+	{cf = ColorData[10]},
+	{regions =
+			MeshPrimitives[VoronoiMesh[points, Transpose[{{1, 1}, dims}]], 2]},
 
-  (ImageData[ColorConvert[#, "Grayscale"]] /.
-      (Thread[ReverseSort[#] -&gt; Range[Length[#]]] &amp;@
-        DeleteDuplicates[Flatten[ImageData[#]]])) &amp;@
-   Rasterize[
-    Style[Graphics[
-      Thread[{Map[GrayLevel, Range[Length[regions]]/Length[points]],
-        regions}],
-      PlotRangePadding -&gt; None, ImagePadding -&gt; None],
-     Antialiasing -&gt; False],
-    RasterSize -&gt; dims]
-  ]</code></pre>
+	(ImageData[ColorConvert[#, "Grayscale"]] /.
+			(Thread[ReverseSort[#] -&gt; Range[Length[#]]] &amp;@
+				DeleteDuplicates[Flatten[ImageData[#]]])) &amp;@
+		Rasterize[
+		Style[Graphics[
+			Thread[{Map[GrayLevel, Range[Length[regions]]/Length[points]],
+				regions}],
+			PlotRangePadding -&gt; None, ImagePadding -&gt; None],
+			Antialiasing -&gt; False],
+		RasterSize -&gt; dims]
+	]</code></pre>
 </div>
 <details class="post__fold post__fold--4"><summary><span class="fold-handle" title="Open or close this section"></span><h4>Examples</h4></summary>
 <p class="codetext">A random Voronoi Coexisting CA spatial domain specification array:</p>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="ArrayPlot[
- generateVoronoiCASpatialDomains[20],
- ColorFunction -> &quot;Rainbow&quot;, ImageSize -> Small]">ArrayPlot[
- generateVoronoiCASpatialDomains[20],
- ColorFunction -&gt; "Rainbow", ImageSize -&gt; Small]</code></pre>
+	generateVoronoiCASpatialDomains[20],
+	ColorFunction -> &quot;Rainbow&quot;, ImageSize -> Small]">ArrayPlot[
+	generateVoronoiCASpatialDomains[20],
+	ColorFunction -&gt; "Rainbow", ImageSize -&gt; Small]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="media/posts/patchwork-with-coexisting-cellular-automata/code-output-59.png" alt="code output 59" width="180" height="180" srcset="media/posts/patchwork-with-coexisting-cellular-automata/responsive/code-output-59-xs.png 300w, media/posts/patchwork-with-coexisting-cellular-automata/code-output-59.png 360w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
@@ -2138,20 +2084,20 @@ generateVoronoiCASpatialDomains[points_List, dims_List : {100, 100}] :=
 <p class="codetext">A Voronoi Coexisting CA spatial domain specification array seeded with equally spaced points on a circle:</p>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="With[
- {dims = {200, 200}},
- {pts = Map[# + dims/2 &amp;, Round[
-     CirclePoints[10]*50
-     ]]},
- HighlightImage[
-  Colorize[generateVoronoiCASpatialDomains[pts, dims]], {White, pts},
-  ImageSize -> Small]]">With[
- {dims = {200, 200}},
- {pts = Map[# + dims/2 &amp;, Round[
-     CirclePoints[10]*50
-     ]]},
- HighlightImage[
-  Colorize[generateVoronoiCASpatialDomains[pts, dims]], {White, pts},
-  ImageSize -&gt; Small]]</code></pre>
+	{dims = {200, 200}},
+	{pts = Map[# + dims/2 &amp;, Round[
+		CirclePoints[10]*50
+		]]},
+	HighlightImage[
+		Colorize[generateVoronoiCASpatialDomains[pts, dims]], {White, pts},
+		ImageSize -> Small]]">With[
+	{dims = {200, 200}},
+	{pts = Map[# + dims/2 &amp;, Round[
+		CirclePoints[10]*50
+		]]},
+	HighlightImage[
+		Colorize[generateVoronoiCASpatialDomains[pts, dims]], {White, pts},
+		ImageSize -&gt; Small]]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="media/posts/patchwork-with-coexisting-cellular-automata/code-output-60.png" alt="code output 60" width="180" height="180" srcset="media/posts/patchwork-with-coexisting-cellular-automata/responsive/code-output-60-xs.png 300w, media/posts/patchwork-with-coexisting-cellular-automata/code-output-60.png 360w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
@@ -2159,20 +2105,20 @@ generateVoronoiCASpatialDomains[points_List, dims_List : {100, 100}] :=
 <p class="codetext">A Voronoi Coexisting CA spatial domain specification array seeded with equally spaced points along a hexagonal spiral path:</p>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="With[
- {dims = {200, 200}},
- {pts = Map[# + dims/2 &amp;, Round[
-     ResourceFunction[&quot;HexagonalSpiralPoints&quot;][55]*10
-     ]]},
- HighlightImage[
-  Colorize[generateVoronoiCASpatialDomains[pts, dims]], {White, pts},
-  ImageSize -> Small]]">With[
- {dims = {200, 200}},
- {pts = Map[# + dims/2 &amp;, Round[
-     ResourceFunction["HexagonalSpiralPoints"][55]*10
-     ]]},
- HighlightImage[
-  Colorize[generateVoronoiCASpatialDomains[pts, dims]], {White, pts},
-  ImageSize -&gt; Small]]</code></pre>
+	{dims = {200, 200}},
+	{pts = Map[# + dims/2 &amp;, Round[
+		ResourceFunction[&quot;HexagonalSpiralPoints&quot;][55]*10
+		]]},
+	HighlightImage[
+		Colorize[generateVoronoiCASpatialDomains[pts, dims]], {White, pts},
+		ImageSize -> Small]]">With[
+	{dims = {200, 200}},
+	{pts = Map[# + dims/2 &amp;, Round[
+		ResourceFunction["HexagonalSpiralPoints"][55]*10
+		]]},
+	HighlightImage[
+		Colorize[generateVoronoiCASpatialDomains[pts, dims]], {White, pts},
+		ImageSize -&gt; Small]]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="media/posts/patchwork-with-coexisting-cellular-automata/code-output-61.png" alt="code output 61" width="180" height="180" srcset="media/posts/patchwork-with-coexisting-cellular-automata/responsive/code-output-61-xs.png 300w, media/posts/patchwork-with-coexisting-cellular-automata/code-output-61.png 360w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
@@ -2180,20 +2126,20 @@ generateVoronoiCASpatialDomains[points_List, dims_List : {100, 100}] :=
 <p class="codetext">A Voronoi Coexisting CA spatial domain specification array seeded with equally spaced points along a triangular spiral path:</p>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="With[
- {dims = {200, 200}},
- {pts = Map[# + dims/2 &amp;, Round[
-     Map[# + {0, -30} &amp;, ResourceFunction[&quot;TriangularSpiralPoints&quot;][20]*10]
-     ]]},
- HighlightImage[
-  Colorize[generateVoronoiCASpatialDomains[pts, dims]], {White, pts},
-  ImageSize -> Small]]">With[
- {dims = {200, 200}},
- {pts = Map[# + dims/2 &amp;, Round[
-     Map[# + {0, -30} &amp;, ResourceFunction["TriangularSpiralPoints"][20]*10]
-     ]]},
- HighlightImage[
-  Colorize[generateVoronoiCASpatialDomains[pts, dims]], {White, pts},
-  ImageSize -&gt; Small]]</code></pre>
+	{dims = {200, 200}},
+	{pts = Map[# + dims/2 &amp;, Round[
+		Map[# + {0, -30} &amp;, ResourceFunction[&quot;TriangularSpiralPoints&quot;][20]*10]
+		]]},
+	HighlightImage[
+		Colorize[generateVoronoiCASpatialDomains[pts, dims]], {White, pts},
+		ImageSize -> Small]]">With[
+	{dims = {200, 200}},
+	{pts = Map[# + dims/2 &amp;, Round[
+		Map[# + {0, -30} &amp;, ResourceFunction["TriangularSpiralPoints"][20]*10]
+		]]},
+	HighlightImage[
+		Colorize[generateVoronoiCASpatialDomains[pts, dims]], {White, pts},
+		ImageSize -&gt; Small]]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="media/posts/patchwork-with-coexisting-cellular-automata/code-output-62.png" alt="code output 62" width="180" height="180" srcset="media/posts/patchwork-with-coexisting-cellular-automata/responsive/code-output-62-xs.png 300w, media/posts/patchwork-with-coexisting-cellular-automata/code-output-62.png 360w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>
@@ -2201,20 +2147,20 @@ generateVoronoiCASpatialDomains[points_List, dims_List : {100, 100}] :=
 <p class="codetext">A Voronoi Coexisting CA spatial domain specification array seeded with equally spaced points along a square spiral path:</p>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="With[
- {dims = {200, 200}},
- {pts = Map[# + dims/2 &amp;, Round[
-     ResourceFunction[&quot;SquareSpiralPoints&quot;][24]*14
-     ]]},
- HighlightImage[
-  Colorize[generateVoronoiCASpatialDomains[pts, dims]], {White, pts},
-  ImageSize -> Small]]">With[
- {dims = {200, 200}},
- {pts = Map[# + dims/2 &amp;, Round[
-     ResourceFunction["SquareSpiralPoints"][24]*14
-     ]]},
- HighlightImage[
-  Colorize[generateVoronoiCASpatialDomains[pts, dims]], {White, pts},
-  ImageSize -&gt; Small]]</code></pre>
+	{dims = {200, 200}},
+	{pts = Map[# + dims/2 &amp;, Round[
+		ResourceFunction[&quot;SquareSpiralPoints&quot;][24]*14
+		]]},
+	HighlightImage[
+		Colorize[generateVoronoiCASpatialDomains[pts, dims]], {White, pts},
+		ImageSize -> Small]]">With[
+	{dims = {200, 200}},
+	{pts = Map[# + dims/2 &amp;, Round[
+		ResourceFunction["SquareSpiralPoints"][24]*14
+		]]},
+	HighlightImage[
+		Colorize[generateVoronoiCASpatialDomains[pts, dims]], {White, pts},
+		ImageSize -&gt; Small]]</code></pre>
 <div class="wl-out">
 <figure class="post__image post__image--center"><img src="media/posts/patchwork-with-coexisting-cellular-automata/code-output-63.png" alt="code output 63" width="180" height="180" srcset="media/posts/patchwork-with-coexisting-cellular-automata/responsive/code-output-63-xs.png 300w, media/posts/patchwork-with-coexisting-cellular-automata/code-output-63.png 360w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </div>

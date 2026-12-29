@@ -1,6 +1,6 @@
 <p>In this project, I will build nonlinear models using spline regressions, and a general additive model to predict the initial conditions of sets of points of the bifurcation diagram (final state diagram) of the logistic function:</p>
 <figure class="post__image post__image--center"><img src="../../media/posts/logistic-model-bifurcation-regressions/logistic_equation.png" alt="logistic equation" width="382" height="55" srcset="../../media/posts/logistic-model-bifurcation-regressions/responsive/logistic_equation-xs.png 300w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/logistic_equation-sm.png 480w, ../../media/posts/logistic-model-bifurcation-regressions/logistic_equation.png 712w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<h2>The bifurcation diagram of the logistic equation</h2>
+<details class="post__fold post__fold--2" open><summary><span class="fold-handle" title="Open or close this section"></span><h2>The bifurcation diagram of the logistic equation</h2></summary>
 <p>First, let’s briefly explore the bifurcation diagram of the logistic equation, which we can plot using the code below:</p>
 <pre><code class="language-r" data-raw-code="logistic_eq <- function(x, r){return(r*x*(1-x))}
 
@@ -95,7 +95,8 @@ bifurcation_data(x, x_0, 0, resolution-1) %&gt;% unnest(everything()) %&gt;% ggp
   labs(title=paste0("Bifurcation diagram of the logistic equation for x_0 = ", x_0)) +
   theme_tufte()</code></pre>
 <figure class="post__image post__image--center"><img src="../../media/posts/logistic-model-bifurcation-regressions/figure3-2.png" alt="figure3 2" width="1344" height="960" srcset="../../media/posts/logistic-model-bifurcation-regressions/responsive/figure3-2-xs.png 300w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure3-2-sm.png 480w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure3-2-md.png 768w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure3-2-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<h2>Data generation and formatting</h2>
+</details>
+<details class="post__fold post__fold--2" open><summary><span class="fold-handle" title="Open or close this section"></span><h2>Data generation and formatting</h2></summary>
 <p>Now that we’re a bit more comfortable with bifurcation diagram of the logistic equation conceptually, let’s collect the data we’ll need to visualise variation of initial conditions, and from which we could build a model to predict the initial conditions used to generate a set of points using iterations of the logistic equations for values in the set of <code>r</code> values <code>x</code>.</p>
 <p>The following code will give us <code>resolution</code> r resolution by <code>resolution</code> iteration resolution point sets for <code>resolution</code> initial condition values between 0 and 1. Together, these variables form a <code>resolution^3</code> resolution 3d space which that data will occupy.</p>
 <p>We’ll use a little higher resolution settings for our visualisations and data exploration:</p>
@@ -137,7 +138,8 @@ for(x_0 in x_0s){
 ## 4     0 0.203  &lt;dbl [60]&gt;   &lt;int [60]&gt;  
 ## 5     0 0.271  &lt;dbl [60]&gt;   &lt;int [60]&gt;  
 ## 6     0 0.339  &lt;dbl [60]&gt;   &lt;int [60]&gt;</code></pre>
-<h2>Data exploration and visualisation</h2>
+</details>
+<details class="post__fold post__fold--2" open><summary><span class="fold-handle" title="Open or close this section"></span><h2>Data exploration and visualisation</h2></summary>
 <p>Let’s also preview the data graphically altogether as a scatter plot:</p>
 <pre><code class="language-r" data-raw-code="data %>% unnest(everything()) %>% 
   ggplot(aes(r, final_state, colour=x_0)) + 
@@ -373,7 +375,8 @@ for(x_0 in x_0s){
                     yaxis = list(title = "iteration number"),
                     zaxis = list(title = "r")))</code></pre>
 <figure class="post__image post__image--center"><img src="../../media/posts/logistic-model-bifurcation-regressions/figure13.png" alt="figure13" width="1274" height="906" srcset="../../media/posts/logistic-model-bifurcation-regressions/responsive/figure13-xs.png 300w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure13-sm.png 480w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure13-md.png 768w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure13-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<h2>Model-planning considerations</h2>
+</details>
+<details class="post__fold post__fold--2" open><summary><span class="fold-handle" title="Open or close this section"></span><h2>Model-planning considerations</h2></summary>
 <p>Now that we have a solid understanding of the shape of our data set, we can design a modelling approach.</p>
 <p>The goal is to predict the initial condition <span class="katex-inline">x<em>0</span> used to produce a bifurcation diagram. In other words, we are going to construct a model using <code>final</em>state</code> orbit values + <code>r</code> + <code>iter<em>num</code> to predict <code>x</em>0</code>.</p>
 <p>I hypothesise that it will be easier to produce models with high predictive power and reliability for early iterations, and for <code>r</code> values under 3, but that predictive power will tend to be harder to maintain for later iterations, or most values or <code>r</code> above 3.</p>
@@ -463,7 +466,8 @@ for(x_0 in x_0s){
   theme_tufte() +
   theme(legend.position = "none")</code></pre>
 <figure class="post__image post__image--center"><img src="../../media/posts/logistic-model-bifurcation-regressions/figure18.png" alt="figure18" width="1344" height="960" srcset="../../media/posts/logistic-model-bifurcation-regressions/responsive/figure18-xs.png 300w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure18-sm.png 480w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure18-md.png 768w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure18-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<h2>Model</h2>
+</details>
+<details class="post__fold post__fold--2" open><summary><span class="fold-handle" title="Open or close this section"></span><h2>Model</h2></summary>
 <p>We’ve seen from the data exploration above that we should build our model on a subset of the data composed of early iterates orbit values, at one value of <code>r</code>.</p>
 <pre><code class="language-r" data-raw-code="resolution <- 200 # resolution, in number of units per dimension
 x <- seq(0, 4, length=resolution) # r scale
@@ -789,7 +793,8 @@ data %&gt;% unnest(everything()) %&gt;%
                     camera = list(eye = list(x = -1.25, y = 1.25, z = 1.25))))</code></pre>
 <figure class="post__image post__image--center"><img src="../../media/posts/logistic-model-bifurcation-regressions/figure22.png" alt="figure22" width="900" height="950" srcset="../../media/posts/logistic-model-bifurcation-regressions/responsive/figure22-xs.png 300w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure22-sm.png 480w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure22-md.png 768w, ../../media/posts/logistic-model-bifurcation-regressions/figure22.png 900w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 <p>From the plot, you can see that the point cloud becomes harder to describe with a surface past 3 units along the <span class="katex-inline">r</span> axis. This indicates it would be harder to approach it with a spline model.</p>
-<h2>Multivariate model</h2>
+</details>
+<details class="post__fold post__fold--2" open><summary><span class="fold-handle" title="Open or close this section"></span><h2>Multivariate model</h2></summary>
 <p>Let’s try to model x_0 from all orbit values and values of r for an iterate value at once:</p>
 <pre><code class="language-r" data-raw-code="set.seed(1)
 
@@ -862,3 +867,4 @@ RMSE(predictions_gam, test_data$x_0)</code></pre>
 <p>Also excellent!</p>
 <p>I am curious to try to apply models to later iteration steps, but for now I feel this project has gone on enough, and you probably have other stuff to get to, so I’ll come back to it later.</p>
 <p>These models are all such good fits that it makes little sense to compare them. However, hopefully this exploration has served more than to show that a spline regression model can be used to predict initial conditions used to generate sets of points from bifurcation diagrams of the logistic map, as long as we have access to early iteration steps. Beyond that, my hope is that this exploration will provide readers with more insight into the shape and properties of the bifurcation diagram of the logistic equation, a mathematical object which is now ubiquitous throughout mathematical literature.</p>
+</details>
