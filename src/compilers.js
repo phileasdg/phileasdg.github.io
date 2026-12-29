@@ -1,3 +1,4 @@
+import { renderWolframPage } from './wolfram-page.js';
 import fs from 'fs';
 import path from 'path';
 import { 
@@ -180,7 +181,7 @@ export function compilePages() {
     const mergedData = { ...existingMeta, ...data };
 
     const bodyHtml = parseMarkdown(content);
-    const finalHtml = `<div class="wrapper"><article class="content"><header class="content__header"><h1 class="content__title">${mergedData.title || slug}</h1></header><div class="content__inner"><div class="content__entry">${bodyHtml}</div><footer><div class="content__tags-share"><aside class="content__share"></aside></div></footer></div></article></div>`;
+    const finalHtml = slug === 'wolfram-contributions-and-publications' ? renderWolframPage(content, mergedData.title || slug, slug) : `<div class="wrapper"><article class="content"><header class="content__header"><h1 class="content__title">${mergedData.title || slug}</h1></header><div class="content__inner"><div class="content__entry">${bodyHtml}</div><footer><div class="content__tags-share"><aside class="content__share"></aside></div></footer></div></article></div>`;
 
     fs.writeFileSync(path.join(PAGES_OUTPUT_HTML_DIR, `${slug}.html`), finalHtml, 'utf8');
 

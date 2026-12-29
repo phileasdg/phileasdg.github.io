@@ -36,8 +36,6 @@ Other Miscellaneous Functions:
 
 ## Wolfram Summer Research Institute Mentee Projects:
 
-The following lists are of projects I collaborated on with my mentees at past Wolfram Summer Research Institutes (formerly named the Wolfram Summer School). I'm proud to have contributed to each of these projects, and thankful for the time and discussions I've shared with my mentees during each one. Please reward their hard work and creativity by reading, sharing, and interacting with their project articles to show your support.
-
 <style>
 .wf-mentee-cards { display: flex; flex-direction: column; gap: 1.25rem; margin: 1.25rem 0 2.75rem 0; }
 .wf-card { display: flex; flex-direction: row; align-items: stretch; max-height: 150px; background: var(--white, #ffffff); border: 1px solid var(--lighter, #EAEAEA); border-radius: var(--border-radius, 8px); overflow: hidden; box-shadow: 1px 16px 18px -6px rgba(0, 0, 0, 0.06); text-decoration: none !important; color: inherit !important; transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out; }

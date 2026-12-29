@@ -1,0 +1,34 @@
+/* The Wolfram contributions page: chapters by year */
+.wy-lead{text-align:center;color:var(--gray-2,#6d6e6f);margin-bottom:1.25rem}
+.wy-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:2.5rem}
+.wy-chapter{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem;max-width:60rem;margin:0 auto;padding:2.5rem 0;border-top:1px solid var(--lighter,#eaeaea);scroll-margin-top:1rem}
+.wy-year{font-family:var(--heading-font);font-weight:400;font-size:3.2rem;line-height:1.05;margin:0;position:sticky;top:1.5rem;align-self:start;color:var(--dark,#101011)}
+.wy-chapter h3{font-family:var(--heading-font);font-size:1.15rem;margin:2rem 0 1rem}
+ul.wy-events,ul.wy-links{list-style:none;padding:0;margin:0}
+.wy-events li{display:flex;gap:1rem;padding:.7rem 0;margin:0;border-bottom:1px solid var(--lighter,#eaeaea);line-height:1.45}
+.wy-events li:last-child{border-bottom:0}
+.wy-events span{flex:none;width:4.2rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-2,#6d6e6f);padding-top:.25rem}
+.wy-chapter small,.wy-insta small{display:block;color:var(--gray-2,#6d6e6f);font-size:.82rem;line-height:1.45}
+.wy-links li{margin:0;padding:.2rem 0;font-size:.92rem;line-height:1.45}
+.wy-events li>div{flex:1}
+.wy-events a.wy-title{color:inherit;text-decoration:none}
+.wy-events a.wy-title:hover{color:#007aa5}
+.wy-view{flex:none;align-self:center;justify-self:start;width:max-content;font-size:.75rem;padding:.2rem .7rem;border-radius:999px;background:#eef6f9;text-decoration:none!important;white-space:nowrap}
+.content__header+.wy-lead{margin-top:-1rem}
+.wy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.wy-card{display:flex;flex-direction:column;border:1px solid var(--lighter,#eaeaea);border-radius:var(--border-radius,8px);overflow:hidden;background:var(--white,#fff);color:inherit!important;text-decoration:none!important;transition:transform .2s,box-shadow .2s,border-color .2s}
+.wy-card:hover{transform:translateY(-2px);border-color:#d5d5d5;box-shadow:0 18px 20px -14px rgba(0,0,0,.14)}
+.wy-pic{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:.6rem;background:#fff;border-bottom:1px solid var(--lighter,#eaeaea)}
+.wy-pic img{display:block;width:100%;height:100%;object-fit:contain;margin:0}
+.wy-card b{display:block;font-family:var(--heading-font);font-weight:400;font-size:.98rem;line-height:1.35;padding:.8rem .85rem .35rem}
+.wy-card small{padding:0 .85rem .85rem}
+.wy-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;border-top:1px solid var(--lighter,#eaeaea);margin-top:.5rem;padding-top:1.25rem}
+.wy-groups h3{margin:0 0 .6rem;font-size:1rem;line-height:1.3}
+.wy-insta{max-width:60rem;margin:0 auto;border-top:1px solid var(--lighter,#eaeaea);padding:2.5rem 0;scroll-margin-top:1rem}
+.wy-insta h2{font-family:var(--heading-font);font-weight:400;font-size:2rem;margin:0 0 1.5rem}
+.wy-posts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.wy-posts img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin:0}
+.wy-posts small{padding:.6rem .75rem .75rem}
+@media(max-width:60rem){.wy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wy-groups{grid-template-columns:1fr}}
+@media(max-width:44rem){.wy-chapter{grid-template-columns:1fr;gap:.8rem}.wy-year{position:static}.wy-posts{grid-template-columns:repeat(2,minmax(0,1fr))}.wy-events li{flex-wrap:wrap;gap:.2rem 1rem}.wy-events li>div{flex:1 1 calc(100% - 5.2rem)}.wy-view{margin-left:5.2rem}}
+@media(max-width:32rem){.wy-grid{grid-template-columns:1fr}}
