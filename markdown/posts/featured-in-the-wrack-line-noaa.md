@@ -67,15 +67,11 @@ Results from MDMAP made appearances in at least six talks, including:
 
 Above: Marine Debris Program Science Team Staff at the 7th International Marine Debris Conference from left to right: Carlie Herring (Research Coordinator), Amy V. Uhrin (Chief Scientist), and Hillary Burgess (Monitoring Coordinator) (Credit: NOAA).
 
-<table border="1" style="border-collapse: collapse; width: 100%;"><tbody><tr><td style="width: 49.9288%;">[
-
-![](../../media/posts/featured-in-the-wrack-line-noaa/unnamed6.jpg =389x220)
-
-](https://lnks.gd/l/eyJhbGciOiJIUzI1NiJ9.eyJidWxsZXRpbl9saW5rX2lkIjoxMDksInVyaSI6ImJwMjpjbGljayIsImJ1bGxldGluX2lkIjoiMjAyMjEyMTMuNjgxMjA1NTEiLCJ1cmwiOiJodHRwczovL3d3dy5zY2llbmNlZGlyZWN0LmNvbS9zY2llbmNlL2FydGljbGUvcGlpL1MwMjY5NzQ5MTIyMDEwNzY0P3V0bV9tZWRpdW09ZW1haWwmdXRtX3NvdXJjZT1Hb3ZEZWxpdmVyeSJ9.OTCKRtQ4wW5pYj8mWgivxFjSuAxU5qowzI8IzLUFcZM/s/2580731833/br/150277375178-l)</td><td style="width: 49.9288%;">
+<table border="1" style="border-collapse: collapse; width: 100%;"><tbody><tr><td style="width: 49.9288%;"><a href="https://lnks.gd/l/eyJhbGciOiJIUzI1NiJ9.eyJidWxsZXRpbl9saW5rX2lkIjoxMDksInVyaSI6ImJwMjpjbGljayIsImJ1bGxldGluX2lkIjoiMjAyMjEyMTMuNjgxMjA1NTEiLCJ1cmwiOiJodHRwczovL3d3dy5zY2llbmNlZGlyZWN0LmNvbS9zY2llbmNlL2FydGljbGUvcGlpL1MwMjY5NzQ5MTIyMDEwNzY0P3V0bV9tZWRpdW09ZW1haWwmdXRtX3NvdXJjZT1Hb3ZEZWxpdmVyeSJ9.OTCKRtQ4wW5pYj8mWgivxFjSuAxU5qowzI8IzLUFcZM/s/2580731833/br/150277375178-l">![](../../media/posts/featured-in-the-wrack-line-noaa/unnamed6.jpg =389x220)</a></td><td style="width: 49.9288%;">
 
 ***New publication on Shoreline Monitoring***
 
-A  [new publication](https://lnks.gd/l/eyJhbGciOiJIUzI1NiJ9.eyJidWxsZXRpbl9saW5rX2lkIjoxMTAsInVyaSI6ImJwMjpjbGljayIsImJ1bGxldGluX2lkIjoiMjAyMjEyMTMuNjgxMjA1NTEiLCJ1cmwiOiJodHRwczovL3d3dy5zY2llbmNlZGlyZWN0LmNvbS9zY2llbmNlL2FydGljbGUvcGlpL1MwMjY5NzQ5MTIyMDEwNzY0P3V0bV9tZWRpdW09ZW1haWwmdXRtX3NvdXJjZT1Hb3ZEZWxpdmVyeSJ9.wwnzjEKUiRfSm4anacmpLSAZPllZz0uQEsG0FeX1cWM/s/2580731833/br/150277375178-l) in the journal Environmental Pollution entitled “Towards a North Pacific long-term monitoring program for ocean plastic pollution: A systematic review and recommendations for shorelines” reviews published data (including from MDMAP!) on shoreline debris abundances a[](https://lnks.gd/l/eyJhbGciOiJIUzI1NiJ9.eyJidWxsZXRpbl9saW5rX2lkIjoxMTEsInVyaSI6ImJwMjpjbGljayIsImJ1bGxldGluX2lkIjoiMjAyMjEyMTMuNjgxMjA1NTEiLCJ1cmwiOiJodHRwczovL3d3dy5zY2llbmNlZGlyZWN0LmNvbS9zY2llbmNlL2FydGljbGUvcGlpL1MwMjY5NzQ5MTIyMDEwNzY0P3V0bV9tZWRpdW09ZW1haWwmdXRtX3NvdXJjZT1Hb3ZEZWxpdmVyeSJ9.jBi2sJtTtZMISi5fn5nt-KpqLqcV3NN3RYCi8N3bXSY/s/2580731833/br/150277375178-l)cross the North Pacific Ocean and makes recommendations for harmonizing monitoring efforts in this region. NOAA Marine Debris Program staff Amy V. Uhrin and Hillary Burgess are co-authors together with researchers from the Korea Marine Litter Institute, the Republic of Korea Naval Academy, and NOAA National Marine Fisheries Service Southeast Fisheries Science Center. The research team examined data and methods from 81 papers documenting shoreline debris in the North Pacific. 
+A  [new publication](https://lnks.gd/l/eyJhbGciOiJIUzI1NiJ9.eyJidWxsZXRpbl9saW5rX2lkIjoxMTAsInVyaSI6ImJwMjpjbGljayIsImJ1bGxldGluX2lkIjoiMjAyMjEyMTMuNjgxMjA1NTEiLCJ1cmwiOiJodHRwczovL3d3dy5zY2llbmNlZGlyZWN0LmNvbS9zY2llbmNlL2FydGljbGUvcGlpL1MwMjY5NzQ5MTIyMDEwNzY0P3V0bV9tZWRpdW09ZW1haWwmdXRtX3NvdXJjZT1Hb3ZEZWxpdmVyeSJ9.wwnzjEKUiRfSm4anacmpLSAZPllZz0uQEsG0FeX1cWM/s/2580731833/br/150277375178-l) in the journal Environmental Pollution entitled “Towards a North Pacific long-term monitoring program for ocean plastic pollution: A systematic review and recommendations for shorelines” reviews published data (including from MDMAP!) on shoreline debris abundances across the North Pacific Ocean and makes recommendations for harmonizing monitoring efforts in this region. NOAA Marine Debris Program staff Amy V. Uhrin and Hillary Burgess are co-authors together with researchers from the Korea Marine Litter Institute, the Republic of Korea Naval Academy, and NOAA National Marine Fisheries Service Southeast Fisheries Science Center. The research team examined data and methods from 81 papers documenting shoreline debris in the North Pacific. 
 
 </td></tr></tbody></table>
 
@@ -91,11 +87,7 @@ Filter results using the search and filter bar to the left. Options include site
 
 Grouping data from multiple sites is a powerful tool. However, be careful about drawing conclusions if data collection is sparse or inconsistent, and if the sites within the selection differed over time. As MDMAP grows and we have more data, the collective dataset will become more and more useful!
 
-[
-
-![](../../media/posts/featured-in-the-wrack-line-noaa/unnamed7.png =560x245)
-
-](https://lnks.gd/l/eyJhbGciOiJIUzI1NiJ9.eyJidWxsZXRpbl9saW5rX2lkIjoxMTMsInVyaSI6ImJwMjpjbGljayIsImJ1bGxldGluX2lkIjoiMjAyMjEyMTMuNjgxMjA1NTEiLCJ1cmwiOiJodHRwczovL21kbWFwLm9yci5ub2FhLmdvdi92aXN1YWxpemU_dXRtX21lZGl1bT1lbWFpbCZ1dG1fc291cmNlPUdvdkRlbGl2ZXJ5In0.9g2Kqolq0mO8O_YAEHsMjFiOnhpFT_tvdp3GdM34KX0/s/2580731833/br/150277375178-l)
+<a href="https://lnks.gd/l/eyJhbGciOiJIUzI1NiJ9.eyJidWxsZXRpbl9saW5rX2lkIjoxMTMsInVyaSI6ImJwMjpjbGljayIsImJ1bGxldGluX2lkIjoiMjAyMjEyMTMuNjgxMjA1NTEiLCJ1cmwiOiJodHRwczovL21kbWFwLm9yci5ub2FhLmdvdi92aXN1YWxpemU_dXRtX21lZGl1bT1lbWFpbCZ1dG1fc291cmNlPUdvdkRlbGl2ZXJ5In0.9g2Kqolq0mO8O_YAEHsMjFiOnhpFT_tvdp3GdM34KX0/s/2580731833/br/150277375178-l">![](../../media/posts/featured-in-the-wrack-line-noaa/unnamed7.png =560x245)</a>
 
 In the example above, data are filtered by “Texas” and all debris is displayed. Hovering over each point on the number of sites and surveys contributing to the average on display. Data can be filtered by country, state, or public groups. When logged-in, you can also filter by “my sites” or “my groups.”
 

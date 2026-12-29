@@ -96,35 +96,36 @@ Mathematical models of iceberg drift and decay are incredibly useful tools that 
 
 ## Sources Cited
 
-Ahlers, G. (2009). Turbulent convection. Physics, 2. https://physics.aps.org/articles/v2/74
+Ahlers, G. (2009). Turbulent convection. Physics, 2. [https://physics.aps.org/articles/v2/74](https://physics.aps.org/articles/v2/74)
 
-Bigg, G. R., Wadley, M. R., Stevens, D. P., &amp; Johnson, J. A. (1997). Modelling the dynamics and thermodynamics of icebergs. Cold Regions Science and Technology, 26(2), 113–135. https://doi.org/10.1016/S0165-232X(97)00012-8
+Bigg, G. R., Wadley, M. R., Stevens, D. P., &amp; Johnson, J. A. (1997). Modelling the dynamics and thermodynamics of icebergs. Cold Regions Science and Technology, 26(2), 113–135. [https://doi.org/10.1016/S0165-232X(97)00012-8](https://doi.org/10.1016/S0165-232X(97)00012-8)
 
-Convection. (n.d.). Retrieved 4 March 2021, from https://www.chemeurope.com/en/encyclopedia/Convection.html#Buoyancy_induced_ convection_not_due_to_heat
+Convection. (n.d.). Retrieved 4 March 2021, from [https://www.chemeurope.com/en/encyclopedia/Convection.html#Buoyancy_induced_convection_not_due_to_heat](https://www.chemeurope.com/en/encyclopedia/Convection.html#Buoyancy_induced_convection_not_due_to_heat)
 
-<div class="page" title="Page 9"><div class="layoutArea"><div class="column">
-Eisenman, I., Dell, R. W., &amp; Wagner, T. J. W. (2021). Model of iceberg drift and decay (p. 5436915492 Bytes) [Data set]. figshare. https://doi.org/10.6084/M9.FIGSHARE.12857672
+Eisenman, I., Dell, R. W., &amp; Wagner, T. J. W. (2021). Model of iceberg drift and decay (p. 5436915492 Bytes) [Data set]. figshare. [https://doi.org/10.6084/M9.FIGSHARE.12857672](https://doi.org/10.6084/M9.FIGSHARE.12857672)
 
-Elmer Ice–Home. (n.d.). Retrieved 4 March 2021, from https://elmerice.elmerfem.org/ Holton, J., &amp; Hakim, G. (2012). An Introduction to Dynamic Meteorology, (5th ed., Vol.88).
+Elmer Ice–Home. (n.d.). Retrieved 4 March 2021, from [https://elmerice.elmerfem.org/](https://elmerice.elmerfem.org/)
 
-Iceberg | ice formation. (n.d.). Encyclopedia Britannica. Retrieved 4 March 2021, from https://www.britannica.com/science/iceberg
+Holton, J., &amp; Hakim, G. (2012). An Introduction to Dynamic Meteorology, (5th ed., Vol.88).
 
-Iceberg Classification Systems. (n.d.). Retrieved 4 March 2021, from https://www.universalcompendium.com/tables/science/iceb.htm
+Iceberg | ice formation. (n.d.). Encyclopedia Britannica. Retrieved 4 March 2021, from [https://www.britannica.com/science/iceberg](https://www.britannica.com/science/iceberg)
 
-MITberg: Icebergs and Climate Change. (n.d.). Retrieved 4 March 2021, from http://www.geo.umass.edu/faculty/condron/MITberg/download.htm
+Iceberg Classification Systems. (n.d.). Retrieved 4 March 2021, from [https://www.universalcompendium.com/tables/science/iceb.htm](https://www.universalcompendium.com/tables/science/iceb.htm)
 
-MITgcm user manual. (n.d.). Retrieved 4 March 2021, from https://mitgcm.readthedocs.io/en/latest/
+MITberg: Icebergs and Climate Change. (n.d.). Retrieved 4 March 2021, from [http://www.geo.umass.edu/faculty/condron/MITberg/download.htm](http://www.geo.umass.edu/faculty/condron/MITberg/download.htm)
 
-opendrift.models.openberg–OpenDrift documentation. (n.d.). Retrieved 4 March 2021, from https://opendrift.github.io/autoapi/opendrift/models/openberg/index.html
+MITgcm user manual. (n.d.). Retrieved 4 March 2021, from [https://mitgcm.readthedocs.io/en/latest/](https://mitgcm.readthedocs.io/en/latest/)
 
-Quick Facts on Icebergs | National Snow and Ice Data Center. (n.d.). Retrieved 4 March 2021, from https://nsidc.org/cryosphere/quickfacts/icebergs.html
+opendrift.models.openberg–OpenDrift documentation. (n.d.). Retrieved 4 March 2021, from [https://opendrift.github.io/autoapi/opendrift/models/openberg/index.html](https://opendrift.github.io/autoapi/opendrift/models/openberg/index.html)
 
-Rackow, T., Wesche, C., Timmermann, R., &amp; Juricke, S. (2013). Modelling Southern Ocean iceberg drift and decay with FESOM-IB. EPIC3European Geophysical Union, Vienna, Austria, 2013-04-07-2013-04-12. European Geophysical Union, Vienna, Austria. https://epic.awi.de/id/eprint/37482/
+Quick Facts on Icebergs | National Snow and Ice Data Center. (n.d.). Retrieved 4 March 2021, from [https://nsidc.org/cryosphere/quickfacts/icebergs.html](https://nsidc.org/cryosphere/quickfacts/icebergs.html)
 
-Smith, S. D. (1993). Hindcasting iceberg drift using current profiles and winds. Cold Regions Science and Technology, 22(1), 33–45. https://doi.org/10.1016/0165- 232X(93)90044-9
+Rackow, T., Wesche, C., Timmermann, R., &amp; Juricke, S. (2013). Modelling Southern Ocean iceberg drift and decay with FESOM-IB. EPIC3European Geophysical Union, Vienna, Austria, 2013-04-07-2013-04-12. European Geophysical Union, Vienna, Austria. [https://epic.awi.de/id/eprint/37482/](https://epic.awi.de/id/eprint/37482/)
 
-US Department of Commerce, N. O. and A. A. (n.d.). What is an iceberg? Retrieved 4 March 2021, from https://oceanservice.noaa.gov/facts/iceberg.html
+Smith, S. D. (1993). Hindcasting iceberg drift using current profiles and winds. Cold Regions Science and Technology, 22(1), 33–45. [https://doi.org/10.1016/0165-232X(93)90044-9](https://doi.org/10.1016/0165-232X(93)90044-9)
 
-Wagner, T. J. W., Dell, R. W., &amp; Eisenman, I. (2017). An Analytical Model of Iceberg Drift. Journal of Physical Oceanography, 47(7), 1605–1616. https://doi.org/10.1175/JPO-D-16-0262.1
+US Department of Commerce, N. O. and A. A. (n.d.). What is an iceberg? Retrieved 4 March 2021, from [https://oceanservice.noaa.gov/facts/iceberg.html](https://oceanservice.noaa.gov/facts/iceberg.html)
 
-Weeks, W. F., &amp; Mellor, M. (1978). SOME ELEMENTS OF ICEBERG TECHNOLOGY. In A. A. Husseiny (Ed.), Iceberg Utilization (pp. 45–98). Pergamon. https://doi.org/10.1016/B978-0-08-022916-4.50015-7
+Wagner, T. J. W., Dell, R. W., &amp; Eisenman, I. (2017). An Analytical Model of Iceberg Drift. Journal of Physical Oceanography, 47(7), 1605–1616. [https://doi.org/10.1175/JPO-D-16-0262.1](https://doi.org/10.1175/JPO-D-16-0262.1)
+
+Weeks, W. F., &amp; Mellor, M. (1978). SOME ELEMENTS OF ICEBERG TECHNOLOGY. In A. A. Husseiny (Ed.), Iceberg Utilization (pp. 45–98). Pergamon. [https://doi.org/10.1016/B978-0-08-022916-4.50015-7](https://doi.org/10.1016/B978-0-08-022916-4.50015-7)

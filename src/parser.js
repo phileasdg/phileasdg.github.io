@@ -226,12 +226,19 @@ export function parseAlignments(separatorRow) {
 // Underscores and asterisks written inside <code> tags are code, not emphasis
 const keepCodeLiteral = (text) => text.replace(/(<code>)([^<]*)(<\/code>)/g, (m, a, code, b) => a + code.replace(/_/g, '&#95;').replace(/\*/g, '&#42;') + b);
 
+// Underscores and asterisks in a web address belong to it, not to emphasis
+const literal = (s) => s.replace(/_/g, '&#95;').replace(/\*/g, '&#42;');
+// A link's address may itself hold one level of brackets, as DOIs often do
+const LINK = /\[([^\]]+)\]\(((?:[^()]|\([^()]*\))+)\)/g;
+const toLink = (m, text, url) => `<a href="${literal(url)}">${/^https?:\/\//.test(text) ? literal(text) : text}</a>`;
+const keepAddressesLiteral = (text) => text.replace(/https?:\/\/[^\s<>"`)\]]+/g, literal);
+
 // Helper to parse inline markdown elements
 export function parseInlineMarkdown(text) {
   let processed = keepCodeLiteral(text);
 
   // 1. Links
-  processed = processed.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+  processed = processed.replace(LINK, toLink);
 
   // 2. Temporarily extract HTML tags
   const htmlTags = [];
@@ -246,6 +253,8 @@ export function parseInlineMarkdown(text) {
     codeBlocks.push(code);
     return `%%CODEPLACEHOLDER${codeBlocks.length - 1}%%`;
   });
+
+  processed = keepAddressesLiteral(processed);
 
   // 4. Bold
   processed = processed.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
@@ -540,7 +549,7 @@ export function parseMarkdown(md, { foldSections = false } = {}) {
     processedLine = processedLine.replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
     // 5. Links
-    processedLine = processedLine.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+    processedLine = keepAddressesLiteral(processedLine.replace(LINK, toLink));
 
     // 6. Headers
     processedLine = processedLine.replace(/(^|>)\s*### (.*$)/gim, '$1<h3>$2</h3>');

@@ -9784,7 +9784,7 @@ Module[{communities, colors, method = &quot;Modularity&quot;},
 &lt;/div&gt;
 &lt;p&gt;&lt;em&gt;Compare the plot above to this map of free trade areas worldwide from Wikipedia:&lt;/em&gt;&lt;/p&gt;
 &lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/trading-places-a-network-analysis-of-global-commerce/0pk71zdgnpvxx.png&quot; alt=&quot;0pk71zdgnpvxx&quot; width=&quot;1386&quot; height=&quot;639&quot; srcset=&quot;https://phileasdg.github.io/media/posts/trading-places-a-network-analysis-of-global-commerce/responsive/0pk71zdgnpvxx-xs.png 300w, https://phileasdg.github.io/media/posts/trading-places-a-network-analysis-of-global-commerce/responsive/0pk71zdgnpvxx-sm.png 480w, https://phileasdg.github.io/media/posts/trading-places-a-network-analysis-of-global-commerce/responsive/0pk71zdgnpvxx-md.png 768w, https://phileasdg.github.io/media/posts/trading-places-a-network-analysis-of-global-commerce/responsive/0pk71zdgnpvxx-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;(&lt;strong&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Trade_bloc&quot;&gt;Wikipedia: Trade bloc&lt;/a&gt;&lt;/strong&gt;, Free trade areas worldwide, by user&lt;/em&gt; &lt;em&gt;&lt;a href=&quot;https://commons.wikimedia.org/wiki/User:Emilfaro&quot;&gt;Emilfaro&lt;/a&gt;&lt;/em&gt;&lt;em&gt;)&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;(&lt;strong&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Trade&amp;#95;bloc&quot;&gt;Wikipedia: Trade bloc&lt;/a&gt;&lt;/strong&gt;, Free trade areas worldwide, by user&lt;/em&gt; &lt;em&gt;&lt;a href=&quot;https://commons.wikimedia.org/wiki/User:Emilfaro&quot;&gt;Emilfaro&lt;/a&gt;&lt;/em&gt;&lt;em&gt;)&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;The modularity-based community detection results show striking regional patterns that largely overlap with established trade blocs and agreements. North America, South America, Europe, Russia and parts of Central Asia, China and parts of Southeast Asia, and Australia/New Zealand each form distinct communities. These natural groupings often mirror formal trade agreements like NAFTA, MERCOSUR, the EU, ASEAN, and others, demonstrating how geographic proximity and policy decisions reinforce natural trading patterns.&lt;/p&gt;
 &lt;/details&gt;
 &lt;/details&gt;
@@ -11785,13 +11785,13 @@ Module[{canvas, dropPositions, nForegroundDrops = 50, nColors = 3,
 &lt;li&gt;Copernicus’ Climate Pulse: &lt;a href=&quot;https://pulse.climate.copernicus.eu/&quot;&gt;https://pulse.climate.copernicus.eu/&lt;/a&gt; (near real time, typically 2 days behind)&lt;/li&gt;
 &lt;/ul&gt;
 &lt;ul&gt;
-&lt;li&gt;The University of Maine’s Climate Reanalyzer: &lt;a href=&quot;https://climatereanalyzer.org/clim/t2%3Cem%3Edaily/?dm%3C/em%3Eid=world&quot;&gt;https://climatereanalyzer.org/clim/t2&lt;em&gt;daily/?dm&lt;/em&gt;id=world&lt;/a&gt; (a few more days delay)&lt;/li&gt;
+&lt;li&gt;The University of Maine’s Climate Reanalyzer: &lt;a href=&quot;https://climatereanalyzer.org/clim/t2&amp;#95;daily/?dm&amp;#95;id=world&quot;&gt;https://climatereanalyzer.org/clim/t2&amp;#95;daily/?dm&amp;#95;id=world&lt;/a&gt; (a few more days delay)&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;How easy would it be to import and study these data in the Wolfram Language? Let’s find out.&lt;/p&gt;
 &lt;/details&gt;
 &lt;details class=&quot;post__fold post__fold--2&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h2&gt;Getting Global Mean Surface Temperature Data&lt;/h2&gt;&lt;/summary&gt;
 &lt;details class=&quot;post__fold post__fold--3&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h3&gt;Importing and Preprocessing Data from Climate Pulse:&lt;/h3&gt;&lt;/summary&gt;
-&lt;p class=&quot;codetext&quot;&gt;Climate Pulse conveniently provides a &lt;a href=&quot;https://sites.ecmwf.int/data/climatepulse/data/series/era5%3Cem%3Edaily%3C/em%3Eseries%3Cem%3E2t%3C/em%3Eglobal.csv&quot;&gt;link&lt;/a&gt; to download a table of global surface air temperature data from 1940 to the latest data available. Let’s import these data:&lt;/p&gt;
+&lt;p class=&quot;codetext&quot;&gt;Climate Pulse conveniently provides a &lt;a href=&quot;https://sites.ecmwf.int/data/climatepulse/data/series/era5&amp;#95;daily&amp;#95;series&amp;#95;2t&amp;#95;global.csv&quot;&gt;link&lt;/a&gt; to download a table of global surface air temperature data from 1940 to the latest data available. Let’s import these data:&lt;/p&gt;
 &lt;div class=&quot;wl-cell&quot;&gt;
 &lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;surfaceAirTempData =
 	Import[&quot;https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv&quot;, &quot;Dataset&quot;, HeaderLines -&amp;gt; 19][All,
@@ -13013,7 +13013,7 @@ With[{
 &lt;/details&gt;
 &lt;details class=&quot;post__fold post__fold--3&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h3&gt;Sources&lt;/h3&gt;&lt;/summary&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;a href=&quot;https://en.wikipedia.org/w/index.php?title=Forest-fire_model&amp;oldid=%201170972820&quot;&gt;'Forest-Fire Model'. In Wikipedia, 18 August 2023.&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://en.wikipedia.org/w/index.php?title=Forest-fire&amp;#95;model&amp;oldid=1170972820&quot;&gt;'Forest-Fire Model'. In Wikipedia, 18 August 2023.&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href=&quot;https://mathematica.stackexchange.com/questions/39793/can-you-apply-the-cellular-automata-function-to-a-grid-containing-numbers/39863#39863&quot;&gt;E, C. 'Answer to &quot;Can You Apply the Cellular Automata Function to a Grid Containing Numbers?&quot;' Mathematica Stack Exchange, 5 January 2014.&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href=&quot;https://www.sciencedirect.com/science/article/abs/pii/037596019090451S?via%3Dihub&quot;&gt;Bak, Per, Kan Chen, and Chao Tang. 'A Forest-Fire Model and Some Thoughts on Turbulence'. Physics Letters A 147, no. 5 (16 July 1990): 297-300.&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;

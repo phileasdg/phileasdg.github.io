@@ -9,13 +9,13 @@
 <li>Copernicus’ Climate Pulse: <a href="https://pulse.climate.copernicus.eu/">https://pulse.climate.copernicus.eu/</a> (near real time, typically 2 days behind)</li>
 </ul>
 <ul>
-<li>The University of Maine’s Climate Reanalyzer: <a href="https://climatereanalyzer.org/clim/t2<em>daily/?dm</em>id=world">https://climatereanalyzer.org/clim/t2<em>daily/?dm</em>id=world</a> (a few more days delay)</li>
+<li>The University of Maine’s Climate Reanalyzer: <a href="https://climatereanalyzer.org/clim/t2&#95;daily/?dm&#95;id=world">https://climatereanalyzer.org/clim/t2&#95;daily/?dm&#95;id=world</a> (a few more days delay)</li>
 </ul>
 <p>How easy would it be to import and study these data in the Wolfram Language? Let’s find out.</p>
 </details>
 <details class="post__fold post__fold--2" open><summary><span class="fold-handle" title="Open or close this section"></span><h2>Getting Global Mean Surface Temperature Data</h2></summary>
 <details class="post__fold post__fold--3" open><summary><span class="fold-handle" title="Open or close this section"></span><h3>Importing and Preprocessing Data from Climate Pulse:</h3></summary>
-<p class="codetext">Climate Pulse conveniently provides a <a href="https://sites.ecmwf.int/data/climatepulse/data/series/era5<em>daily</em>series<em>2t</em>global.csv">link</a> to download a table of global surface air temperature data from 1940 to the latest data available. Let’s import these data:</p>
+<p class="codetext">Climate Pulse conveniently provides a <a href="https://sites.ecmwf.int/data/climatepulse/data/series/era5&#95;daily&#95;series&#95;2t&#95;global.csv">link</a> to download a table of global surface air temperature data from 1940 to the latest data available. Let’s import these data:</p>
 <div class="wl-cell" data-hide="none">
 <pre><code class="language-wolfram" data-raw-code="surfaceAirTempData =
 	Import[&quot;https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv&quot;, &quot;Dataset&quot;, HeaderLines -> 19][All,

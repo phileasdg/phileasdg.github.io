@@ -604,6 +604,6 @@ I hope you found these examples interesting and entertaining! The implementation
 
 ### Sources
 
-- ['Forest-Fire Model'. In Wikipedia, 18 August 2023.](https://en.wikipedia.org/w/index.php?title=Forest-fire_model&oldid=%201170972820)
+- ['Forest-Fire Model'. In Wikipedia, 18 August 2023.](https://en.wikipedia.org/w/index.php?title=Forest-fire_model&oldid=1170972820)
 - [E, C. 'Answer to "Can You Apply the Cellular Automata Function to a Grid Containing Numbers?"' Mathematica Stack Exchange, 5 January 2014.](https://mathematica.stackexchange.com/questions/39793/can-you-apply-the-cellular-automata-function-to-a-grid-containing-numbers/39863#39863)
 - [Bak, Per, Kan Chen, and Chao Tang. 'A Forest-Fire Model and Some Thoughts on Turbulence'. Physics Letters A 147, no. 5 (16 July 1990): 297-300.](https://www.sciencedirect.com/science/article/abs/pii/037596019090451S?via%3Dihub)
