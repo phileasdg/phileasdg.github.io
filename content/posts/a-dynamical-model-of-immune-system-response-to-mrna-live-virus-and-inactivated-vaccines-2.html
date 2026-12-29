@@ -50,25 +50,29 @@
 		});">reactions =
 	AssociationThread[{"Index", "Reaction"}, Transpose[#1]] &amp;@(
 	Thread[{Range[Length[#]], #}] &amp;@{
-		IgM + Antigen <span class="wl-arrow"><span>k<sub>1</sub></span><span>⇌</span><span>k<sub>−1</sub></span></span> IgM·Antigen,
-		IgM·Antigen <span class="wl-arrow"><span>k<sub>2</sub></span><span>→</span><span></span></span> NullCompartment, (*Removed by immune system*)
-		IgM·Antigen <span class="wl-arrow"><span>k<sub>3</sub></span><span>→</span><span></span></span> IgM,
-		IgM <span class="wl-arrow"><span>k<sub>4</sub></span><span>→</span><span></span></span> IgG,
-		IgM + SelfAntigen <span class="wl-arrow"><span>k<sub>5</sub></span><span>⇌</span><span>k<sub>−5</sub></span></span> IgM·SelfAntigen,
-		IgM·SelfAntigen <span class="wl-arrow"><span>k<sub>6</sub></span><span>→</span><span></span></span> NullCompartment, (*Removed by immune system*)
-		IgM·SelfAntigen <span class="wl-arrow"><span>k<sub>7</sub></span><span>→</span><span></span></span> IgM,
-		IgG + Antigen <span class="wl-arrow"><span>k<sub>8</sub></span><span>⇌</span><span>k<sub>−8</sub></span></span> IgG·Antigen,
-		IgG·Antigen <span class="wl-arrow"><span>k<sub>9</sub></span><span>→</span><span></span></span> NullCompartment, (*Removed by immune system*)
-		IgG·Antigen <span class="wl-arrow"><span>k<sub>10</sub></span><span>→</span><span></span></span> IgG,
-		IgG + SelfAntigen <span class="wl-arrow"><span>k<sub>11</sub></span><span>⇌</span><span>k<sub>−11</sub></span></span> IgG·SelfAntigen,
-		IgG·SelfAntigen <span class="wl-arrow"><span>k<sub>12</sub></span><span>→</span><span></span></span> NullCompartment, (*Removed by immune system*)
-		IgG·SelfAntigen <span class="wl-arrow"><span>k<sub>13</sub></span><span>→</span><span></span></span> IgG,
-		Antigen <span class="wl-arrow"><span>k<sub>14</sub></span><span>→</span><span></span></span> Antigen,
-		IgM <span class="wl-arrow"><span>k<sub>15</sub></span><span>→</span><span></span></span> NullCompartment, (*Degradation*)
-		IgG <span class="wl-arrow"><span>k<sub>16</sub></span><span>→</span><span></span></span> NullCompartment, (*Degradation*)
-		Antigen <span class="wl-arrow"><span>k<sub>17</sub></span><span>→</span><span></span></span> NullCompartment, (*Degradation*)
-		mRNA <span class="wl-arrow"><span>k<sub>18</sub></span><span>→</span><span></span></span> Antigen,
-		mRNA <span class="wl-arrow"><span>k<sub>19</sub></span><span>→</span><span></span></span> NullCompartment
+		<span class="wl-form" data-code="{Transition[IgM + Antigen, Subscript[k, 1], CenterDot[IgM, Antigen]],
+			Transition[CenterDot[IgM, Antigen], Subscript[k, -1], IgM + Antigen]}">IgM + Antigen <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 1]">k<sub>1</sub></span></span><span>⇌</span><span><span class="wl-form" data-code="Subscript[k, -1]">k<sub>−1</sub></span></span></span> <span class="wl-form" data-code="CenterDot[IgM, Antigen]">IgM·Antigen</span></span>,
+		<span class="wl-form" data-code="Transition[CenterDot[IgM, Antigen], Subscript[k, 2], NullCompartment]"><span class="wl-form" data-code="CenterDot[IgM, Antigen]">IgM·Antigen</span> <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 2]">k<sub>2</sub></span></span><span>→</span><span></span></span> NullCompartment</span>, (*Removed by immune system*)
+		<span class="wl-form" data-code="Transition[CenterDot[IgM, Antigen], Subscript[k, 3], IgM]"><span class="wl-form" data-code="CenterDot[IgM, Antigen]">IgM·Antigen</span> <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 3]">k<sub>3</sub></span></span><span>→</span><span></span></span> IgM</span>,
+		<span class="wl-form" data-code="Transition[IgM, Subscript[k, 4], IgG]">IgM <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 4]">k<sub>4</sub></span></span><span>→</span><span></span></span> IgG</span>,
+		<span class="wl-form" data-code="{Transition[IgM + SelfAntigen, Subscript[k, 5], CenterDot[IgM, SelfAntigen]],
+			Transition[CenterDot[IgM, SelfAntigen], Subscript[k, -5], IgM + SelfAntigen]}">IgM + SelfAntigen <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 5]">k<sub>5</sub></span></span><span>⇌</span><span><span class="wl-form" data-code="Subscript[k, -5]">k<sub>−5</sub></span></span></span> <span class="wl-form" data-code="CenterDot[IgM, SelfAntigen]">IgM·SelfAntigen</span></span>,
+		<span class="wl-form" data-code="Transition[CenterDot[IgM, SelfAntigen], Subscript[k, 6], NullCompartment]"><span class="wl-form" data-code="CenterDot[IgM, SelfAntigen]">IgM·SelfAntigen</span> <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 6]">k<sub>6</sub></span></span><span>→</span><span></span></span> NullCompartment</span>, (*Removed by immune system*)
+		<span class="wl-form" data-code="Transition[CenterDot[IgM, SelfAntigen], Subscript[k, 7], IgM]"><span class="wl-form" data-code="CenterDot[IgM, SelfAntigen]">IgM·SelfAntigen</span> <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 7]">k<sub>7</sub></span></span><span>→</span><span></span></span> IgM</span>,
+		<span class="wl-form" data-code="{Transition[IgG + Antigen, Subscript[k, 8], CenterDot[IgG, Antigen]],
+			Transition[CenterDot[IgG, Antigen], Subscript[k, -8], IgG + Antigen]}">IgG + Antigen <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 8]">k<sub>8</sub></span></span><span>⇌</span><span><span class="wl-form" data-code="Subscript[k, -8]">k<sub>−8</sub></span></span></span> <span class="wl-form" data-code="CenterDot[IgG, Antigen]">IgG·Antigen</span></span>,
+		<span class="wl-form" data-code="Transition[CenterDot[IgG, Antigen], Subscript[k, 9], NullCompartment]"><span class="wl-form" data-code="CenterDot[IgG, Antigen]">IgG·Antigen</span> <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 9]">k<sub>9</sub></span></span><span>→</span><span></span></span> NullCompartment</span>, (*Removed by immune system*)
+		<span class="wl-form" data-code="Transition[CenterDot[IgG, Antigen], Subscript[k, 10], IgG]"><span class="wl-form" data-code="CenterDot[IgG, Antigen]">IgG·Antigen</span> <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 10]">k<sub>10</sub></span></span><span>→</span><span></span></span> IgG</span>,
+		<span class="wl-form" data-code="{Transition[IgG + SelfAntigen, Subscript[k, 11], CenterDot[IgG, SelfAntigen]],
+			Transition[CenterDot[IgG, SelfAntigen], Subscript[k, -11], IgG + SelfAntigen]}">IgG + SelfAntigen <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 11]">k<sub>11</sub></span></span><span>⇌</span><span><span class="wl-form" data-code="Subscript[k, -11]">k<sub>−11</sub></span></span></span> <span class="wl-form" data-code="CenterDot[IgG, SelfAntigen]">IgG·SelfAntigen</span></span>,
+		<span class="wl-form" data-code="Transition[CenterDot[IgG, SelfAntigen], Subscript[k, 12], NullCompartment]"><span class="wl-form" data-code="CenterDot[IgG, SelfAntigen]">IgG·SelfAntigen</span> <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 12]">k<sub>12</sub></span></span><span>→</span><span></span></span> NullCompartment</span>, (*Removed by immune system*)
+		<span class="wl-form" data-code="Transition[CenterDot[IgG, SelfAntigen], Subscript[k, 13], IgG]"><span class="wl-form" data-code="CenterDot[IgG, SelfAntigen]">IgG·SelfAntigen</span> <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 13]">k<sub>13</sub></span></span><span>→</span><span></span></span> IgG</span>,
+		<span class="wl-form" data-code="Transition[Antigen, Subscript[k, 14], Antigen]">Antigen <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 14]">k<sub>14</sub></span></span><span>→</span><span></span></span> Antigen</span>,
+		<span class="wl-form" data-code="Transition[IgM, Subscript[k, 15], NullCompartment]">IgM <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 15]">k<sub>15</sub></span></span><span>→</span><span></span></span> NullCompartment</span>, (*Degradation*)
+		<span class="wl-form" data-code="Transition[IgG, Subscript[k, 16], NullCompartment]">IgG <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 16]">k<sub>16</sub></span></span><span>→</span><span></span></span> NullCompartment</span>, (*Degradation*)
+		<span class="wl-form" data-code="Transition[Antigen, Subscript[k, 17], NullCompartment]">Antigen <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 17]">k<sub>17</sub></span></span><span>→</span><span></span></span> NullCompartment</span>, (*Degradation*)
+		<span class="wl-form" data-code="Transition[mRNA, Subscript[k, 18], Antigen]">mRNA <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 18]">k<sub>18</sub></span></span><span>→</span><span></span></span> Antigen</span>,
+		<span class="wl-form" data-code="Transition[mRNA, Subscript[k, 19], NullCompartment]">mRNA <span class="wl-arrow"><span><span class="wl-form" data-code="Subscript[k, 19]">k<sub>19</sub></span></span><span>→</span><span></span></span> NullCompartment</span>
 		});</code></pre>
 </div>
 <div class="wl-cell is-init" data-hide="none">
@@ -111,10 +115,10 @@
 	AssociationThread[{&quot;Name&quot;, &quot;Description&quot;, &quot;Value&quot;}, {names, desc, values}]
 	];">modelParams = With[{
 	names = {
-		k<sub>1</sub>, k<sub>−1</sub>, k<sub>2</sub>, k<sub>3</sub>, k<sub>4</sub>, k<sub>5</sub>,
-		k<sub>−5</sub>, k<sub>6</sub>, k<sub>7</sub>, k<sub>8</sub>, k<sub>−8</sub>, k<sub>9</sub>,
-		k<sub>10</sub>, k<sub>11</sub>, k<sub>−11</sub>, k<sub>12</sub>, k<sub>13</sub>, k<sub>14</sub>,
-		k<sub>15</sub>, k<sub>16</sub>, k<sub>17</sub>, k<sub>18</sub>, k<sub>19</sub>},
+		<span class="wl-form" data-code="Subscript[k, 1]">k<sub>1</sub></span>, <span class="wl-form" data-code="Subscript[k, -1]">k<sub>−1</sub></span>, <span class="wl-form" data-code="Subscript[k, 2]">k<sub>2</sub></span>, <span class="wl-form" data-code="Subscript[k, 3]">k<sub>3</sub></span>, <span class="wl-form" data-code="Subscript[k, 4]">k<sub>4</sub></span>, <span class="wl-form" data-code="Subscript[k, 5]">k<sub>5</sub></span>,
+		<span class="wl-form" data-code="Subscript[k, -5]">k<sub>−5</sub></span>, <span class="wl-form" data-code="Subscript[k, 6]">k<sub>6</sub></span>, <span class="wl-form" data-code="Subscript[k, 7]">k<sub>7</sub></span>, <span class="wl-form" data-code="Subscript[k, 8]">k<sub>8</sub></span>, <span class="wl-form" data-code="Subscript[k, -8]">k<sub>−8</sub></span>, <span class="wl-form" data-code="Subscript[k, 9]">k<sub>9</sub></span>,
+		<span class="wl-form" data-code="Subscript[k, 10]">k<sub>10</sub></span>, <span class="wl-form" data-code="Subscript[k, 11]">k<sub>11</sub></span>, <span class="wl-form" data-code="Subscript[k, -11]">k<sub>−11</sub></span>, <span class="wl-form" data-code="Subscript[k, 12]">k<sub>12</sub></span>, <span class="wl-form" data-code="Subscript[k, 13]">k<sub>13</sub></span>, <span class="wl-form" data-code="Subscript[k, 14]">k<sub>14</sub></span>,
+		<span class="wl-form" data-code="Subscript[k, 15]">k<sub>15</sub></span>, <span class="wl-form" data-code="Subscript[k, 16]">k<sub>16</sub></span>, <span class="wl-form" data-code="Subscript[k, 17]">k<sub>17</sub></span>, <span class="wl-form" data-code="Subscript[k, 18]">k<sub>18</sub></span>, <span class="wl-form" data-code="Subscript[k, 19]">k<sub>19</sub></span>},
 	desc = {
 		"IgM-antigen binding constant",
 		"Dissociation constant of IgM-antigen complex",
@@ -169,11 +173,11 @@
 		1.*^6 (*For mRNA vaccine*)}},
 	AssociationThread[{&quot;Variable&quot;, &quot;LongVariable&quot;, &quot;Meaning&quot;, &quot;InitialValue&quot;}, {vars, longVars, meanings, init}]
 	];">stateVars = With[{
-	vars = Array[x<sub>#</sub> &amp;, 9],
+	vars = Array[<span class="wl-form" data-code="Subscript[x, #]">x<sub>#</sub></span> &amp;, 9],
 	longVars = {
-		IgM, Antigen, (IgM·Antigen),
-		IgG, (IgG·Antigen), SelfAntigen,
-		(IgM·SelfAntigen), (IgG·SelfAntigen), mRNA},
+		IgM, Antigen, (IgM<span class="wl-form" data-code="\[CenterDot]">·</span>Antigen),
+		IgG, (IgG<span class="wl-form" data-code="\[CenterDot]">·</span>Antigen), SelfAntigen,
+		(IgM<span class="wl-form" data-code="\[CenterDot]">·</span>SelfAntigen), (IgG<span class="wl-form" data-code="\[CenterDot]">·</span>SelfAntigen), mRNA},
 	meanings = {
 		"IgM", "Antigen", "IgM-antigen complex",
 		"IgG", "IgG-antigen complex", "Self-antigen",
@@ -342,21 +346,21 @@ Dataset[modelData]</code></pre>
 	Subscript[x, 8]'[t] == Subscript[k, 11] Subscript[x, 4][t] Subscript[x, 6][t] - Subscript[k, -11] Subscript[x, 8][t] - Subscript[k, 12] Subscript[x, 8][t],
 	Subscript[x, 9]'[t] == -Subscript[k, 19] Subscript[x, 9][t]
 	};">paperODEs = {
-	x<sub>1</sub>′[t] ==
-		-k<sub>4</sub> x<sub>1</sub>[t] - k<sub>15</sub> x<sub>1</sub>[t] - k<sub>1</sub> x<sub>1</sub>[t] x<sub>2</sub>[t] + k<sub>−1</sub> x<sub>3</sub>[t] +
-		k<sub>3</sub> x<sub>3</sub>[t] - k<sub>5</sub> x<sub>1</sub>[t] x<sub>6</sub>[t] + k<sub>−5</sub> x<sub>7</sub>[t] + k<sub>7</sub> x<sub>7</sub>[t],
-	x<sub>2</sub>′[t] ==
-		k<sub>14</sub> x<sub>2</sub>[t] - k<sub>17</sub> x<sub>2</sub>[t] - k<sub>1</sub> x<sub>1</sub>[t] x<sub>2</sub>[t] + k<sub>−1</sub> x<sub>3</sub>[t] -
-		k<sub>8</sub> x<sub>2</sub>[t] x<sub>4</sub>[t] + k<sub>−8</sub> x<sub>5</sub>[t] + k<sub>18</sub> x<sub>9</sub>[t],
-	x<sub>3</sub>′[t] == k<sub>1</sub> x<sub>1</sub>[t] x<sub>2</sub>[t] - k<sub>−1</sub> x<sub>3</sub>[t] - k<sub>2</sub> x<sub>3</sub>[t],
-	x<sub>4</sub>′[t] ==
-		k<sub>4</sub> x<sub>1</sub>[t] - k<sub>16</sub> x<sub>4</sub>[t] - k<sub>8</sub> x<sub>2</sub>[t] x<sub>4</sub>[t] + k<sub>−8</sub> x<sub>5</sub>[t] +
-		k<sub>10</sub> x<sub>5</sub>[t] - k<sub>11</sub> x<sub>4</sub>[t] x<sub>6</sub>[t] + k<sub>−11</sub> x<sub>8</sub>[t] + k<sub>13</sub> x<sub>8</sub>[t],
-	x<sub>5</sub>′[t] == k<sub>8</sub> x<sub>2</sub>[t] x<sub>4</sub>[t] - k<sub>−8</sub> x<sub>5</sub>[t] - k<sub>9</sub> x<sub>5</sub>[t],
-	x<sub>6</sub>′[t] == 0.`,
-	x<sub>7</sub>′[t] == k<sub>5</sub> x<sub>1</sub>[t] x<sub>6</sub>[t] - k<sub>−5</sub> x<sub>7</sub>[t] - k<sub>6</sub> x<sub>7</sub>[t],
-	x<sub>8</sub>′[t] == k<sub>11</sub> x<sub>4</sub>[t] x<sub>6</sub>[t] - k<sub>−11</sub> x<sub>8</sub>[t] - k<sub>12</sub> x<sub>8</sub>[t],
-	x<sub>9</sub>′[t] == -k<sub>19</sub> x<sub>9</sub>[t]
+	<span class="wl-form" data-code="Subscript[x, 1]'">x<sub>1</sub>′</span>[t] ==
+		-<span class="wl-form" data-code="Subscript[k, 4]">k<sub>4</sub></span> <span class="wl-form" data-code="Subscript[x, 1]">x<sub>1</sub></span>[t] - <span class="wl-form" data-code="Subscript[k, 15]">k<sub>15</sub></span> <span class="wl-form" data-code="Subscript[x, 1]">x<sub>1</sub></span>[t] - <span class="wl-form" data-code="Subscript[k, 1]">k<sub>1</sub></span> <span class="wl-form" data-code="Subscript[x, 1]">x<sub>1</sub></span>[t] <span class="wl-form" data-code="Subscript[x, 2]">x<sub>2</sub></span>[t] + <span class="wl-form" data-code="Subscript[k, -1]">k<sub>−1</sub></span> <span class="wl-form" data-code="Subscript[x, 3]">x<sub>3</sub></span>[t] +
+		<span class="wl-form" data-code="Subscript[k, 3]">k<sub>3</sub></span> <span class="wl-form" data-code="Subscript[x, 3]">x<sub>3</sub></span>[t] - <span class="wl-form" data-code="Subscript[k, 5]">k<sub>5</sub></span> <span class="wl-form" data-code="Subscript[x, 1]">x<sub>1</sub></span>[t] <span class="wl-form" data-code="Subscript[x, 6]">x<sub>6</sub></span>[t] + <span class="wl-form" data-code="Subscript[k, -5]">k<sub>−5</sub></span> <span class="wl-form" data-code="Subscript[x, 7]">x<sub>7</sub></span>[t] + <span class="wl-form" data-code="Subscript[k, 7]">k<sub>7</sub></span> <span class="wl-form" data-code="Subscript[x, 7]">x<sub>7</sub></span>[t],
+	<span class="wl-form" data-code="Subscript[x, 2]'">x<sub>2</sub>′</span>[t] ==
+		<span class="wl-form" data-code="Subscript[k, 14]">k<sub>14</sub></span> <span class="wl-form" data-code="Subscript[x, 2]">x<sub>2</sub></span>[t] - <span class="wl-form" data-code="Subscript[k, 17]">k<sub>17</sub></span> <span class="wl-form" data-code="Subscript[x, 2]">x<sub>2</sub></span>[t] - <span class="wl-form" data-code="Subscript[k, 1]">k<sub>1</sub></span> <span class="wl-form" data-code="Subscript[x, 1]">x<sub>1</sub></span>[t] <span class="wl-form" data-code="Subscript[x, 2]">x<sub>2</sub></span>[t] + <span class="wl-form" data-code="Subscript[k, -1]">k<sub>−1</sub></span> <span class="wl-form" data-code="Subscript[x, 3]">x<sub>3</sub></span>[t] -
+		<span class="wl-form" data-code="Subscript[k, 8]">k<sub>8</sub></span> <span class="wl-form" data-code="Subscript[x, 2]">x<sub>2</sub></span>[t] <span class="wl-form" data-code="Subscript[x, 4]">x<sub>4</sub></span>[t] + <span class="wl-form" data-code="Subscript[k, -8]">k<sub>−8</sub></span> <span class="wl-form" data-code="Subscript[x, 5]">x<sub>5</sub></span>[t] + <span class="wl-form" data-code="Subscript[k, 18]">k<sub>18</sub></span> <span class="wl-form" data-code="Subscript[x, 9]">x<sub>9</sub></span>[t],
+	<span class="wl-form" data-code="Subscript[x, 3]'">x<sub>3</sub>′</span>[t] == <span class="wl-form" data-code="Subscript[k, 1]">k<sub>1</sub></span> <span class="wl-form" data-code="Subscript[x, 1]">x<sub>1</sub></span>[t] <span class="wl-form" data-code="Subscript[x, 2]">x<sub>2</sub></span>[t] - <span class="wl-form" data-code="Subscript[k, -1]">k<sub>−1</sub></span> <span class="wl-form" data-code="Subscript[x, 3]">x<sub>3</sub></span>[t] - <span class="wl-form" data-code="Subscript[k, 2]">k<sub>2</sub></span> <span class="wl-form" data-code="Subscript[x, 3]">x<sub>3</sub></span>[t],
+	<span class="wl-form" data-code="Subscript[x, 4]'">x<sub>4</sub>′</span>[t] ==
+		<span class="wl-form" data-code="Subscript[k, 4]">k<sub>4</sub></span> <span class="wl-form" data-code="Subscript[x, 1]">x<sub>1</sub></span>[t] - <span class="wl-form" data-code="Subscript[k, 16]">k<sub>16</sub></span> <span class="wl-form" data-code="Subscript[x, 4]">x<sub>4</sub></span>[t] - <span class="wl-form" data-code="Subscript[k, 8]">k<sub>8</sub></span> <span class="wl-form" data-code="Subscript[x, 2]">x<sub>2</sub></span>[t] <span class="wl-form" data-code="Subscript[x, 4]">x<sub>4</sub></span>[t] + <span class="wl-form" data-code="Subscript[k, -8]">k<sub>−8</sub></span> <span class="wl-form" data-code="Subscript[x, 5]">x<sub>5</sub></span>[t] +
+		<span class="wl-form" data-code="Subscript[k, 10]">k<sub>10</sub></span> <span class="wl-form" data-code="Subscript[x, 5]">x<sub>5</sub></span>[t] - <span class="wl-form" data-code="Subscript[k, 11]">k<sub>11</sub></span> <span class="wl-form" data-code="Subscript[x, 4]">x<sub>4</sub></span>[t] <span class="wl-form" data-code="Subscript[x, 6]">x<sub>6</sub></span>[t] + <span class="wl-form" data-code="Subscript[k, -11]">k<sub>−11</sub></span> <span class="wl-form" data-code="Subscript[x, 8]">x<sub>8</sub></span>[t] + <span class="wl-form" data-code="Subscript[k, 13]">k<sub>13</sub></span> <span class="wl-form" data-code="Subscript[x, 8]">x<sub>8</sub></span>[t],
+	<span class="wl-form" data-code="Subscript[x, 5]'">x<sub>5</sub>′</span>[t] == <span class="wl-form" data-code="Subscript[k, 8]">k<sub>8</sub></span> <span class="wl-form" data-code="Subscript[x, 2]">x<sub>2</sub></span>[t] <span class="wl-form" data-code="Subscript[x, 4]">x<sub>4</sub></span>[t] - <span class="wl-form" data-code="Subscript[k, -8]">k<sub>−8</sub></span> <span class="wl-form" data-code="Subscript[x, 5]">x<sub>5</sub></span>[t] - <span class="wl-form" data-code="Subscript[k, 9]">k<sub>9</sub></span> <span class="wl-form" data-code="Subscript[x, 5]">x<sub>5</sub></span>[t],
+	<span class="wl-form" data-code="Subscript[x, 6]'">x<sub>6</sub>′</span>[t] == 0.`,
+	<span class="wl-form" data-code="Subscript[x, 7]'">x<sub>7</sub>′</span>[t] == <span class="wl-form" data-code="Subscript[k, 5]">k<sub>5</sub></span> <span class="wl-form" data-code="Subscript[x, 1]">x<sub>1</sub></span>[t] <span class="wl-form" data-code="Subscript[x, 6]">x<sub>6</sub></span>[t] - <span class="wl-form" data-code="Subscript[k, -5]">k<sub>−5</sub></span> <span class="wl-form" data-code="Subscript[x, 7]">x<sub>7</sub></span>[t] - <span class="wl-form" data-code="Subscript[k, 6]">k<sub>6</sub></span> <span class="wl-form" data-code="Subscript[x, 7]">x<sub>7</sub></span>[t],
+	<span class="wl-form" data-code="Subscript[x, 8]'">x<sub>8</sub>′</span>[t] == <span class="wl-form" data-code="Subscript[k, 11]">k<sub>11</sub></span> <span class="wl-form" data-code="Subscript[x, 4]">x<sub>4</sub></span>[t] <span class="wl-form" data-code="Subscript[x, 6]">x<sub>6</sub></span>[t] - <span class="wl-form" data-code="Subscript[k, -11]">k<sub>−11</sub></span> <span class="wl-form" data-code="Subscript[x, 8]">x<sub>8</sub></span>[t] - <span class="wl-form" data-code="Subscript[k, 12]">k<sub>12</sub></span> <span class="wl-form" data-code="Subscript[x, 8]">x<sub>8</sub></span>[t],
+	<span class="wl-form" data-code="Subscript[x, 9]'">x<sub>9</sub>′</span>[t] == -<span class="wl-form" data-code="Subscript[k, 19]">k<sub>19</sub></span> <span class="wl-form" data-code="Subscript[x, 9]">x<sub>9</sub></span>[t]
 	};</code></pre>
 </div>
 <p>Let’s also get some replacement rules to easily convert between the variable names in plain English, and the symbols used in the paper for the model’s system of ODEs.</p>
@@ -399,7 +403,7 @@ toSym = Thread[varsLong -&gt; varsShort];</code></pre>
 	Thread[modelParams[&quot;Name&quot;] -> modelParams[&quot;Value&quot;]] /.
 	(Subscript[k, 14] -> _) -> (Subscript[k, 14] -> 0)">params =
 	Thread[modelParams["Name"] -&gt; modelParams["Value"]] /.
-	(k<sub>14</sub> -&gt; _) -&gt; (k<sub>14</sub> -&gt; 0)</code></pre>
+	(<span class="wl-form" data-code="Subscript[k, 14]">k<sub>14</sub></span> -&gt; _) -&gt; (<span class="wl-form" data-code="Subscript[k, 14]">k<sub>14</sub></span> -&gt; 0)</code></pre>
 <div class="wl-out">
 <div class="wl-result"><div class="wl-result-text">{k₁ → 0.00001, k₋₁ → 1.×10⁻¹⁴, k₂ → 1, k₃ → 2, k₄ → 0.001, k₅ → 1.×10⁻⁸, k₋₅ → 1.×10⁻¹⁴, k₆ → 1, k₇ → 2, k₈ → 0.00001, k₋₈ → 1.×10⁻¹⁴, k₉ → 1, k₁₀ → 2, k₁₁ → 1.×10⁻⁸, k₋₁₁ → 1.×10⁻¹⁴, k₁₂ → 1, k₁₃ → 2, k₁₄ → 0, k₁₅ → 0.1, k₁₆ → 0.02, k₁₇ → 0.02, k₁₈ → 0.1, k₁₉ → 0.1}</div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/data/output-20.wl"></button></div>
 </div>
@@ -440,7 +444,7 @@ mRNA[0] == 0</div><button type="button" class="wl-result-copy" title="Copy this 
 	} /.
 	Join[params, toEng];">sys = {
 	paperODEs,
-	WhenEvent[t == 50, Antigen[t] -&gt; 10<sup>6</sup>],
+	WhenEvent[t == 50, Antigen[t] -&gt; <span class="wl-form" data-code="10^6">10<sup>6</sup></span>],
 	inits
 	} /.
 	Join[params, toEng];</code></pre>
@@ -477,7 +481,7 @@ mRNA[0] == 0</div><button type="button" class="wl-result-copy" title="Copy this 
 	Thread[modelParams[&quot;Name&quot;] -> modelParams[&quot;Value&quot;]] /.
 	(Subscript[k, 14] -> _) -> (Subscript[k, 14] -> .3)">params =
 	Thread[modelParams["Name"] -&gt; modelParams["Value"]] /.
-	(k<sub>14</sub> -&gt; _) -&gt; (k<sub>14</sub> -&gt; .3)</code></pre>
+	(<span class="wl-form" data-code="Subscript[k, 14]">k<sub>14</sub></span> -&gt; _) -&gt; (<span class="wl-form" data-code="Subscript[k, 14]">k<sub>14</sub></span> -&gt; .3)</code></pre>
 <div class="wl-out">
 <div class="wl-result"><div class="wl-result-text">{k₁ → 0.00001, k₋₁ → 1.×10⁻¹⁴, k₂ → 1, k₃ → 2, k₄ → 0.001, k₅ → 1.×10⁻⁸, k₋₅ → 1.×10⁻¹⁴, k₆ → 1, k₇ → 2, k₈ → 0.00001, k₋₈ → 1.×10⁻¹⁴, k₉ → 1, k₁₀ → 2, k₁₁ → 1.×10⁻⁸, k₋₁₁ → 1.×10⁻¹⁴, k₁₂ → 1, k₁₃ → 2, k₁₄ → 0.3, k₁₅ → 0.1, k₁₆ → 0.02, k₁₇ → 0.02, k₁₈ → 0.1, k₁₉ → 0.1}</div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/data/output-28.wl"></button></div>
 </div>
@@ -552,7 +556,7 @@ mRNA[0] == 0</div><button type="button" class="wl-result-copy" title="Copy this 
 	Thread[modelParams[&quot;Name&quot;] -> modelParams[&quot;Value&quot;]] /.
 	(Subscript[k, 14] -> _) -> (Subscript[k, 14] -> 0)">params =
 	Thread[modelParams["Name"] -&gt; modelParams["Value"]] /.
-	(k<sub>14</sub> -&gt; _) -&gt; (k<sub>14</sub> -&gt; 0)</code></pre>
+	(<span class="wl-form" data-code="Subscript[k, 14]">k<sub>14</sub></span> -&gt; _) -&gt; (<span class="wl-form" data-code="Subscript[k, 14]">k<sub>14</sub></span> -&gt; 0)</code></pre>
 <div class="wl-out">
 <div class="wl-result"><div class="wl-result-text">{k₁ → 0.00001, k₋₁ → 1.×10⁻¹⁴, k₂ → 1, k₃ → 2, k₄ → 0.001, k₅ → 1.×10⁻⁸, k₋₅ → 1.×10⁻¹⁴, k₆ → 1, k₇ → 2, k₈ → 0.00001, k₋₈ → 1.×10⁻¹⁴, k₉ → 1, k₁₀ → 2, k₁₁ → 1.×10⁻⁸, k₋₁₁ → 1.×10⁻¹⁴, k₁₂ → 1, k₁₃ → 2, k₁₄ → 0, k₁₅ → 0.1, k₁₆ → 0.02, k₁₇ → 0.02, k₁₈ → 0.1, k₁₉ → 0.1}</div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/data/output-36.wl"></button></div>
 </div>
@@ -569,7 +573,7 @@ Column[inits]">inits = ReplaceAll[
 	((Equal @@@ Thread[{Through[#1[0]], #2}] &amp;) @@
 			Lookup[stateVars, {"LongVariable", "InitialValue"}]),
 	{Antigen[0] == _ -&gt; Antigen[0] == 0,
-		mRNA[0] == _ -&gt; mRNA[0] == 10<sup>6</sup>}];
+		mRNA[0] == _ -&gt; mRNA[0] == <span class="wl-form" data-code="10^6">10<sup>6</sup></span>}];
 
 Column[inits]</code></pre>
 <div class="wl-out">
@@ -593,7 +597,7 @@ mRNA[0] == 1000000</div><button type="button" class="wl-result-copy" title="Copy
 	} /.
 	Join[params, toEng];">sys = {
 	paperODEs,
-	WhenEvent[t == 50, mRNA[t] -&gt; 10<sup>6</sup>],
+	WhenEvent[t == 50, mRNA[t] -&gt; <span class="wl-form" data-code="10^6">10<sup>6</sup></span>],
 	inits
 	} /.
 	Join[params, toEng];</code></pre>

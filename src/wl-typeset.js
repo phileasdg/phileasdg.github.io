@@ -64,7 +64,9 @@ export function typeset(code, keep, plain = (s) => s) {
     if (inString) continue;
     const found = form(code, i);
     if (!found) continue;
-    out += plain(code.slice(last, i)) + keep(found.html);
+    // each drawn form carries the code it stands for, so that a hand selection copies the code
+    const source = escape(code.slice(i, found.end)).replace(/"/g, '&quot;');
+    out += plain(code.slice(last, i)) + keep(`<span class="wl-form" data-code="${source}">${found.html}</span>`);
     last = found.end;
     i = found.end - 1;
   }

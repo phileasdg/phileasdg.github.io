@@ -13059,34 +13059,34 @@ With[{
 &lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;reactions =
 	AssociationThread[{&quot;Index&quot;, &quot;Reaction&quot;}, Transpose[#1]] &amp;amp;@(
 	Thread[{Range[Length[#]], #}] &amp;amp;@{
-		IgM + Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;1&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;⇌&lt;/span&gt;&lt;span&gt;k&lt;sub&gt;−1&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt; IgM·Antigen,
-		IgM·Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;2&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment, (*Removed by immune system*)
-		IgM·Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;3&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; IgM,
-		IgM &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;4&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; IgG,
-		IgM + SelfAntigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;5&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;⇌&lt;/span&gt;&lt;span&gt;k&lt;sub&gt;−5&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt; IgM·SelfAntigen,
-		IgM·SelfAntigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;6&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment, (*Removed by immune system*)
-		IgM·SelfAntigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;7&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; IgM,
-		IgG + Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;8&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;⇌&lt;/span&gt;&lt;span&gt;k&lt;sub&gt;−8&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt; IgG·Antigen,
-		IgG·Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;9&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment, (*Removed by immune system*)
-		IgG·Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;10&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; IgG,
-		IgG + SelfAntigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;11&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;⇌&lt;/span&gt;&lt;span&gt;k&lt;sub&gt;−11&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt; IgG·SelfAntigen,
-		IgG·SelfAntigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;12&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment, (*Removed by immune system*)
-		IgG·SelfAntigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;13&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; IgG,
-		Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;14&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; Antigen,
-		IgM &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;15&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment, (*Degradation*)
-		IgG &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;16&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment, (*Degradation*)
-		Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;17&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment, (*Degradation*)
-		mRNA &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;18&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; Antigen,
-		mRNA &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;19&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment
+		&lt;span class=&quot;wl-form&quot;&gt;IgM + Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;1&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;⇌&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−1&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;IgM·Antigen&lt;/span&gt;&lt;/span&gt;,
+		&lt;span class=&quot;wl-form&quot;&gt;&lt;span class=&quot;wl-form&quot;&gt;IgM·Antigen&lt;/span&gt; &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;2&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment&lt;/span&gt;, (*Removed by immune system*)
+		&lt;span class=&quot;wl-form&quot;&gt;&lt;span class=&quot;wl-form&quot;&gt;IgM·Antigen&lt;/span&gt; &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;3&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; IgM&lt;/span&gt;,
+		&lt;span class=&quot;wl-form&quot;&gt;IgM &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;4&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; IgG&lt;/span&gt;,
+		&lt;span class=&quot;wl-form&quot;&gt;IgM + SelfAntigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;5&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;⇌&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−5&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;IgM·SelfAntigen&lt;/span&gt;&lt;/span&gt;,
+		&lt;span class=&quot;wl-form&quot;&gt;&lt;span class=&quot;wl-form&quot;&gt;IgM·SelfAntigen&lt;/span&gt; &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;6&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment&lt;/span&gt;, (*Removed by immune system*)
+		&lt;span class=&quot;wl-form&quot;&gt;&lt;span class=&quot;wl-form&quot;&gt;IgM·SelfAntigen&lt;/span&gt; &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;7&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; IgM&lt;/span&gt;,
+		&lt;span class=&quot;wl-form&quot;&gt;IgG + Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;8&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;⇌&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−8&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;IgG·Antigen&lt;/span&gt;&lt;/span&gt;,
+		&lt;span class=&quot;wl-form&quot;&gt;&lt;span class=&quot;wl-form&quot;&gt;IgG·Antigen&lt;/span&gt; &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;9&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment&lt;/span&gt;, (*Removed by immune system*)
+		&lt;span class=&quot;wl-form&quot;&gt;&lt;span class=&quot;wl-form&quot;&gt;IgG·Antigen&lt;/span&gt; &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;10&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; IgG&lt;/span&gt;,
+		&lt;span class=&quot;wl-form&quot;&gt;IgG + SelfAntigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;11&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;⇌&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−11&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;IgG·SelfAntigen&lt;/span&gt;&lt;/span&gt;,
+		&lt;span class=&quot;wl-form&quot;&gt;&lt;span class=&quot;wl-form&quot;&gt;IgG·SelfAntigen&lt;/span&gt; &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;12&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment&lt;/span&gt;, (*Removed by immune system*)
+		&lt;span class=&quot;wl-form&quot;&gt;&lt;span class=&quot;wl-form&quot;&gt;IgG·SelfAntigen&lt;/span&gt; &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;13&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; IgG&lt;/span&gt;,
+		&lt;span class=&quot;wl-form&quot;&gt;Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;14&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; Antigen&lt;/span&gt;,
+		&lt;span class=&quot;wl-form&quot;&gt;IgM &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;15&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment&lt;/span&gt;, (*Degradation*)
+		&lt;span class=&quot;wl-form&quot;&gt;IgG &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;16&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment&lt;/span&gt;, (*Degradation*)
+		&lt;span class=&quot;wl-form&quot;&gt;Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;17&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment&lt;/span&gt;, (*Degradation*)
+		&lt;span class=&quot;wl-form&quot;&gt;mRNA &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;18&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; Antigen&lt;/span&gt;,
+		&lt;span class=&quot;wl-form&quot;&gt;mRNA &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;19&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment&lt;/span&gt;
 		});&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;div class=&quot;wl-cell is-init&quot;&gt;
 &lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;modelParams = With[{
 	names = {
-		k&lt;sub&gt;1&lt;/sub&gt;, k&lt;sub&gt;−1&lt;/sub&gt;, k&lt;sub&gt;2&lt;/sub&gt;, k&lt;sub&gt;3&lt;/sub&gt;, k&lt;sub&gt;4&lt;/sub&gt;, k&lt;sub&gt;5&lt;/sub&gt;,
-		k&lt;sub&gt;−5&lt;/sub&gt;, k&lt;sub&gt;6&lt;/sub&gt;, k&lt;sub&gt;7&lt;/sub&gt;, k&lt;sub&gt;8&lt;/sub&gt;, k&lt;sub&gt;−8&lt;/sub&gt;, k&lt;sub&gt;9&lt;/sub&gt;,
-		k&lt;sub&gt;10&lt;/sub&gt;, k&lt;sub&gt;11&lt;/sub&gt;, k&lt;sub&gt;−11&lt;/sub&gt;, k&lt;sub&gt;12&lt;/sub&gt;, k&lt;sub&gt;13&lt;/sub&gt;, k&lt;sub&gt;14&lt;/sub&gt;,
-		k&lt;sub&gt;15&lt;/sub&gt;, k&lt;sub&gt;16&lt;/sub&gt;, k&lt;sub&gt;17&lt;/sub&gt;, k&lt;sub&gt;18&lt;/sub&gt;, k&lt;sub&gt;19&lt;/sub&gt;},
+		&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;1&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−1&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;2&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;3&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;4&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;5&lt;/sub&gt;&lt;/span&gt;,
+		&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−5&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;6&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;7&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;8&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−8&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;9&lt;/sub&gt;&lt;/span&gt;,
+		&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;10&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;11&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−11&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;12&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;13&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;14&lt;/sub&gt;&lt;/span&gt;,
+		&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;15&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;16&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;17&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;18&lt;/sub&gt;&lt;/span&gt;, &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;19&lt;/sub&gt;&lt;/span&gt;},
 	desc = {
 		&quot;IgM-antigen binding constant&quot;,
 		&quot;Dissociation constant of IgM-antigen complex&quot;,
@@ -13122,11 +13122,11 @@ With[{
 &lt;/div&gt;
 &lt;div class=&quot;wl-cell is-init&quot;&gt;
 &lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;stateVars = With[{
-	vars = Array[x&lt;sub&gt;#&lt;/sub&gt; &amp;amp;, 9],
+	vars = Array[&lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;#&lt;/sub&gt;&lt;/span&gt; &amp;amp;, 9],
 	longVars = {
-		IgM, Antigen, (IgM·Antigen),
-		IgG, (IgG·Antigen), SelfAntigen,
-		(IgM·SelfAntigen), (IgG·SelfAntigen), mRNA},
+		IgM, Antigen, (IgM&lt;span class=&quot;wl-form&quot;&gt;·&lt;/span&gt;Antigen),
+		IgG, (IgG&lt;span class=&quot;wl-form&quot;&gt;·&lt;/span&gt;Antigen), SelfAntigen,
+		(IgM&lt;span class=&quot;wl-form&quot;&gt;·&lt;/span&gt;SelfAntigen), (IgG&lt;span class=&quot;wl-form&quot;&gt;·&lt;/span&gt;SelfAntigen), mRNA},
 	meanings = {
 		&quot;IgM&quot;, &quot;Antigen&quot;, &quot;IgM-antigen complex&quot;,
 		&quot;IgG&quot;, &quot;IgG-antigen complex&quot;, &quot;Self-antigen&quot;,
@@ -13278,21 +13278,21 @@ Dataset[modelData]&lt;/code&gt;&lt;/pre&gt;
 &lt;p class=&quot;codetext&quot;&gt;Reproduce the system of ODEs from the paper:&lt;/p&gt;
 &lt;div class=&quot;wl-cell&quot;&gt;
 &lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;paperODEs = {
-	x&lt;sub&gt;1&lt;/sub&gt;′[t] ==
-		-k&lt;sub&gt;4&lt;/sub&gt; x&lt;sub&gt;1&lt;/sub&gt;[t] - k&lt;sub&gt;15&lt;/sub&gt; x&lt;sub&gt;1&lt;/sub&gt;[t] - k&lt;sub&gt;1&lt;/sub&gt; x&lt;sub&gt;1&lt;/sub&gt;[t] x&lt;sub&gt;2&lt;/sub&gt;[t] + k&lt;sub&gt;−1&lt;/sub&gt; x&lt;sub&gt;3&lt;/sub&gt;[t] +
-		k&lt;sub&gt;3&lt;/sub&gt; x&lt;sub&gt;3&lt;/sub&gt;[t] - k&lt;sub&gt;5&lt;/sub&gt; x&lt;sub&gt;1&lt;/sub&gt;[t] x&lt;sub&gt;6&lt;/sub&gt;[t] + k&lt;sub&gt;−5&lt;/sub&gt; x&lt;sub&gt;7&lt;/sub&gt;[t] + k&lt;sub&gt;7&lt;/sub&gt; x&lt;sub&gt;7&lt;/sub&gt;[t],
-	x&lt;sub&gt;2&lt;/sub&gt;′[t] ==
-		k&lt;sub&gt;14&lt;/sub&gt; x&lt;sub&gt;2&lt;/sub&gt;[t] - k&lt;sub&gt;17&lt;/sub&gt; x&lt;sub&gt;2&lt;/sub&gt;[t] - k&lt;sub&gt;1&lt;/sub&gt; x&lt;sub&gt;1&lt;/sub&gt;[t] x&lt;sub&gt;2&lt;/sub&gt;[t] + k&lt;sub&gt;−1&lt;/sub&gt; x&lt;sub&gt;3&lt;/sub&gt;[t] -
-		k&lt;sub&gt;8&lt;/sub&gt; x&lt;sub&gt;2&lt;/sub&gt;[t] x&lt;sub&gt;4&lt;/sub&gt;[t] + k&lt;sub&gt;−8&lt;/sub&gt; x&lt;sub&gt;5&lt;/sub&gt;[t] + k&lt;sub&gt;18&lt;/sub&gt; x&lt;sub&gt;9&lt;/sub&gt;[t],
-	x&lt;sub&gt;3&lt;/sub&gt;′[t] == k&lt;sub&gt;1&lt;/sub&gt; x&lt;sub&gt;1&lt;/sub&gt;[t] x&lt;sub&gt;2&lt;/sub&gt;[t] - k&lt;sub&gt;−1&lt;/sub&gt; x&lt;sub&gt;3&lt;/sub&gt;[t] - k&lt;sub&gt;2&lt;/sub&gt; x&lt;sub&gt;3&lt;/sub&gt;[t],
-	x&lt;sub&gt;4&lt;/sub&gt;′[t] ==
-		k&lt;sub&gt;4&lt;/sub&gt; x&lt;sub&gt;1&lt;/sub&gt;[t] - k&lt;sub&gt;16&lt;/sub&gt; x&lt;sub&gt;4&lt;/sub&gt;[t] - k&lt;sub&gt;8&lt;/sub&gt; x&lt;sub&gt;2&lt;/sub&gt;[t] x&lt;sub&gt;4&lt;/sub&gt;[t] + k&lt;sub&gt;−8&lt;/sub&gt; x&lt;sub&gt;5&lt;/sub&gt;[t] +
-		k&lt;sub&gt;10&lt;/sub&gt; x&lt;sub&gt;5&lt;/sub&gt;[t] - k&lt;sub&gt;11&lt;/sub&gt; x&lt;sub&gt;4&lt;/sub&gt;[t] x&lt;sub&gt;6&lt;/sub&gt;[t] + k&lt;sub&gt;−11&lt;/sub&gt; x&lt;sub&gt;8&lt;/sub&gt;[t] + k&lt;sub&gt;13&lt;/sub&gt; x&lt;sub&gt;8&lt;/sub&gt;[t],
-	x&lt;sub&gt;5&lt;/sub&gt;′[t] == k&lt;sub&gt;8&lt;/sub&gt; x&lt;sub&gt;2&lt;/sub&gt;[t] x&lt;sub&gt;4&lt;/sub&gt;[t] - k&lt;sub&gt;−8&lt;/sub&gt; x&lt;sub&gt;5&lt;/sub&gt;[t] - k&lt;sub&gt;9&lt;/sub&gt; x&lt;sub&gt;5&lt;/sub&gt;[t],
-	x&lt;sub&gt;6&lt;/sub&gt;′[t] == 0.`,
-	x&lt;sub&gt;7&lt;/sub&gt;′[t] == k&lt;sub&gt;5&lt;/sub&gt; x&lt;sub&gt;1&lt;/sub&gt;[t] x&lt;sub&gt;6&lt;/sub&gt;[t] - k&lt;sub&gt;−5&lt;/sub&gt; x&lt;sub&gt;7&lt;/sub&gt;[t] - k&lt;sub&gt;6&lt;/sub&gt; x&lt;sub&gt;7&lt;/sub&gt;[t],
-	x&lt;sub&gt;8&lt;/sub&gt;′[t] == k&lt;sub&gt;11&lt;/sub&gt; x&lt;sub&gt;4&lt;/sub&gt;[t] x&lt;sub&gt;6&lt;/sub&gt;[t] - k&lt;sub&gt;−11&lt;/sub&gt; x&lt;sub&gt;8&lt;/sub&gt;[t] - k&lt;sub&gt;12&lt;/sub&gt; x&lt;sub&gt;8&lt;/sub&gt;[t],
-	x&lt;sub&gt;9&lt;/sub&gt;′[t] == -k&lt;sub&gt;19&lt;/sub&gt; x&lt;sub&gt;9&lt;/sub&gt;[t]
+	&lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;1&lt;/sub&gt;′&lt;/span&gt;[t] ==
+		-&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;4&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;1&lt;/sub&gt;&lt;/span&gt;[t] - &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;15&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;1&lt;/sub&gt;&lt;/span&gt;[t] - &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;1&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;1&lt;/sub&gt;&lt;/span&gt;[t] &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;2&lt;/sub&gt;&lt;/span&gt;[t] + &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−1&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;3&lt;/sub&gt;&lt;/span&gt;[t] +
+		&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;3&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;3&lt;/sub&gt;&lt;/span&gt;[t] - &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;5&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;1&lt;/sub&gt;&lt;/span&gt;[t] &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;6&lt;/sub&gt;&lt;/span&gt;[t] + &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−5&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;7&lt;/sub&gt;&lt;/span&gt;[t] + &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;7&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;7&lt;/sub&gt;&lt;/span&gt;[t],
+	&lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;2&lt;/sub&gt;′&lt;/span&gt;[t] ==
+		&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;14&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;2&lt;/sub&gt;&lt;/span&gt;[t] - &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;17&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;2&lt;/sub&gt;&lt;/span&gt;[t] - &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;1&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;1&lt;/sub&gt;&lt;/span&gt;[t] &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;2&lt;/sub&gt;&lt;/span&gt;[t] + &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−1&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;3&lt;/sub&gt;&lt;/span&gt;[t] -
+		&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;8&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;2&lt;/sub&gt;&lt;/span&gt;[t] &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;4&lt;/sub&gt;&lt;/span&gt;[t] + &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−8&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;5&lt;/sub&gt;&lt;/span&gt;[t] + &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;18&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;9&lt;/sub&gt;&lt;/span&gt;[t],
+	&lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;3&lt;/sub&gt;′&lt;/span&gt;[t] == &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;1&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;1&lt;/sub&gt;&lt;/span&gt;[t] &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;2&lt;/sub&gt;&lt;/span&gt;[t] - &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−1&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;3&lt;/sub&gt;&lt;/span&gt;[t] - &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;2&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;3&lt;/sub&gt;&lt;/span&gt;[t],
+	&lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;4&lt;/sub&gt;′&lt;/span&gt;[t] ==
+		&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;4&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;1&lt;/sub&gt;&lt;/span&gt;[t] - &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;16&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;4&lt;/sub&gt;&lt;/span&gt;[t] - &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;8&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;2&lt;/sub&gt;&lt;/span&gt;[t] &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;4&lt;/sub&gt;&lt;/span&gt;[t] + &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−8&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;5&lt;/sub&gt;&lt;/span&gt;[t] +
+		&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;10&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;5&lt;/sub&gt;&lt;/span&gt;[t] - &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;11&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;4&lt;/sub&gt;&lt;/span&gt;[t] &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;6&lt;/sub&gt;&lt;/span&gt;[t] + &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−11&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;8&lt;/sub&gt;&lt;/span&gt;[t] + &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;13&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;8&lt;/sub&gt;&lt;/span&gt;[t],
+	&lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;5&lt;/sub&gt;′&lt;/span&gt;[t] == &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;8&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;2&lt;/sub&gt;&lt;/span&gt;[t] &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;4&lt;/sub&gt;&lt;/span&gt;[t] - &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−8&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;5&lt;/sub&gt;&lt;/span&gt;[t] - &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;9&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;5&lt;/sub&gt;&lt;/span&gt;[t],
+	&lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;6&lt;/sub&gt;′&lt;/span&gt;[t] == 0.`,
+	&lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;7&lt;/sub&gt;′&lt;/span&gt;[t] == &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;5&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;1&lt;/sub&gt;&lt;/span&gt;[t] &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;6&lt;/sub&gt;&lt;/span&gt;[t] - &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−5&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;7&lt;/sub&gt;&lt;/span&gt;[t] - &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;6&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;7&lt;/sub&gt;&lt;/span&gt;[t],
+	&lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;8&lt;/sub&gt;′&lt;/span&gt;[t] == &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;11&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;4&lt;/sub&gt;&lt;/span&gt;[t] &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;6&lt;/sub&gt;&lt;/span&gt;[t] - &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;−11&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;8&lt;/sub&gt;&lt;/span&gt;[t] - &lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;12&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;8&lt;/sub&gt;&lt;/span&gt;[t],
+	&lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;9&lt;/sub&gt;′&lt;/span&gt;[t] == -&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;19&lt;/sub&gt;&lt;/span&gt; &lt;span class=&quot;wl-form&quot;&gt;x&lt;sub&gt;9&lt;/sub&gt;&lt;/span&gt;[t]
 	};&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;p&gt;Let’s also get some replacement rules to easily convert between the variable names in plain English, and the symbols used in the paper for the model’s system of ODEs.&lt;/p&gt;
@@ -13331,7 +13331,7 @@ toSym = Thread[varsLong -&amp;gt; varsShort];&lt;/code&gt;&lt;/pre&gt;
 &lt;div class=&quot;wl-cell&quot;&gt;
 &lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;params =
 	Thread[modelParams[&quot;Name&quot;] -&amp;gt; modelParams[&quot;Value&quot;]] /.
-	(k&lt;sub&gt;14&lt;/sub&gt; -&amp;gt; _) -&amp;gt; (k&lt;sub&gt;14&lt;/sub&gt; -&amp;gt; 0)&lt;/code&gt;&lt;/pre&gt;
+	(&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;14&lt;/sub&gt;&lt;/span&gt; -&amp;gt; _) -&amp;gt; (&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;14&lt;/sub&gt;&lt;/span&gt; -&amp;gt; 0)&lt;/code&gt;&lt;/pre&gt;
 &lt;div class=&quot;wl-out&quot;&gt;
 &lt;div class=&quot;wl-result&quot;&gt;&lt;div class=&quot;wl-result-text&quot;&gt;{k₁ → 0.00001, k₋₁ → 1.×10⁻¹⁴, k₂ → 1, k₃ → 2, k₄ → 0.001, k₅ → 1.×10⁻⁸, k₋₅ → 1.×10⁻¹⁴, k₆ → 1, k₇ → 2, k₈ → 0.00001, k₋₈ → 1.×10⁻¹⁴, k₉ → 1, k₁₀ → 2, k₁₁ → 1.×10⁻⁸, k₋₁₁ → 1.×10⁻¹⁴, k₁₂ → 1, k₁₃ → 2, k₁₄ → 0, k₁₅ → 0.1, k₁₆ → 0.02, k₁₇ → 0.02, k₁₈ → 0.1, k₁₉ → 0.1}&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;
@@ -13361,7 +13361,7 @@ mRNA[0] == 0&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;wl-cell&quot;&gt;
 &lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;sys = {
 	paperODEs,
-	WhenEvent[t == 50, Antigen[t] -&amp;gt; 10&lt;sup&gt;6&lt;/sup&gt;],
+	WhenEvent[t == 50, Antigen[t] -&amp;gt; &lt;span class=&quot;wl-form&quot;&gt;10&lt;sup&gt;6&lt;/sup&gt;&lt;/span&gt;],
 	inits
 	} /.
 	Join[params, toEng];&lt;/code&gt;&lt;/pre&gt;
@@ -13395,7 +13395,7 @@ mRNA[0] == 0&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;wl-cell&quot;&gt;
 &lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;params =
 	Thread[modelParams[&quot;Name&quot;] -&amp;gt; modelParams[&quot;Value&quot;]] /.
-	(k&lt;sub&gt;14&lt;/sub&gt; -&amp;gt; _) -&amp;gt; (k&lt;sub&gt;14&lt;/sub&gt; -&amp;gt; .3)&lt;/code&gt;&lt;/pre&gt;
+	(&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;14&lt;/sub&gt;&lt;/span&gt; -&amp;gt; _) -&amp;gt; (&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;14&lt;/sub&gt;&lt;/span&gt; -&amp;gt; .3)&lt;/code&gt;&lt;/pre&gt;
 &lt;div class=&quot;wl-out&quot;&gt;
 &lt;div class=&quot;wl-result&quot;&gt;&lt;div class=&quot;wl-result-text&quot;&gt;{k₁ → 0.00001, k₋₁ → 1.×10⁻¹⁴, k₂ → 1, k₃ → 2, k₄ → 0.001, k₅ → 1.×10⁻⁸, k₋₅ → 1.×10⁻¹⁴, k₆ → 1, k₇ → 2, k₈ → 0.00001, k₋₈ → 1.×10⁻¹⁴, k₉ → 1, k₁₀ → 2, k₁₁ → 1.×10⁻⁸, k₋₁₁ → 1.×10⁻¹⁴, k₁₂ → 1, k₁₃ → 2, k₁₄ → 0.3, k₁₅ → 0.1, k₁₆ → 0.02, k₁₇ → 0.02, k₁₈ → 0.1, k₁₉ → 0.1}&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;
@@ -13457,7 +13457,7 @@ mRNA[0] == 0&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;wl-cell&quot;&gt;
 &lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;params =
 	Thread[modelParams[&quot;Name&quot;] -&amp;gt; modelParams[&quot;Value&quot;]] /.
-	(k&lt;sub&gt;14&lt;/sub&gt; -&amp;gt; _) -&amp;gt; (k&lt;sub&gt;14&lt;/sub&gt; -&amp;gt; 0)&lt;/code&gt;&lt;/pre&gt;
+	(&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;14&lt;/sub&gt;&lt;/span&gt; -&amp;gt; _) -&amp;gt; (&lt;span class=&quot;wl-form&quot;&gt;k&lt;sub&gt;14&lt;/sub&gt;&lt;/span&gt; -&amp;gt; 0)&lt;/code&gt;&lt;/pre&gt;
 &lt;div class=&quot;wl-out&quot;&gt;
 &lt;div class=&quot;wl-result&quot;&gt;&lt;div class=&quot;wl-result-text&quot;&gt;{k₁ → 0.00001, k₋₁ → 1.×10⁻¹⁴, k₂ → 1, k₃ → 2, k₄ → 0.001, k₅ → 1.×10⁻⁸, k₋₅ → 1.×10⁻¹⁴, k₆ → 1, k₇ → 2, k₈ → 0.00001, k₋₈ → 1.×10⁻¹⁴, k₉ → 1, k₁₀ → 2, k₁₁ → 1.×10⁻⁸, k₋₁₁ → 1.×10⁻¹⁴, k₁₂ → 1, k₁₃ → 2, k₁₄ → 0, k₁₅ → 0.1, k₁₆ → 0.02, k₁₇ → 0.02, k₁₈ → 0.1, k₁₉ → 0.1}&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;
@@ -13468,7 +13468,7 @@ mRNA[0] == 0&lt;/div&gt;&lt;/div&gt;
 	((Equal @@@ Thread[{Through[#1[0]], #2}] &amp;amp;) @@
 			Lookup[stateVars, {&quot;LongVariable&quot;, &quot;InitialValue&quot;}]),
 	{Antigen[0] == _ -&amp;gt; Antigen[0] == 0,
-		mRNA[0] == _ -&amp;gt; mRNA[0] == 10&lt;sup&gt;6&lt;/sup&gt;}];
+		mRNA[0] == _ -&amp;gt; mRNA[0] == &lt;span class=&quot;wl-form&quot;&gt;10&lt;sup&gt;6&lt;/sup&gt;&lt;/span&gt;}];
 
 Column[inits]&lt;/code&gt;&lt;/pre&gt;
 &lt;div class=&quot;wl-out&quot;&gt;
@@ -13487,7 +13487,7 @@ mRNA[0] == 1000000&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;wl-cell&quot;&gt;
 &lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;sys = {
 	paperODEs,
-	WhenEvent[t == 50, mRNA[t] -&amp;gt; 10&lt;sup&gt;6&lt;/sup&gt;],
+	WhenEvent[t == 50, mRNA[t] -&amp;gt; &lt;span class=&quot;wl-form&quot;&gt;10&lt;sup&gt;6&lt;/sup&gt;&lt;/span&gt;],
 	inits
 	} /.
 	Join[params, toEng];&lt;/code&gt;&lt;/pre&gt;

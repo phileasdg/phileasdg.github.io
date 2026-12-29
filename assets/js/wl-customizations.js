@@ -29,14 +29,29 @@
     const anchorNode = selection.anchorNode;
     const focusNode = selection.focusNode;
     const CODE_SELECTOR = 'pre code.language-mathematica, pre code.language-wolfram, pre code.language-wl';
-    const codeBlock = (anchorNode && anchorNode.parentElement && anchorNode.parentElement.closest(CODE_SELECTOR)) ||
-                      (focusNode && focusNode.parentElement && focusNode.parentElement.closest(CODE_SELECTOR));
+    const blockOf = (node) => node && (node.nodeType === 1 ? node : node.parentElement)?.closest(CODE_SELECTOR);
+    const codeBlock = blockOf(anchorNode) || blockOf(focusNode);
 
     if (!codeBlock) return;
 
     try {
-      const range = selection.getRangeAt(0);
+      const range = selection.getRangeAt(0).cloneRange();
+      // A subscript or arrow is copied whole, even if the selection starts or ends inside it
+      const formAround = (node) => {
+        let form = null;
+        for (let el = node.nodeType === 1 ? node : node.parentElement; el; el = el.parentElement) {
+          if (el.classList.contains('wl-form')) form = el;
+        }
+        return form;
+      };
+      const first = formAround(range.startContainer);
+      const last = formAround(range.endContainer);
+      if (first) range.setStartBefore(first);
+      if (last) range.setEndAfter(last);
       const fragment = range.cloneContents();
+      fragment.querySelectorAll('.wl-form').forEach(form => {
+        if (fragment.contains(form)) form.textContent = form.dataset.code;
+      });
 
       const containers = fragment.querySelectorAll('.wl-color-container, .wl-entity-container, .wl-assoc-container');
       containers.forEach(container => {
