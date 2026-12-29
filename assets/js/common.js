@@ -420,13 +420,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const wrapper = document.createElement('div');
       wrapper.className = 'code-block-wrapper';
 
+      const isWolfram = lang === 'wl' || lang === 'wolfram' || lang === 'mathematica';
       const header = document.createElement('div');
       header.className = 'code-block-header';
-      const isWolfram = lang === 'wl' || lang === 'wolfram' || lang === 'mathematica';
       const copyIcon = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="9" rx="1.5"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v6A1.5 1.5 0 0 0 4 10.5h.2"/></svg>';
       const doneIcon = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+      // a strip above the code: the language on the left, copying on the right
+      const langLabel = lang !== 'plaintext' && lang !== 'text' ? displayLang : '';
       header.innerHTML = `
-        ${isWolfram ? '' : `<span class="code-block-lang">${displayLang}</span>`}
+        <span class="code-block-lang">${langLabel}</span>
         <button class="code-block-copy-btn" type="button" title="Copy code" aria-label="Copy code">${copyIcon}</button>
       `;
 

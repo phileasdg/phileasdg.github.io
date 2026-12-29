@@ -587,3 +587,14 @@ body.dark-theme .c-card__image {
 
 /* style.css makes tables blocks in narrow windows, whose rows stop short of the border; the wrapper scrolls instead */
 .post__table-wrapper table { display: table; }
+
+/* The strip above every code box: the language on the left, the copy icon on the right. */
+main .code-block-wrapper > .code-block-header {
+  position: static !important; display: flex; justify-content: space-between; align-items: center; gap: .6rem;
+  padding: .2rem .6rem .2rem 1rem; border-bottom: 1px solid #eceef0;
+}
+main .code-block-wrapper > .code-block-header .code-block-lang { font: 10.5px/1 system-ui, -apple-system, sans-serif; letter-spacing: .02em; color: #8b9096; opacity: 1; user-select: none; }
+main .code-block-wrapper > .code-block-header .code-block-lang::after { content: none; }
+main .code-block-wrapper > .code-block-header .code-block-copy-btn { opacity: 1; margin-left: auto; }
+main .code-block-wrapper > pre { padding-right: 1rem !important; }
+main.post .content__entry .wl-cell:not(.hide-code)>.cell-arrow { top: 39px; } /* level with the first line of code, below the strip */

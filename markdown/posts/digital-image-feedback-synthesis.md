@@ -37,49 +37,201 @@ José's diagram allows us to break the feedback synthesis into discrete steps fo
 
 Let's see what this looks like in practice! First, let's define an input image:
 
-![](../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-08-at-22.01.52.png =214x115)
+:::cell
+```wolfram
+input = (*picture:https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/input.png*)Import["https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/input.png"](*/picture*);
+```
+:::
 
 Let's preprocess the image: 
 
-![](../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-17.59.13.png =697x276)
+:::cell
+```wolfram
+prepareImage[image_, hueshift_ : 0] :=
+ Module[{img = image, channels}, img = HistogramTransform[img];
+  img = ColorConvert[img, "HSB"];
+  channels = ColorSeparate[img, "HSB"];
+  img = ColorConvert[
+    ColorCombine[Join[{channels[[1]] + hueshift}, channels[[2 ;; All]]], "HSB"],
+    "RGB"]]
+```
+:::
+
+:::cell
+```wolfram
+(*Prepare the sample image*)
+prepared = prepareImage[input]
+```
+
+![Output](https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-prepared.png =120x119)
+:::
 
 Now, let's take the prepared image, and apply the processes described in the previous section to three separate copies:
 
 The first process: 
 
-![](../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.00.13.png =694x270)
+:::cell
+```wolfram
+processOne[image_, scale_ : 1, θ_ : 0, brightness_ : 0, contrast_ : 0, sharpening_ : 0] :=
+ Module[{img = image}, img = ImageAdjust[img];
+  img = ImageAdjust[img, {contrast, brightness}];
+  img = Sharpen[img, sharpening];
+  img = ImageRotate[img, θ, Background -> Transparent, Masking -> Full,
+    Padding -> Transparent];
+  img = ImageResize[img, ImageDimensions[img][[1]] scale]]
+```
+:::
+
+:::cell
+```wolfram
+(*Apply the first process to the prepared image*)
+preparedP1 = processOne[prepared, .9, .01, -.1, .1, 1]
+```
+
+![Output](https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-process1.png =110x109)
+:::
 
 The second process: 
 
-![](../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.00.42.png =698x213)
+:::cell
+```wolfram
+processTwo[image_, blur_ : 0, radius_ : 0] := Module[{img = image}, img = Blur[img, blur];
+  img = MeanFilter[img, radius]]
+```
+:::
+
+:::cell
+```wolfram
+(*Apply the second process to the prepared image*)
+preparedP2 = processTwo[prepared, 1, 1]
+```
+
+![Output](https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-process2.png =120x119)
+:::
 
 The third process:
 
-![](../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.01.11.png =693x302)
+:::cell
+```wolfram
+processThree[image_, contrast_ : 0, brightness_ : 0, erosion_ : 0, radius_ : 0] :=
+ Module[{img}, img = ImageAdjust[image];
+  img = ImageAdjust[img, {contrast, brightness}];
+  img = Erosion[img, erosion];
+  img = GaussianFilter[img, radius]]
+```
+:::
+
+:::cell
+```wolfram
+(*Apply the third process to the prepared image*)
+preparedP3 = processThree[prepared, -.1, .1, .5, 2]
+```
+
+![Output](https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-process3.png =120x119)
+:::
 
 Finally, we blend the resulting images together:
 
-![](../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.15.41.png =693x309)
+:::cell
+```wolfram
+canvas = Max[{
+        ImageDimensions[preparedP1][[#]],
+        ImageDimensions[preparedP2][[#]],
+        ImageDimensions[preparedP3][[#]]}] & /@ Range[2] // Image[ConstantArray[0, #]] & //
+   SetAlphaChannel[#, #] &;
+blend = Blend[{
+   ImageCompose[canvas, {preparedP1, 1}],
+   ImageCompose[canvas, {preparedP2, 1}],
+   ImageCompose[canvas, {preparedP3, 1}]}]
+```
+
+![Output](https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-blend.png =119x119)
+:::
 
 Here is a visualisation of the steps of the process: 
 
-![](../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.16.52.png =698x165)
+:::cell
+```wolfram
+{preparedP1, preparedP2, preparedP3};
+ToExpression[StringReplace[ToString[HoldForm[{prepared, %, blend}]], {"," -> " ->"}]]
+```
+
+![Output](https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-steps.png =678x119)
+:::
 
 All that's left to do is tie these steps together in a function:
 
-![](../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.18.03.png =696x537)
+:::cell
+```wolfram
+applyFeedback[image_, hueshift_ : 0, scale_ : 1, θ_ : 0, brightness_ : 0, contrast_ : 0,
+  sharpening_ : 0, blur_ : 0, radius_ : 0, erosion_ : 0] :=
+ Module[{img, p1, p2, p3, canvas}, img = prepareImage[image, hueshift];
+  p1 = processOne[img, scale, θ, brightness, contrast, sharpening];
+  p2 = processTwo[img, blur, radius];
+  p3 = processThree[img, contrast, brightness, erosion, radius];
+  (*Properly scale images before blending*)
+  canvas = Max[{
+         ImageDimensions[p1][[#]],
+         ImageDimensions[p2][[#]],
+         ImageDimensions[p3][[#]]}] & /@ Range[2] // Image[ConstantArray[0, #]] & //
+    SetAlphaChannel[#, #] &;
+  img = Blend[{
+     ImageCompose[canvas, {p1, 1}],
+     ImageCompose[canvas, {p2, 1}],
+     ImageCompose[canvas, {p3, 1}]}];
+  img = ImageResize[img, ImageDimensions[image][[1]]]
+  ]
+```
+:::
+
+:::cell
+```wolfram
+Graphics[applyFeedback[input], ImageSize -> Tiny]
+```
+
+![Output](https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-apply.png =94x94)
+:::
 
 Let's visualise the first few iterations of feedback from a starting image at some arbitrary settings:
 
-![](../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.19.36.png =696x234)
+:::cell
+```wolfram
+Manipulate[
+ NestList[applyFeedback[#,
+    hueshift,
+    scale, θ,
+    brightness, contrast, sharpening,
+    blur, radius, erosion] &, input, n],
+ {{n, 5}, 1, 100, 1}, {hueshift, 0, 1}, {{scale, 1}, 0.1`, 2}, {{θ, -0.001`}, -π, π},
+ {{brightness, -.1`}, -1, 1}, {{contrast, 0.1`}, 0, 1}, {{sharpening, 1}, 0, 10},
+ {blur, 0, 100, 1}, {radius, 0, 100, 1}, {{erosion, .2}, 0, 2}, SaveDefinitions -> True,
+ SynchronousUpdating -> False
+ ]
+```
 
-![](../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.20.34.png =696x446)
+![Output](https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-manipulate1.png =710x483)
+:::
 
 Then let's visualise the result after many iterations starting from the same input.
 
-![](../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.22.42.png =694x245)
+:::cell
+```wolfram
+Manipulate[
+ Graphics[Nest[applyFeedback[#,
+     hueshift,
+     scale, θ,
+     brightness, contrast, sharpening,
+     blur, radius, erosion] &, input, n], ImageSize -> 300],
+ {{n, 250}, 1, 500, 1}, {hueshift, 0, 1}, {{scale, 1.001}, 0.1`, 1.5},
+ {{θ, -0.0001}, -2 π, 2 π},
+ {{brightness, .01`}, -1, 1}, {{contrast, 0.2`}, 0, 1}, {{sharpening, 3}, 0, 10},
+ {{blur, 1.5}, 0, 10}, {radius, 0, 10, 1}, {{erosion, .05}, 0, 2}, SaveDefinitions -> True,
+ SynchronousUpdating -> False
+ ]
+```
 
-![](../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.25.43.png =697x382)
+![Output](https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-manipulate2.png =610x355)
+:::
 
 Here are some examples of output I got from playing around with the settings for a bit:
 
@@ -87,10 +239,39 @@ Here are some examples of output I got from playing around with the settings for
 
 You get these interesting stripy shapes for even very simple inputs, for instance: 
 
-![](../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.28.21.png =695x372)
+:::cell
+```wolfram
+shape = Rasterize[Graphics[{RGBColor[.25, .5, .75], Rotate[Rectangle[], Pi/4]}], RasterSize -> 100]
+```
 
-![](../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.28.41.png =1336x738)
+![Output](https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-shape.png =94x94)
+:::
+
+:::cell
+```wolfram
+Manipulate[
+ Graphics[Nest[applyFeedback[#,
+     hueshift,
+     scale, θ,
+     brightness, contrast, sharpening,
+     blur, radius, erosion] &, shape, n], ImageSize -> 300],
+ {{n, 250}, 1, 500, 1}, {hueshift, 0, 1}, {{scale, 1`}, 0.1`, 1.5},
+ {{θ, -0.0001}, -2 π, 2 π},
+ {{brightness, .01`}, -1, 1}, {{contrast, 0.2`}, 0, 1}, {{sharpening, 3}, 0, 10},
+ {{blur, 1.5}, 0, 10}, {radius, 0, 10, 1}, {{erosion, .05}, 0, 2}, SaveDefinitions -> True,
+ SynchronousUpdating -> False
+ ]
+```
+
+![Output](https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-manipulate3.png =610x358)
+:::
 
 I hope this exploration was fun! I'll end this post with a gallery of curated outputs from playing around with different inputs and settings: 
 
 <div class="gallery-wrapper"><div class="gallery" data-columns="3" data-is-empty="false" data-translation="Add images"><figure class="gallery__item"><a data-size="1000x992" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern1-3.png">![](../../media/posts/digital-image-feedback-synthesis/gallery/pattern1-3-thumbnail.png =768x762)</a></figure><figure class="gallery__item"><a data-size="1000x992" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern2-3.png">![](../../media/posts/digital-image-feedback-synthesis/gallery/pattern2-3-thumbnail.png =768x762)</a></figure><figure class="gallery__item"><a data-size="1000x992" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern3-3.png">![](../../media/posts/digital-image-feedback-synthesis/gallery/pattern3-3-thumbnail.png =768x762)</a></figure><figure class="gallery__item"><a data-size="1000x992" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern4-3.png">![](../../media/posts/digital-image-feedback-synthesis/gallery/pattern4-3-thumbnail.png =768x762)</a></figure><figure class="gallery__item"><a data-size="1000x992" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern5-3.png">![](../../media/posts/digital-image-feedback-synthesis/gallery/pattern5-3-thumbnail.png =768x762)</a></figure><figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern6-3.png">![](../../media/posts/digital-image-feedback-synthesis/gallery/pattern6-3-thumbnail.png =768x768)</a></figure><figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern7-3.png">![](../../media/posts/digital-image-feedback-synthesis/gallery/pattern7-3-thumbnail.png =768x768)</a></figure><figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern8-3.png">![](../../media/posts/digital-image-feedback-synthesis/gallery/pattern8-3-thumbnail.png =768x768)</a></figure><figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern9-3.png">![](../../media/posts/digital-image-feedback-synthesis/gallery/pattern9-3-thumbnail.png =768x768)</a></figure>
+<figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern10-3.png">![](../../media/posts/digital-image-feedback-synthesis/gallery/pattern10-3-thumbnail.png =768x768)</a></figure>
+<figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern11-3.png">![](../../media/posts/digital-image-feedback-synthesis/gallery/pattern11-3-thumbnail.png =768x768)</a></figure>
+<figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern12-3.png">![](../../media/posts/digital-image-feedback-synthesis/gallery/pattern12-3-thumbnail.png =768x768)</a></figure>
+<figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern13-3.png">![](../../media/posts/digital-image-feedback-synthesis/gallery/pattern13-3-thumbnail.png =768x768)</a></figure>
+<figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern14-3.png">![](../../media/posts/digital-image-feedback-synthesis/gallery/pattern14-3-thumbnail.png =768x768)</a></figure>
+<figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern15-3.png">![](../../media/posts/digital-image-feedback-synthesis/gallery/pattern15-3-thumbnail.png =768x768)</a></figure>

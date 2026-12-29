@@ -18,33 +18,267 @@
 </details>
 <details class="post__fold post__fold--2" open><summary><span class="fold-handle" title="Open or close this section"></span><h2>Implementation</h2></summary>
 <p>Let's see what this looks like in practice! First, let's define an input image:</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-08-at-22.01.52.png" alt="Screenshot 2022 12 08 at 22.01.52" width="214" height="115" srcset="../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-08-at-22.01.52-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-08-at-22.01.52.png 462w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="input = Import[&quot;https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/input.png&quot;];">input = <span class="wl-form wl-picture" data-code="Import[&quot;https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/input.png&quot;]"><img src="https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/input.png" alt="picture used as input" width="120" height="120">&nbsp;</span>;</code></pre>
+</div>
 <p>Let's preprocess the image:</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-17.59.13.png" alt="Screenshot 2022 12 09 at 17.59.13" width="697" height="276" srcset="../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-17.59.13-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-17.59.13-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-17.59.13-md.png 768w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-17.59.13-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="prepareImage[image_, hueshift_ : 0] :=
+	Module[{img = image, channels}, img = HistogramTransform[img];
+	img = ColorConvert[img, &quot;HSB&quot;];
+	channels = ColorSeparate[img, &quot;HSB&quot;];
+	img = ColorConvert[
+		ColorCombine[Join[{channels[[1]] + hueshift}, channels[[2 ;; All]]], &quot;HSB&quot;],
+		&quot;RGB&quot;]]">prepareImage[image_, hueshift_ : 0] :=
+	Module[{img = image, channels}, img = HistogramTransform[img];
+	img = ColorConvert[img, "HSB"];
+	channels = ColorSeparate[img, "HSB"];
+	img = ColorConvert[
+		ColorCombine[Join[{channels[[1]] + hueshift}, channels[[2 ;; All]]], "HSB"],
+		"RGB"]]</code></pre>
+</div>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="(*Prepare the sample image*)
+prepared = prepareImage[input]">(*Prepare the sample image*)
+prepared = prepareImage[input]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-prepared.png" alt="Output" width="120" height="119" loading="lazy" /></figure>
+</div>
+</div>
 <p>Now, let's take the prepared image, and apply the processes described in the previous section to three separate copies:</p>
 <p>The first process:</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.00.13.png" alt="Screenshot 2022 12 09 at 18.00.13" width="694" height="270" srcset="../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.00.13-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.00.13-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.00.13-md.png 768w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.00.13-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="processOne[image_, scale_ : 1, θ_ : 0, brightness_ : 0, contrast_ : 0, sharpening_ : 0] :=
+	Module[{img = image}, img = ImageAdjust[img];
+	img = ImageAdjust[img, {contrast, brightness}];
+	img = Sharpen[img, sharpening];
+	img = ImageRotate[img, θ, Background -> Transparent, Masking -> Full,
+		Padding -> Transparent];
+	img = ImageResize[img, ImageDimensions[img][[1]] scale]]">processOne[image_, scale_ : 1, θ_ : 0, brightness_ : 0, contrast_ : 0, sharpening_ : 0] :=
+	Module[{img = image}, img = ImageAdjust[img];
+	img = ImageAdjust[img, {contrast, brightness}];
+	img = Sharpen[img, sharpening];
+	img = ImageRotate[img, θ, Background -&gt; Transparent, Masking -&gt; Full,
+		Padding -&gt; Transparent];
+	img = ImageResize[img, ImageDimensions[img][[1]] scale]]</code></pre>
+</div>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="(*Apply the first process to the prepared image*)
+preparedP1 = processOne[prepared, .9, .01, -.1, .1, 1]">(*Apply the first process to the prepared image*)
+preparedP1 = processOne[prepared, .9, .01, -.1, .1, 1]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-process1.png" alt="Output" width="110" height="109" loading="lazy" /></figure>
+</div>
+</div>
 <p>The second process:</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.00.42.png" alt="Screenshot 2022 12 09 at 18.00.42" width="698" height="213" srcset="../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.00.42-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.00.42-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.00.42-md.png 768w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.00.42-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="processTwo[image_, blur_ : 0, radius_ : 0] := Module[{img = image}, img = Blur[img, blur];
+	img = MeanFilter[img, radius]]">processTwo[image_, blur_ : 0, radius_ : 0] := Module[{img = image}, img = Blur[img, blur];
+	img = MeanFilter[img, radius]]</code></pre>
+</div>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="(*Apply the second process to the prepared image*)
+preparedP2 = processTwo[prepared, 1, 1]">(*Apply the second process to the prepared image*)
+preparedP2 = processTwo[prepared, 1, 1]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-process2.png" alt="Output" width="120" height="119" loading="lazy" /></figure>
+</div>
+</div>
 <p>The third process:</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.01.11.png" alt="Screenshot 2022 12 09 at 18.01.11" width="693" height="302" srcset="../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.01.11-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.01.11-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.01.11-md.png 768w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.01.11-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="processThree[image_, contrast_ : 0, brightness_ : 0, erosion_ : 0, radius_ : 0] :=
+	Module[{img}, img = ImageAdjust[image];
+	img = ImageAdjust[img, {contrast, brightness}];
+	img = Erosion[img, erosion];
+	img = GaussianFilter[img, radius]]">processThree[image_, contrast_ : 0, brightness_ : 0, erosion_ : 0, radius_ : 0] :=
+	Module[{img}, img = ImageAdjust[image];
+	img = ImageAdjust[img, {contrast, brightness}];
+	img = Erosion[img, erosion];
+	img = GaussianFilter[img, radius]]</code></pre>
+</div>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="(*Apply the third process to the prepared image*)
+preparedP3 = processThree[prepared, -.1, .1, .5, 2]">(*Apply the third process to the prepared image*)
+preparedP3 = processThree[prepared, -.1, .1, .5, 2]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-process3.png" alt="Output" width="120" height="119" loading="lazy" /></figure>
+</div>
+</div>
 <p>Finally, we blend the resulting images together:</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.15.41.png" alt="Screenshot 2022 12 09 at 18.15.41" width="693" height="309" srcset="../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.15.41-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.15.41-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.15.41-md.png 768w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.15.41-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="canvas = Max[{
+	ImageDimensions[preparedP1][[#]],
+	ImageDimensions[preparedP2][[#]],
+	ImageDimensions[preparedP3][[#]]}] &amp; /@ Range[2] // Image[ConstantArray[0, #]] &amp; //
+	SetAlphaChannel[#, #] &amp;;
+blend = Blend[{
+	ImageCompose[canvas, {preparedP1, 1}],
+	ImageCompose[canvas, {preparedP2, 1}],
+	ImageCompose[canvas, {preparedP3, 1}]}]">canvas = Max[{
+	ImageDimensions[preparedP1][[#]],
+	ImageDimensions[preparedP2][[#]],
+	ImageDimensions[preparedP3][[#]]}] &amp; /@ Range[2] // Image[ConstantArray[0, #]] &amp; //
+	SetAlphaChannel[#, #] &amp;;
+blend = Blend[{
+	ImageCompose[canvas, {preparedP1, 1}],
+	ImageCompose[canvas, {preparedP2, 1}],
+	ImageCompose[canvas, {preparedP3, 1}]}]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-blend.png" alt="Output" width="119" height="119" loading="lazy" /></figure>
+</div>
+</div>
 <p>Here is a visualisation of the steps of the process:</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.16.52.png" alt="Screenshot 2022 12 09 at 18.16.52" width="698" height="165" srcset="../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.16.52-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.16.52-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.16.52-md.png 768w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.16.52-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="{preparedP1, preparedP2, preparedP3};
+ToExpression[StringReplace[ToString[HoldForm[{prepared, %, blend}]], {&quot;,&quot; -> &quot; ->&quot;}]]">{preparedP1, preparedP2, preparedP3};
+ToExpression[StringReplace[ToString[HoldForm[{prepared, %, blend}]], {"," -&gt; " -&gt;"}]]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-steps.png" alt="Output" width="678" height="119" srcset="https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/responsive/output-steps-xs.png 300w, https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/responsive/output-steps-sm.png 480w, https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/responsive/output-steps-md.png 768w, https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/responsive/output-steps-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
 <p>All that's left to do is tie these steps together in a function:</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.18.03.png" alt="Screenshot 2022 12 09 at 18.18.03" width="696" height="537" srcset="../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.18.03-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.18.03-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.18.03-md.png 768w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.18.03-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="applyFeedback[image_, hueshift_ : 0, scale_ : 1, θ_ : 0, brightness_ : 0, contrast_ : 0,
+	sharpening_ : 0, blur_ : 0, radius_ : 0, erosion_ : 0] :=
+	Module[{img, p1, p2, p3, canvas}, img = prepareImage[image, hueshift];
+	p1 = processOne[img, scale, θ, brightness, contrast, sharpening];
+	p2 = processTwo[img, blur, radius];
+	p3 = processThree[img, contrast, brightness, erosion, radius];
+	(*Properly scale images before blending*)
+	canvas = Max[{
+		ImageDimensions[p1][[#]],
+		ImageDimensions[p2][[#]],
+		ImageDimensions[p3][[#]]}] &amp; /@ Range[2] // Image[ConstantArray[0, #]] &amp; //
+		SetAlphaChannel[#, #] &amp;;
+	img = Blend[{
+		ImageCompose[canvas, {p1, 1}],
+		ImageCompose[canvas, {p2, 1}],
+		ImageCompose[canvas, {p3, 1}]}];
+	img = ImageResize[img, ImageDimensions[image][[1]]]
+	]">applyFeedback[image_, hueshift_ : 0, scale_ : 1, θ_ : 0, brightness_ : 0, contrast_ : 0,
+	sharpening_ : 0, blur_ : 0, radius_ : 0, erosion_ : 0] :=
+	Module[{img, p1, p2, p3, canvas}, img = prepareImage[image, hueshift];
+	p1 = processOne[img, scale, θ, brightness, contrast, sharpening];
+	p2 = processTwo[img, blur, radius];
+	p3 = processThree[img, contrast, brightness, erosion, radius];
+	(*Properly scale images before blending*)
+	canvas = Max[{
+		ImageDimensions[p1][[#]],
+		ImageDimensions[p2][[#]],
+		ImageDimensions[p3][[#]]}] &amp; /@ Range[2] // Image[ConstantArray[0, #]] &amp; //
+		SetAlphaChannel[#, #] &amp;;
+	img = Blend[{
+		ImageCompose[canvas, {p1, 1}],
+		ImageCompose[canvas, {p2, 1}],
+		ImageCompose[canvas, {p3, 1}]}];
+	img = ImageResize[img, ImageDimensions[image][[1]]]
+	]</code></pre>
+</div>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="Graphics[applyFeedback[input], ImageSize -> Tiny]">Graphics[applyFeedback[input], ImageSize -&gt; Tiny]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-apply.png" alt="Output" width="94" height="94" loading="lazy" /></figure>
+</div>
+</div>
 <p>Let's visualise the first few iterations of feedback from a starting image at some arbitrary settings:</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.19.36.png" alt="Screenshot 2022 12 09 at 18.19.36" width="696" height="234" srcset="../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.19.36-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.19.36-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.19.36-md.png 768w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.19.36-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.20.34.png" alt="Screenshot 2022 12 09 at 18.20.34" width="696" height="446" srcset="../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.20.34-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.20.34-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.20.34-md.png 768w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.20.34-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="Manipulate[
+	NestList[applyFeedback[#,
+		hueshift,
+		scale, θ,
+		brightness, contrast, sharpening,
+		blur, radius, erosion] &amp;, input, n],
+	{{n, 5}, 1, 100, 1}, {hueshift, 0, 1}, {{scale, 1}, 0.1`, 2}, {{θ, -0.001`}, -π, π},
+	{{brightness, -.1`}, -1, 1}, {{contrast, 0.1`}, 0, 1}, {{sharpening, 1}, 0, 10},
+	{blur, 0, 100, 1}, {radius, 0, 100, 1}, {{erosion, .2}, 0, 2}, SaveDefinitions -> True,
+	SynchronousUpdating -> False
+	]">Manipulate[
+	NestList[applyFeedback[#,
+		hueshift,
+		scale, θ,
+		brightness, contrast, sharpening,
+		blur, radius, erosion] &amp;, input, n],
+	{{n, 5}, 1, 100, 1}, {hueshift, 0, 1}, {{scale, 1}, 0.1`, 2}, {{θ, -0.001`}, -π, π},
+	{{brightness, -.1`}, -1, 1}, {{contrast, 0.1`}, 0, 1}, {{sharpening, 1}, 0, 10},
+	{blur, 0, 100, 1}, {radius, 0, 100, 1}, {{erosion, .2}, 0, 2}, SaveDefinitions -&gt; True,
+	SynchronousUpdating -&gt; False
+	]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-manipulate1.png" alt="Output" width="710" height="483" srcset="https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/responsive/output-manipulate1-xs.png 300w, https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/responsive/output-manipulate1-sm.png 480w, https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/responsive/output-manipulate1-md.png 768w, https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/responsive/output-manipulate1-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
 <p>Then let's visualise the result after many iterations starting from the same input.</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.22.42.png" alt="Screenshot 2022 12 09 at 18.22.42" width="694" height="245" srcset="../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.22.42-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.22.42-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.22.42-md.png 768w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.22.42-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.25.43.png" alt="Screenshot 2022 12 09 at 18.25.43" width="697" height="382" srcset="../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.25.43-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.25.43-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.25.43-md.png 768w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.25.43-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="Manipulate[
+	Graphics[Nest[applyFeedback[#,
+		hueshift,
+		scale, θ,
+		brightness, contrast, sharpening,
+		blur, radius, erosion] &amp;, input, n], ImageSize -> 300],
+	{{n, 250}, 1, 500, 1}, {hueshift, 0, 1}, {{scale, 1.001}, 0.1`, 1.5},
+	{{θ, -0.0001}, -2 π, 2 π},
+	{{brightness, .01`}, -1, 1}, {{contrast, 0.2`}, 0, 1}, {{sharpening, 3}, 0, 10},
+	{{blur, 1.5}, 0, 10}, {radius, 0, 10, 1}, {{erosion, .05}, 0, 2}, SaveDefinitions -> True,
+	SynchronousUpdating -> False
+	]">Manipulate[
+	Graphics[Nest[applyFeedback[#,
+		hueshift,
+		scale, θ,
+		brightness, contrast, sharpening,
+		blur, radius, erosion] &amp;, input, n], ImageSize -&gt; 300],
+	{{n, 250}, 1, 500, 1}, {hueshift, 0, 1}, {{scale, 1.001}, 0.1`, 1.5},
+	{{θ, -0.0001}, -2 π, 2 π},
+	{{brightness, .01`}, -1, 1}, {{contrast, 0.2`}, 0, 1}, {{sharpening, 3}, 0, 10},
+	{{blur, 1.5}, 0, 10}, {radius, 0, 10, 1}, {{erosion, .05}, 0, 2}, SaveDefinitions -&gt; True,
+	SynchronousUpdating -&gt; False
+	]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-manipulate2.png" alt="Output" width="610" height="355" srcset="https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/responsive/output-manipulate2-xs.png 300w, https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/responsive/output-manipulate2-sm.png 480w, https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/responsive/output-manipulate2-md.png 768w, https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/responsive/output-manipulate2-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
 <p>Here are some examples of output I got from playing around with the settings for a bit:</p>
 <figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.26.26.png" alt="Screenshot 2022 12 09 at 18.26.26" width="696" height="358" srcset="../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.26.26-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.26.26-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.26.26-md.png 768w, ../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.26.26.png 984w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 <p>You get these interesting stripy shapes for even very simple inputs, for instance:</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.28.21.png" alt="Screenshot 2022 12 09 at 18.28.21" width="695" height="372" srcset="../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.28.21-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.28.21-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.28.21-md.png 768w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.28.21-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/Screenshot-2022-12-09-at-18.28.41.png" alt="Screenshot 2022 12 09 at 18.28.41" width="1336" height="738" srcset="../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.28.41-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.28.41-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.28.41-md.png 768w, ../../media/posts/digital-image-feedback-synthesis/responsive/Screenshot-2022-12-09-at-18.28.41-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="shape = Rasterize[Graphics[{RGBColor[.25, .5, .75], Rotate[Rectangle[], Pi/4]}], RasterSize -> 100]">shape = Rasterize[Graphics[{<span class="wl-keep"><span class="wl-color-container"><span class="wl-color-swatch" title="Click to copy code: RGBColor[.25, .5, .75]" style="background-color: rgba(64, 128, 191, 1)"></span><span class="wl-color-text" style="display: none !important;">RGBColor[.25, .5, .75]</span></span>,</span> Rotate[Rectangle[], Pi/4]}], RasterSize -&gt; 100]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-shape.png" alt="Output" width="94" height="94" loading="lazy" /></figure>
+</div>
+</div>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="Manipulate[
+	Graphics[Nest[applyFeedback[#,
+		hueshift,
+		scale, θ,
+		brightness, contrast, sharpening,
+		blur, radius, erosion] &amp;, shape, n], ImageSize -> 300],
+	{{n, 250}, 1, 500, 1}, {hueshift, 0, 1}, {{scale, 1`}, 0.1`, 1.5},
+	{{θ, -0.0001}, -2 π, 2 π},
+	{{brightness, .01`}, -1, 1}, {{contrast, 0.2`}, 0, 1}, {{sharpening, 3}, 0, 10},
+	{{blur, 1.5}, 0, 10}, {radius, 0, 10, 1}, {{erosion, .05}, 0, 2}, SaveDefinitions -> True,
+	SynchronousUpdating -> False
+	]">Manipulate[
+	Graphics[Nest[applyFeedback[#,
+		hueshift,
+		scale, θ,
+		brightness, contrast, sharpening,
+		blur, radius, erosion] &amp;, shape, n], ImageSize -&gt; 300],
+	{{n, 250}, 1, 500, 1}, {hueshift, 0, 1}, {{scale, 1`}, 0.1`, 1.5},
+	{{θ, -0.0001}, -2 π, 2 π},
+	{{brightness, .01`}, -1, 1}, {{contrast, 0.2`}, 0, 1}, {{sharpening, 3}, 0, 10},
+	{{blur, 1.5}, 0, 10}, {radius, 0, 10, 1}, {{erosion, .05}, 0, 2}, SaveDefinitions -&gt; True,
+	SynchronousUpdating -&gt; False
+	]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/output-manipulate3.png" alt="Output" width="610" height="358" srcset="https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/responsive/output-manipulate3-xs.png 300w, https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/responsive/output-manipulate3-sm.png 480w, https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/responsive/output-manipulate3-md.png 768w, https://phileasdg.github.io/media/posts/digital-image-feedback-synthesis/responsive/output-manipulate3-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
 <p>I hope this exploration was fun! I'll end this post with a gallery of curated outputs from playing around with different inputs and settings:</p>
 <div class="gallery-wrapper"><div class="gallery" data-columns="3" data-is-empty="false" data-translation="Add images"><figure class="gallery__item"><a data-size="1000x992" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern1-3.png"><figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/gallery/pattern1-3-thumbnail.png" alt="pattern1 3 thumbnail" width="768" height="762" srcset="../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern1-3-thumbnail-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern1-3-thumbnail-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/gallery/pattern1-3-thumbnail.png 768w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure></a></figure><figure class="gallery__item"><a data-size="1000x992" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern2-3.png"><figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/gallery/pattern2-3-thumbnail.png" alt="pattern2 3 thumbnail" width="768" height="762" srcset="../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern2-3-thumbnail-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern2-3-thumbnail-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/gallery/pattern2-3-thumbnail.png 768w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure></a></figure><figure class="gallery__item"><a data-size="1000x992" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern3-3.png"><figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/gallery/pattern3-3-thumbnail.png" alt="pattern3 3 thumbnail" width="768" height="762" srcset="../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern3-3-thumbnail-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern3-3-thumbnail-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/gallery/pattern3-3-thumbnail.png 768w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure></a></figure><figure class="gallery__item"><a data-size="1000x992" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern4-3.png"><figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/gallery/pattern4-3-thumbnail.png" alt="pattern4 3 thumbnail" width="768" height="762" srcset="../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern4-3-thumbnail-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern4-3-thumbnail-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/gallery/pattern4-3-thumbnail.png 768w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure></a></figure><figure class="gallery__item"><a data-size="1000x992" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern5-3.png"><figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/gallery/pattern5-3-thumbnail.png" alt="pattern5 3 thumbnail" width="768" height="762" srcset="../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern5-3-thumbnail-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern5-3-thumbnail-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/gallery/pattern5-3-thumbnail.png 768w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure></a></figure><figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern6-3.png"><figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/gallery/pattern6-3-thumbnail.png" alt="pattern6 3 thumbnail" width="768" height="768" srcset="../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern6-3-thumbnail-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern6-3-thumbnail-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/gallery/pattern6-3-thumbnail.png 768w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure></a></figure><figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern7-3.png"><figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/gallery/pattern7-3-thumbnail.png" alt="pattern7 3 thumbnail" width="768" height="768" srcset="../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern7-3-thumbnail-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern7-3-thumbnail-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/gallery/pattern7-3-thumbnail.png 768w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure></a></figure><figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern8-3.png"><figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/gallery/pattern8-3-thumbnail.png" alt="pattern8 3 thumbnail" width="768" height="768" srcset="../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern8-3-thumbnail-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern8-3-thumbnail-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/gallery/pattern8-3-thumbnail.png 768w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure></a></figure><figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern9-3.png"><figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/gallery/pattern9-3-thumbnail.png" alt="pattern9 3 thumbnail" width="768" height="768" srcset="../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern9-3-thumbnail-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern9-3-thumbnail-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/gallery/pattern9-3-thumbnail.png 768w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure></a></figure>
+<figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern10-3.png"><figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/gallery/pattern10-3-thumbnail.png" alt="pattern10 3 thumbnail" width="768" height="768" srcset="../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern10-3-thumbnail-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern10-3-thumbnail-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/gallery/pattern10-3-thumbnail.png 768w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure></a></figure>
+<figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern11-3.png"><figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/gallery/pattern11-3-thumbnail.png" alt="pattern11 3 thumbnail" width="768" height="768" srcset="../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern11-3-thumbnail-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern11-3-thumbnail-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/gallery/pattern11-3-thumbnail.png 768w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure></a></figure>
+<figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern12-3.png"><figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/gallery/pattern12-3-thumbnail.png" alt="pattern12 3 thumbnail" width="768" height="768" srcset="../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern12-3-thumbnail-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern12-3-thumbnail-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/gallery/pattern12-3-thumbnail.png 768w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure></a></figure>
+<figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern13-3.png"><figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/gallery/pattern13-3-thumbnail.png" alt="pattern13 3 thumbnail" width="768" height="768" srcset="../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern13-3-thumbnail-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern13-3-thumbnail-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/gallery/pattern13-3-thumbnail.png 768w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure></a></figure>
+<figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern14-3.png"><figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/gallery/pattern14-3-thumbnail.png" alt="pattern14 3 thumbnail" width="768" height="768" srcset="../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern14-3-thumbnail-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern14-3-thumbnail-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/gallery/pattern14-3-thumbnail.png 768w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure></a></figure>
+<figure class="gallery__item"><a data-size="1000x1000" href="../../media/posts/digital-image-feedback-synthesis/gallery/pattern15-3.png"><figure class="post__image post__image--center"><img src="../../media/posts/digital-image-feedback-synthesis/gallery/pattern15-3-thumbnail.png" alt="pattern15 3 thumbnail" width="768" height="768" srcset="../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern15-3-thumbnail-xs.png 300w, ../../media/posts/digital-image-feedback-synthesis/gallery/responsive/pattern15-3-thumbnail-sm.png 480w, ../../media/posts/digital-image-feedback-synthesis/gallery/pattern15-3-thumbnail.png 768w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure></a></figure>
 </details>

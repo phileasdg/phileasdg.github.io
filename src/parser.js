@@ -37,6 +37,15 @@ function processWolframCode(rawCode) {
     return id;
   });
 
+  // 0.25 A picture that sits inside the code, as in "input = [picture];": (*picture:URL*)code(*/picture*)
+  // shows the picture, and copying gives the code.
+  code = code.replace(/\(\*picture:([^*\s]+)\*\)([\s\S]*?)\(\*\/picture\*\)/g, (match, url, body) => {
+    const id = `__WIDGET_PICTURE_${widgets.length}__`;
+    const safe = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    widgets.push({ id, html: `<span class="wl-form wl-picture" data-code="${safe(body)}"><img src="${safe(url)}" alt="picture used as input" width="120" height="120">&nbsp;</span>` }); // the space keeps the highlighter from moving the picture
+    return id;
+  });
+
   // 0.5 Subscripts, primes and reaction arrows, as the notebook draws them
   code = typeset(code, (html) => {
     const id = `__WIDGET_FORM_${widgets.length}__`;
@@ -393,7 +402,7 @@ export function parseMarkdown(md, { foldSections = false } = {}) {
         const isWolfram = codeBlockLang === 'wl' || codeBlockLang === 'wolfram';
         const laidOut = isWolfram ? formatWolframBlock(rawCode) : rawCode;
         if (isWolfram) rawCode = laidOut;
-        rawCode = rawCode.replace(/\(\*iconize:[^*]+\*\)|\(\*\/iconize\*\)/g, '');
+        rawCode = rawCode.replace(/\(\*iconize:[^*]+\*\)|\(\*\/iconize\*\)|\(\*picture:[^*]+\*\)|\(\*\/picture\*\)/g, '');
         const rawCodeStr = rawCode.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
         
         let innerHtml = codeBlockLines.join('\n');
