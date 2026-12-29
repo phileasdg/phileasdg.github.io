@@ -369,6 +369,30 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const setupCodeBlocks = (container) => {
+    // Inline code: coloured like the code cells on Wolfram pages, and copied with a click
+    const isWolfram = !!container.querySelector('pre code.language-wolfram, pre code.language-wl');
+    container.querySelectorAll('.content__entry :not(pre) > code:not([data-inline])').forEach(code => {
+      code.setAttribute('data-inline', '');
+      if (code.closest('a') || code.querySelector('a')) return; // a link keeps behaving as a link
+      code.title = 'Click to copy';
+      code.tabIndex = 0;
+      code.setAttribute('role', 'button');
+      if (isWolfram) {
+        code.classList.add('language-wolfram');
+        if (window.Prism) Prism.highlightElement(code);
+      }
+      const copy = (e) => {
+        if (window.getSelection().toString()) return; // someone is selecting text, not clicking
+        e.preventDefault(); // inside a section heading, don't fold the section
+        navigator.clipboard.writeText(code.textContent).then(() => {
+          code.classList.add('is-copied');
+          setTimeout(() => code.classList.remove('is-copied'), 700);
+        });
+      };
+      code.addEventListener('click', copy);
+      code.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') copy(e); });
+    });
+
     const preElements = container.querySelectorAll('pre');
     preElements.forEach(pre => {
       if (pre.parentNode.classList.contains('code-block-wrapper')) return;

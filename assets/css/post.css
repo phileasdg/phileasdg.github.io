@@ -988,3 +988,24 @@ main.post .content__entry .wl-cell .wl-out .post__table-wrapper table.wl-data ca
 
 /* One tab per level of nesting, as narrow as a notebook's indent */
 pre code, pre code[class*="language-"], .post pre code[class*="language-"], .wl-assoc-content { tab-size: 2; -moz-tab-size: 2; }
+
+/* inline code: a close-fitting grey box in the code cells' font and colours; click to copy */
+.content__entry :not(pre) > code,
+.content__entry :not(pre) > code[class*="language-"] {
+  font-family: 'Fira Code', 'Cascadia Code', Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace !important;
+  font-size: .84em !important;
+  font-weight: 400;
+  color: #24292e !important;
+  background: #f6f8fa !important;
+  border: 1px solid #e1e4e8;
+  border-radius: 4px;
+  box-shadow: none;
+  margin: 0;
+  padding: 0 .22em !important;
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+}
+.content__entry :not(pre) > code .token { background: none; }
+.content__entry :not(pre) > code[role="button"] { cursor: pointer; }
+.content__entry :not(pre) > code[role="button"]:hover { border-color: #b9c2cc; }
+.content__entry :not(pre) > code.is-copied { border-color: #007aa5; background: #e3f2f7 !important; }

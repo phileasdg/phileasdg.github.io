@@ -12117,7 +12117,7 @@ DateListPlot[%,
     <category term="Wolfram Language"/>
     <category term="Work at Wolfram"/>
     <summary>Note: This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live demonstrations or to download this text and source code as a…</summary>
-    <content type="html">&lt;p&gt;&lt;strong&gt;Note: &lt;/strong&gt;This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live demonstrations or to download this text and source code as a Wolfram Notebook, please visit the original post &lt;a href=&quot;https://community.wolfram.com/t/a-forest-fire-model-in-1-2-and-3-dimensions/23364&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;
+    <content type="html">&lt;p&gt;&lt;strong&gt;Note:&lt;/strong&gt; This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live demonstrations or to download this text and source code as a Wolfram Notebook, please visit the original post &lt;a href=&quot;https://community.wolfram.com/t/a-forest-fire-model-in-1-2-and-3-dimensions/23364&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;
 &lt;details class=&quot;post__fold post__fold--2&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h2&gt;Introduction&lt;/h2&gt;&lt;/summary&gt;
 &lt;p&gt;The forest fire model is one of the simplest computational models to display self-organised criticality. The model is a probabilistic cellular automaton with the following rules. At each computation/time step:&lt;/p&gt;
 &lt;ul&gt;
@@ -12132,57 +12132,881 @@ DateListPlot[%,
 &lt;ul&gt;
 &lt;li&gt;Trees grow in wasteland cells with probability &lt;em&gt;P(t)&lt;/em&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;We'll use the following values for the possible cell states:&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-05-08-at-16.32.53.png&quot; alt=&quot;Screenshot 2024 05 08 at 16.32.53&quot; width=&quot;397&quot; height=&quot;165&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.32.53-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.32.53-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-05-08-at-16.32.53.png 756w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;Here is a visualisation of the fire-spreading process in two-dimensions, with &lt;em&gt;P(t)&lt;/em&gt; and &lt;em&gt;P(f)&lt;/em&gt; set to 0:&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-05-08-at-16.35.46.png&quot; alt=&quot;Screenshot 2024 05 08 at 16.35.46&quot; width=&quot;619&quot; height=&quot;119&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.35.46-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.35.46-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.35.46-md.png 768w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-05-08-at-16.35.46.png 1186w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;p class=&quot;codetext&quot;&gt;We'll use the following values for the possible cell states:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;Transpose@
+	Dataset@AssociationThread[{&quot;Value&quot;, &quot;State&quot;,
+	&quot;Color&quot;}, {Range[0, 3], {&quot;Nonflammable Substrate&quot;, &quot;Tree&quot;,
+		&quot;Wasteland&quot;, &quot;Fire&quot;},
+		Text /@ {&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[
+			0.37297627222095064`, 0.6679636835278858, 0.9989725591922891]&quot; style=&quot;background-color: rgba(95, 170, 255, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[
+			0.37297627222095064`, 0.6679636835278858, 0.9989725591922891]&lt;/span&gt;&lt;/span&gt; |
+			GrayLevel[0.85], &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.6, 0.2]&quot; style=&quot;background-color: rgba(51, 153, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.6, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[
+				0.2, 0.2, 0.2]&quot; style=&quot;background-color: rgba(51, 51, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[
+				0.2, 0.2, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[
+				0.9904478522926681, 0.5022507057297627, 0.03288319218738079]&quot; style=&quot;background-color: rgba(253, 128, 8, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[
+				0.9904478522926681, 0.5022507057297627, 0.03288319218738079]&lt;/span&gt;&lt;/span&gt;}}]&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;div class=&quot;post__table-wrapper&quot;&gt;
+&lt;table class=&quot;wl-data&quot;&gt;
+&lt;thead&gt;
+&lt;tr&gt;&lt;th&gt;Value&lt;/th&gt;&lt;th&gt;State&lt;/th&gt;&lt;th&gt;Color&lt;/th&gt;&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;Nonflammable Substrate&lt;/td&gt;&lt;td&gt;&lt;span style=&quot;display:inline-block;width:.85em;height:.85em;background:#5faaff&quot;&gt;&lt;/span&gt; | &lt;span style=&quot;display:inline-block;width:.85em;height:.85em;background:#d9d9d9&quot;&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;Tree&lt;/td&gt;&lt;td&gt;&lt;span style=&quot;display:inline-block;width:.85em;height:.85em;background:#339933&quot;&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;Wasteland&lt;/td&gt;&lt;td&gt;&lt;span style=&quot;display:inline-block;width:.85em;height:.85em;background:#333333&quot;&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;Fire&lt;/td&gt;&lt;td&gt;&lt;span style=&quot;display:inline-block;width:.85em;height:.85em;background:#fd8008&quot;&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Here is a visualisation of the fire-spreading process in two dimensions, with &lt;em&gt;P(t)&lt;/em&gt; and &lt;em&gt;P(f)&lt;/em&gt; set to 0:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;SeedRandom[&quot;z&quot;];
+Rasterize@GraphicsRow[Riffle[#, &quot;→&quot;]] &amp;amp;@(&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:0ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;
+	ArrayPlot[…]&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed is-block&quot; style=&quot;display:none;&quot;&gt;ArrayPlot[
+	#,
+	Mesh -&amp;gt; True,
+	ColorRules -&amp;gt; {
+		0 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[
+			0.37297627222095064`,
+			0.6679636835278858,
+			0.9989725591922891]&quot; style=&quot;background-color: rgba(95, 170, 255, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[
+			0.37297627222095064`,
+			0.6679636835278858,
+			0.9989725591922891]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+		1 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.6, 0.2]&quot; style=&quot;background-color: rgba(51, 153, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.6, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+		2 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.2, 0.2]&quot; style=&quot;background-color: rgba(51, 51, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.2, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+		3 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[
+			0.9904478522926681,
+			0.5022507057297627,
+			0.03288319218738079]&quot; style=&quot;background-color: rgba(253, 128, 8, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[
+			0.9904478522926681,
+			0.5022507057297627,
+			0.03288319218738079]&lt;/span&gt;&lt;/span&gt;},&lt;/span&gt;
+	Epilog -&amp;gt; {
+		White,
+		MapIndexed[Text[Style[#, Bold], Reverse[#2 - 1/2]]&amp;amp;, Reverse[#], {2}]},
+	ImageSize -&amp;gt; 125]&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;ArrayPlot[
+	#,
+	Mesh -&amp;gt; True,
+	ColorRules -&amp;gt; {
+		0 -&amp;gt; RGBColor[
+			0.37297627222095064`,
+			0.6679636835278858,
+			0.9989725591922891],
+		1 -&amp;gt; RGBColor[0.2, 0.6, 0.2],
+		2 -&amp;gt; RGBColor[0.2, 0.2, 0.2],
+		3 -&amp;gt; RGBColor[
+			0.9904478522926681,
+			0.5022507057297627,
+			0.03288319218738079]},
+	Epilog -&amp;gt; {
+		White,
+		MapIndexed[Text[Style[#, Bold], Reverse[#2 - 1/2]]&amp;amp;, Reverse[#], {2}]},
+	ImageSize -&amp;gt; 125]&lt;/span&gt;&lt;/span&gt;&amp;amp; /@
+		NestList[
+		forestFireStep[#, &quot;NewFireProb&quot; -&amp;gt; 0, &quot;NewTreeProb&quot; -&amp;gt; 0] &amp;amp;,
+		ReplacePart[RandomChoice[{.4, .6} -&amp;gt; {0, 1}, {7, 7}], {4, 4} -&amp;gt; 3],
+		4])&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/output-04.png&quot; alt=&quot;Output&quot; width=&quot;582&quot; height=&quot;100&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-04-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-04-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-04-md.png 768w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/output-04.png 1164w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/div&gt;
 &lt;p&gt;In the implementation that follows, the &lt;code&gt;forestFireStep&lt;/code&gt; function computes simulation steps. &lt;em&gt;P(f)&lt;/em&gt; is specified using the option &lt;code&gt;&quot;NewFireProb&quot;&lt;/code&gt;, and &lt;em&gt;P(t)&lt;/em&gt; with &lt;code&gt;&quot;NewTreeProb&quot;&lt;/code&gt;. I have introduced the two additional (optional) terms &lt;code&gt;&quot;MaxNewFires&quot;&lt;/code&gt; and &lt;code&gt;&quot;MaxNewTrees&quot;&lt;/code&gt;, allowing the user to specify the maximum numbers of new fires and trees per step in addition to the probabilities of spontaneous ignition and new tree growth. This allows for more intuitive and varied system setups.&lt;/p&gt;
 &lt;/details&gt;
-&lt;details class=&quot;post__fold post__fold--2&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h2&gt;Implementation: Forest Fire Functions&lt;/h2&gt;&lt;/summary&gt;
-&lt;p&gt;&lt;em&gt;Retrieve the positions of trees, actively burning fires, and wasteland:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-05-08-at-16.37.56.png&quot; alt=&quot;Screenshot 2024 05 08 at 16.37.56&quot; width=&quot;259&quot; height=&quot;104&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.37.56-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-05-08-at-16.37.56.png 472w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;Retrieve the positions of trees adjacent to actively burning fires in the landscape:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-05-08-at-16.38.21.png&quot; alt=&quot;Screenshot 2024 05 08 at 16.38.21&quot; width=&quot;673&quot; height=&quot;115&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.38.21-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.38.21-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.38.21-md.png 768w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-05-08-at-16.38.21.png 1156w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;Compute a forest fire simulation step:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-05-08-at-16.38.46.png&quot; alt=&quot;Screenshot 2024 05 08 at 16.38.46&quot; width=&quot;1772&quot; height=&quot;802&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.38.46-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.38.46-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.38.46-md.png 768w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.38.46-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;details class=&quot;post__fold post__fold--2&quot;&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h2&gt;Implementation: Forest Fire Functions&lt;/h2&gt;&lt;/summary&gt;
+&lt;p class=&quot;codetext&quot;&gt;Retrieve the positions of trees, actively burning fires, and wasteland:&lt;/p&gt;
+&lt;div class=&quot;wl-cell is-init&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;ClearAll[trees, fire, wasteland]
+trees[forest_] := Position[forest, 1]
+fire[forest_] := Position[forest, 3]
+wasteland[forest_] := Position[forest, 2]&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Retrieve the positions of trees adjacent to actively burning fires in the landscape:&lt;/p&gt;
+&lt;div class=&quot;wl-cell is-init&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;ClearAll[dangerZone]
+dangerZone[forest_] :=
+	Module[{dims = Length[Dimensions[forest]], adjacent},
+	adjacent = (Join[#1, -#1] &amp;amp;)[
+		Permutations[Join[Table[0, dims - 1], {1}], {dims}]];
+	trees[forest] \[Intersection]
+	Flatten[(adjacent + ConstantArray[#1, Length[adjacent]] &amp;amp;) /@
+			fire[forest], 1]]&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Compute a forest fire simulation step:&lt;/p&gt;
+&lt;div class=&quot;wl-cell is-init&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;ClearAll[forestFireStep]
+Options[forestFireStep] = {&quot;MaxNewFires&quot; -&amp;gt; ∞,
+	&quot;NewFireProb&quot; -&amp;gt; 0, &quot;MaxNewTrees&quot; -&amp;gt; ∞,
+	&quot;NewTreeProb&quot; -&amp;gt; 0};
+forestFireStep[forest_, OptionsPattern[]] :=
+	Module[{newForest = forest, f, pf, t, pt},
+
+	(*Simulation parameters:*)
+	{f, pf, t, pt} = {
+		Min[Length[trees[newForest]], OptionValue[&quot;MaxNewFires&quot;]],
+		OptionValue[&quot;NewFireProb&quot;],
+		Min[Length[wasteland[newForest]], OptionValue[&quot;MaxNewTrees&quot;]],
+		OptionValue[&quot;NewTreeProb&quot;]};
+
+	(*Every step:*)
+	(*1) up to f new fires ignite with probability pf*)
+	newForest =
+		ReplacePart[newForest,
+		Extract[RandomSample[trees[newForest], f],
+			Position[RandomChoice[{pf, 1 - pf} -&amp;gt; {True, False}, f],
+				True]] -&amp;gt; 3];
+	(*2) up to t new trees grow in the wasteland with probability pt*)
+	newForest =
+		ReplacePart[newForest,
+		Extract[RandomSample[wasteland[newForest], t],
+			Position[RandomChoice[{pt, 1 - pt} -&amp;gt; {True, False}, t],
+				True]] -&amp;gt; 1];
+	(*3) existing fire spreads to neighbouring trees,
+	and already burning trees turn to wasteland*)
+	newForest =
+		ReplacePart[
+		newForest, {Position[newForest, 3] -&amp;gt; 2,
+			dangerZone[newForest] -&amp;gt; 3}];
+
+	newForest]&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
 &lt;/details&gt;
 &lt;details class=&quot;post__fold post__fold--2&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h2&gt;Performing Forest Fire Simulations&lt;/h2&gt;&lt;/summary&gt;
 &lt;p&gt;Given an array defining the initial state of a landscape, the forestFireStep function returns the state of the landscape at the following time step. We'll see in a moment that it is flexible enough to be used to perform simulations in one, two, and three dimensions.&lt;/p&gt;
 &lt;details class=&quot;post__fold post__fold--3&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h3&gt;Forest Fires on 2D Arrays&lt;/h3&gt;&lt;/summary&gt;
-&lt;p&gt;&lt;em&gt;Generate some forests:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-05-08-at-16.39.30.png&quot; alt=&quot;Screenshot 2024 05 08 at 16.39.30&quot; width=&quot;549&quot; height=&quot;165&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.39.30-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.39.30-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.39.30-md.png 768w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-05-08-at-16.39.30.png 1072w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;Compute a single step of a forest fire simulation on a 2D array:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-05-08-at-16.39.54.png&quot; alt=&quot;Screenshot 2024 05 08 at 16.39.54&quot; width=&quot;553&quot; height=&quot;286&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.39.54-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.39.54-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-08-at-16.39.54-md.png 768w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-05-08-at-16.39.54.png 1090w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;You can specify the probabilities that tree cell spontaneously will catch fire, or that a wasteland cell will grow a tree with the &lt;code&gt;&quot;NewFireProb&quot;&lt;/code&gt; and &lt;code&gt;&quot;NewTreeProb&quot;&lt;/code&gt; options. Likewise, you can specify the maximum number of new fires or trees per step by specifying the options &lt;code&gt;&quot;MaxNewFires&quot;&lt;/code&gt; and &lt;code&gt;&quot;MaxNewTrees&quot;&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;Compute and animate 200 steps of a forest fire trajectory in a light forest with gaps and clearings:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-07-26-at-11.44.00.png&quot; alt=&quot;Screenshot 2024 07 26 at 11.44.00&quot; width=&quot;385&quot; height=&quot;165&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-11.44.00-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-11.44.00-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-07-26-at-11.44.00.png 736w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/ForestFireAnim1.gif&quot; alt=&quot;ForestFireAnim1&quot; width=&quot;530&quot; height=&quot;404&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;By default, &lt;code&gt;“MaxNewFires”&lt;/code&gt; and &lt;code&gt;“MaxNewTrees”&lt;/code&gt; are set to &lt;code&gt;∞&lt;/code&gt;. When this is the case, the occurrence of new fires or trees is determined entirely by the &lt;code&gt;“NewFireProb”&lt;/code&gt; and &lt;code&gt;“NewTreeProb”&lt;/code&gt; options.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;Compute and animate 200 steps of a forest fire trajectory on a partitioned landscape:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-07-26-at-11.46.43.png&quot; alt=&quot;Screenshot 2024 07 26 at 11.46.43&quot; width=&quot;370&quot; height=&quot;121&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-11.46.43-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-11.46.43-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-07-26-at-11.46.43.png 732w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/ForestFireAnim2.gif&quot; alt=&quot;ForestFireAnim2&quot; width=&quot;529&quot; height=&quot;402&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;Compute and animate 200 steps of a forest fire trajectory exhibiting self-organised criticality:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-07-26-at-11.50.24.png&quot; alt=&quot;Screenshot 2024 07 26 at 11.50.24&quot; width=&quot;390&quot; height=&quot;221&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-11.50.24-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-11.50.24-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-07-26-at-11.50.24.png 744w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/ForestFireAnim3.gif&quot; alt=&quot;ForestFireAnim3&quot; width=&quot;529&quot; height=&quot;403&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;Produce time-series and phase space plots for the trajectory above:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-05-20-at-13.17.34.png&quot; alt=&quot;Screenshot 2024 05 20 at 13.17.34&quot; width=&quot;1402&quot; height=&quot;976&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-20-at-13.17.34-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-20-at-13.17.34-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-20-at-13.17.34-md.png 768w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-05-20-at-13.17.34-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;p class=&quot;codetext&quot;&gt;Generate some forests:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;SeedRandom[0];
+(*Forest with clearings and treeless zones:*)
+lightForest = RandomChoice[{.6, .4} -&amp;gt; {1, 0}, {150, 200}];
+(*Dense forest with closely packed trees and no clearings:*)
+fullForest = ConstantArray[1, {150, 200}];
+(*Clusters of forest with clearings and treeless zones, separated by continuous borders*)
+clusterForest =&lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:0ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;{…}&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed is-block&quot; style=&quot;display:none;&quot;&gt;CompressedData[
+	&quot;
+1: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
+9QReRJ25CodcHtyw0aUroeaRhOiqVv8HWwuUHQ==
+&quot;]&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;CompressedData[
+	&quot;
+1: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
+9QReRJ25CodcHtyw0aUroeaRhOiqVv8HWwuUHQ==
+&quot;]&lt;/span&gt;&lt;/span&gt;;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Compute a single step of a forest fire simulation on a 2D array:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;With[{landscape =&lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:0ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;{…}&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed is-block&quot; style=&quot;display:none;&quot;&gt;{
+	{1, 1, 1, 1, 0},
+	{1, 0, 0, 1, 0},
+	{1, 1, 3, 1, 0},
+	{0, 1, 1, 1, 0},
+	{1, 1, 1, 0, 1}}&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;{
+	{1, 1, 1, 1, 0},
+	{1, 0, 0, 1, 0},
+	{1, 1, 3, 1, 0},
+	{0, 1, 1, 1, 0},
+	{1, 1, 1, 0, 1}}&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+	forestFirePlot =&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:2ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;Rasterize[…]&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed is-block&quot; style=&quot;display:none;&quot;&gt;Rasterize[
+	ArrayPlot[
+		#,
+		ColorRules -&amp;gt; {
+			0 -&amp;gt; LightGray,
+			1 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.6, 0.2]&quot; style=&quot;background-color: rgba(51, 153, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.6, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+			2 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.2, 0.2]&quot; style=&quot;background-color: rgba(51, 51, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.2, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+			3 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[
+				0.9904478522926681,
+				0.5022507057297627,
+				0.03288319218738079]&quot; style=&quot;background-color: rgba(253, 128, 8, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[
+				0.9904478522926681,
+				0.5022507057297627,
+				0.03288319218738079]&lt;/span&gt;&lt;/span&gt;}]]&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;Rasterize[
+	ArrayPlot[
+		#,
+		ColorRules -&amp;gt; {
+			0 -&amp;gt; LightGray,
+			1 -&amp;gt; RGBColor[0.2, 0.6, 0.2],
+			2 -&amp;gt; RGBColor[0.2, 0.2, 0.2],
+			3 -&amp;gt; RGBColor[
+				0.9904478522926681,
+				0.5022507057297627,
+				0.03288319218738079]}]]&lt;/span&gt;&lt;/span&gt;&amp;amp;},
+	(*Plot the initial landscape and the landscape after 1 step:*)
+	Rasterize[
+		forestFirePlot[landscape] -&amp;gt;
+			forestFirePlot@forestFireStep[landscape]]]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/output-10.png&quot; alt=&quot;Output&quot; width=&quot;376&quot; height=&quot;179&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-10-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-10-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/output-10.png 753w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;You can specify the probabilities that a tree cell will spontaneously catch fire, or that a wasteland cell will grow a tree with the &lt;code&gt;&quot;NewFireProb&quot;&lt;/code&gt; and &lt;code&gt;&quot;NewTreeProb&quot;&lt;/code&gt; options. Likewise, you can specify the maximum number of new fires or trees per step by specifying the options &lt;code&gt;&quot;MaxNewFires&quot;&lt;/code&gt; and &lt;code&gt;&quot;MaxNewTrees&quot;&lt;/code&gt;.&lt;/p&gt;
+&lt;p class=&quot;codetext&quot;&gt;Compute and animate 200 steps of a forest fire trajectory in a light forest with gaps and clearings:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;ListAnimate[&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:0ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;Rasterize[…]&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed is-block&quot; style=&quot;display:none;&quot;&gt;Rasterize[
+	ArrayPlot[
+		#,
+		ColorRules -&amp;gt; {
+			0 -&amp;gt; LightGray,
+			1 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.6, 0.2]&quot; style=&quot;background-color: rgba(51, 153, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.6, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+			2 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.2, 0.2]&quot; style=&quot;background-color: rgba(51, 51, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.2, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+			3 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[
+				0.9904478522926681,
+				0.5022507057297627,
+				0.03288319218738079]&quot; style=&quot;background-color: rgba(253, 128, 8, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[
+				0.9904478522926681,
+				0.5022507057297627,
+				0.03288319218738079]&lt;/span&gt;&lt;/span&gt;}]]&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;Rasterize[
+	ArrayPlot[
+		#,
+		ColorRules -&amp;gt; {
+			0 -&amp;gt; LightGray,
+			1 -&amp;gt; RGBColor[0.2, 0.6, 0.2],
+			2 -&amp;gt; RGBColor[0.2, 0.2, 0.2],
+			3 -&amp;gt; RGBColor[
+				0.9904478522926681,
+				0.5022507057297627,
+				0.03288319218738079]}]]&lt;/span&gt;&lt;/span&gt;&amp;amp; /@
+		NestList[forestFireStep[#,
+		&quot;MaxNewFires&quot; -&amp;gt; 1, &quot;NewFireProb&quot; -&amp;gt; 1/10,
+		&quot;MaxNewTrees&quot; -&amp;gt; 10, &quot;NewTreeProb&quot; -&amp;gt; 1] &amp;amp;,
+		lightForest, 200],&lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:4ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;Sequence[…]&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed&quot; style=&quot;display:none;&quot;&gt;Sequence[AnimationTimeIndex -&amp;gt; 3, AnimationRunning -&amp;gt; False]&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;Sequence[AnimationTimeIndex -&amp;gt; 3, AnimationRunning -&amp;gt; False]&lt;/span&gt;&lt;/span&gt;]&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/ForestFireAnim1.gif&quot; alt=&quot;Output&quot; width=&quot;530&quot; height=&quot;404&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;By default, &lt;code&gt;&quot;MaxNewFires&quot;&lt;/code&gt; and &lt;code&gt;&quot;MaxNewTrees&quot;&lt;/code&gt; are set to &lt;code&gt;∞&lt;/code&gt;. When this is the case, the occurrence of new fires or trees is determined entirely by the &lt;code&gt;&quot;NewFireProb&quot;&lt;/code&gt; and &lt;code&gt;&quot;NewTreeProb&quot;&lt;/code&gt; options.&lt;/p&gt;
+&lt;p class=&quot;codetext&quot;&gt;Compute and animate 200 steps of a forest fire trajectory on a partitioned landscape:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;ListAnimate[&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:0ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;Rasterize[…]&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed is-block&quot; style=&quot;display:none;&quot;&gt;Rasterize[
+	ArrayPlot[
+		#,
+		ColorRules -&amp;gt; {
+			0 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[
+				0.37297627222095064`,
+				0.6679636835278858,
+				0.9989725591922891]&quot; style=&quot;background-color: rgba(95, 170, 255, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[
+				0.37297627222095064`,
+				0.6679636835278858,
+				0.9989725591922891]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+			1 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.6, 0.2]&quot; style=&quot;background-color: rgba(51, 153, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.6, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+			2 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.2, 0.2]&quot; style=&quot;background-color: rgba(51, 51, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.2, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+			3 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[
+				0.9904478522926681,
+				0.5022507057297627,
+				0.03288319218738079]&quot; style=&quot;background-color: rgba(253, 128, 8, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[
+				0.9904478522926681,
+				0.5022507057297627,
+				0.03288319218738079]&lt;/span&gt;&lt;/span&gt;}]]&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;Rasterize[
+	ArrayPlot[
+		#,
+		ColorRules -&amp;gt; {
+			0 -&amp;gt; RGBColor[
+				0.37297627222095064`,
+				0.6679636835278858,
+				0.9989725591922891],
+			1 -&amp;gt; RGBColor[0.2, 0.6, 0.2],
+			2 -&amp;gt; RGBColor[0.2, 0.2, 0.2],
+			3 -&amp;gt; RGBColor[
+				0.9904478522926681,
+				0.5022507057297627,
+				0.03288319218738079]}]]&lt;/span&gt;&lt;/span&gt;&amp;amp; /@
+		NestList[forestFireStep[#,
+		&quot;MaxNewFires&quot; -&amp;gt; ∞, &quot;NewFireProb&quot; -&amp;gt; 0,
+		&quot;MaxNewTrees&quot; -&amp;gt; ∞, &quot;NewTreeProb&quot; -&amp;gt; 0] &amp;amp;,
+		clusterForest, 200],&lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:4ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;Sequence[…]&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed&quot; style=&quot;display:none;&quot;&gt;Sequence[AnimationTimeIndex -&amp;gt; 3, AnimationRunning -&amp;gt; False]&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;Sequence[AnimationTimeIndex -&amp;gt; 3, AnimationRunning -&amp;gt; False]&lt;/span&gt;&lt;/span&gt;]&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/ForestFireAnim2.gif&quot; alt=&quot;Output&quot; width=&quot;529&quot; height=&quot;402&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Compute and animate 200 steps of a forest fire trajectory exhibiting self-organised criticality:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;SeedRandom[1];
+ListAnimate[&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:0ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;Rasterize[…]&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed is-block&quot; style=&quot;display:none;&quot;&gt;Rasterize[
+	ArrayPlot[
+		#,
+		ColorRules -&amp;gt; {
+			0 -&amp;gt; LightGray,
+			1 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.6, 0.2]&quot; style=&quot;background-color: rgba(51, 153, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.6, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+			2 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.2, 0.2]&quot; style=&quot;background-color: rgba(51, 51, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.2, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+			3 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[
+				0.9904478522926681,
+				0.5022507057297627,
+				0.03288319218738079]&quot; style=&quot;background-color: rgba(253, 128, 8, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[
+				0.9904478522926681,
+				0.5022507057297627,
+				0.03288319218738079]&lt;/span&gt;&lt;/span&gt;}]]&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;Rasterize[
+	ArrayPlot[
+		#,
+		ColorRules -&amp;gt; {
+			0 -&amp;gt; LightGray,
+			1 -&amp;gt; RGBColor[0.2, 0.6, 0.2],
+			2 -&amp;gt; RGBColor[0.2, 0.2, 0.2],
+			3 -&amp;gt; RGBColor[
+				0.9904478522926681,
+				0.5022507057297627,
+				0.03288319218738079]}]]&lt;/span&gt;&lt;/span&gt;&amp;amp; /@
+		NestList[forestFireStep[#,
+		&quot;MaxNewFires&quot; -&amp;gt; ∞, &quot;NewFireProb&quot; -&amp;gt; 1/1000,
+		&quot;MaxNewTrees&quot; -&amp;gt; ∞, &quot;NewTreeProb&quot; -&amp;gt; 1/10] &amp;amp;,
+		fullForest, 200],&lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:4ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;Sequence[…]&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed&quot; style=&quot;display:none;&quot;&gt;Sequence[AnimationTimeIndex -&amp;gt; 3, AnimationRunning -&amp;gt; False]&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;Sequence[AnimationTimeIndex -&amp;gt; 3, AnimationRunning -&amp;gt; False]&lt;/span&gt;&lt;/span&gt;]&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/ForestFireAnim3.gif&quot; alt=&quot;Output&quot; width=&quot;529&quot; height=&quot;403&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Produce time-series and phase space plots for the trajectory above:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;SeedRandom[1];
+Module[{data, states, counts},
+	data =&lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:2ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;NestList[…]&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed is-block&quot; style=&quot;display:none;&quot;&gt;NestList[
+	forestFireStep[#, &quot;NewFireProb&quot; -&amp;gt; 1/1000, &quot;NewTreeProb&quot; -&amp;gt; 1/10]&amp;amp;,
+	fullForest,
+	200]&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;NestList[
+	forestFireStep[#, &quot;NewFireProb&quot; -&amp;gt; 1/1000, &quot;NewTreeProb&quot; -&amp;gt; 1/10]&amp;amp;,
+	fullForest,
+	200]&lt;/span&gt;&lt;/span&gt;;&lt;/span&gt;
+	states = Sort[DeleteDuplicates[Flatten[data]]];
+	counts = (Association[
+		AssociationThread[states, Table[0, Length[states]]],
+		Counts[Flatten[#1]]] &amp;amp;) /@ data;
+	counts = AssociationThread[states -&amp;gt; Transpose[Values[counts]]];
+	Row[{
+		ListLinePlot[Values[counts],&lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:4ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;Sequence[…]&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed is-block&quot; style=&quot;display:none;&quot;&gt;Sequence[
+	AxesLabel -&amp;gt; {&quot;t&quot;, &quot;quantity&quot;},
+	PlotRange -&amp;gt; All,
+	ImageSize -&amp;gt; Medium,
+	PlotLegends -&amp;gt; Lookup[
+		&amp;lt;|0 -&amp;gt; &quot;nothing&quot;, 1 -&amp;gt; &quot;trees&quot;, 2 -&amp;gt; &quot;wasteland&quot;, 3 -&amp;gt; &quot;active fire&quot;|&amp;gt;,
+		Keys[counts]],
+	PlotStyle -&amp;gt; Lookup[
+		&amp;lt;|
+			0 -&amp;gt; GrayLevel[0.85],
+			1 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.6, 0.2]&quot; style=&quot;background-color: rgba(51, 153, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.6, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+			2 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.2, 0.2]&quot; style=&quot;background-color: rgba(51, 51, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.2, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+			3 -&amp;gt; &lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[
+				0.9904478522926681,
+				0.5022507057297627,
+				0.03288319218738079]&quot; style=&quot;background-color: rgba(253, 128, 8, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[
+				0.9904478522926681,
+				0.5022507057297627,
+				0.03288319218738079]&lt;/span&gt;&lt;/span&gt;|&amp;gt;,
+		Keys[counts]]]&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;Sequence[
+	AxesLabel -&amp;gt; {&quot;t&quot;, &quot;quantity&quot;},
+	PlotRange -&amp;gt; All,
+	ImageSize -&amp;gt; Medium,
+	PlotLegends -&amp;gt; Lookup[
+		&amp;lt;|0 -&amp;gt; &quot;nothing&quot;, 1 -&amp;gt; &quot;trees&quot;, 2 -&amp;gt; &quot;wasteland&quot;, 3 -&amp;gt; &quot;active fire&quot;|&amp;gt;,
+		Keys[counts]],
+	PlotStyle -&amp;gt; Lookup[
+		&amp;lt;|
+			0 -&amp;gt; GrayLevel[0.85],
+			1 -&amp;gt; RGBColor[0.2, 0.6, 0.2],
+			2 -&amp;gt; RGBColor[0.2, 0.2, 0.2],
+			3 -&amp;gt; RGBColor[
+				0.9904478522926681,
+				0.5022507057297627,
+				0.03288319218738079]|&amp;gt;,
+		Keys[counts]]]&lt;/span&gt;&lt;/span&gt;],&lt;/span&gt;
+		ListLinePlot3D[Transpose[Values[KeyDrop[counts, 0]]],&lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:4ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;
+			Sequence[…]&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed is-block&quot; style=&quot;display:none;&quot;&gt;Sequence[
+	AxesLabel -&amp;gt; {&quot;trees&quot;, &quot;wasteland&quot;, &quot;active fire&quot;},
+	PlotRange -&amp;gt; All,
+	ImageSize -&amp;gt; Small,
+	BoxRatios -&amp;gt; {1, 1, 1},
+	PlotStyle -&amp;gt; RGBColor[0, 2/3, 2/3],
+	ViewPoint -&amp;gt; {-1.5, -2.5, 1}]&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;Sequence[
+	AxesLabel -&amp;gt; {&quot;trees&quot;, &quot;wasteland&quot;, &quot;active fire&quot;},
+	PlotRange -&amp;gt; All,
+	ImageSize -&amp;gt; Small,
+	BoxRatios -&amp;gt; {1, 1, 1},
+	PlotStyle -&amp;gt; RGBColor[0, 2/3, 2/3],
+	ViewPoint -&amp;gt; {-1.5, -2.5, 1}]&lt;/span&gt;&lt;/span&gt;]}]&lt;/span&gt;
+	]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/output-18.png&quot; alt=&quot;Output&quot; width=&quot;639&quot; height=&quot;222&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-18-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-18-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-18-md.png 768w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-18-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;details class=&quot;post__fold post__fold--4&quot;&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h4&gt;Bonus: Dynamic Simulations&lt;/h4&gt;&lt;/summary&gt;
+&lt;p&gt;If you’re looking to visualise trajectories without having to fully precompute them, know that you can compute and visualise them simultaneously using &lt;code&gt;DynamicModule&lt;/code&gt;. Note that this comes at a performance cost, and may not work very well for very large arrays.&lt;/p&gt;
+&lt;p class=&quot;codetext&quot;&gt;Simultaneously simulate and visualise a forest fire model trajectory, discarding all data but the last computed visualisation:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;SeedRandom[0];
+DynamicModule[{dynamicForest = lightForest,
+	forestFirePlot =&lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:2ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;Function[…]&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed is-block&quot; style=&quot;display:none;&quot;&gt;ArrayPlot[
+	#,
+	ColorRules -&amp;gt; {
+		0 -&amp;gt; LightGray,
+		1 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.6, 0.2]&quot; style=&quot;background-color: rgba(51, 153, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.6, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+		2 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.2, 0.2]&quot; style=&quot;background-color: rgba(51, 51, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.2, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+		3 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[
+			0.9904478522926681,
+			0.5022507057297627,
+			0.03288319218738079]&quot; style=&quot;background-color: rgba(253, 128, 8, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[
+			0.9904478522926681,
+			0.5022507057297627,
+			0.03288319218738079]&lt;/span&gt;&lt;/span&gt;}]&lt;/span&gt;&amp;amp;&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;ArrayPlot[
+	#,
+	ColorRules -&amp;gt; {
+		0 -&amp;gt; LightGray,
+		1 -&amp;gt; RGBColor[0.2, 0.6, 0.2],
+		2 -&amp;gt; RGBColor[0.2, 0.2, 0.2],
+		3 -&amp;gt; RGBColor[
+			0.9904478522926681,
+			0.5022507057297627,
+			0.03288319218738079]}]&amp;amp;&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt; step = 0, t = 200},
+	Dynamic[If[step &amp;lt;= t,
+		dynamicForest = forestFireStep[dynamicForest,
+			&quot;MaxNewFires&quot; -&amp;gt; 3, &quot;NewFireProb&quot; -&amp;gt; .2,
+			&quot;MaxNewTrees&quot; -&amp;gt; 90, &quot;NewTreeProb&quot; -&amp;gt; .8]; step++;
+		forestFirePlot[dynamicForest],
+		forestFirePlot[dynamicForest]]]]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/output-20.png&quot; alt=&quot;Output&quot; width=&quot;358&quot; height=&quot;272&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-20-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-20-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/output-20.png 717w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/details&gt;
 &lt;/details&gt;
 &lt;details class=&quot;post__fold post__fold--3&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h3&gt;One-Dimensional Forest Fires&lt;/h3&gt;&lt;/summary&gt;
 &lt;p&gt;We can apply the forest fire rules to one dimensional arrays as we would apply them in two dimensions. Rather than spreading to adjacent cells in two spatial dimensions, then, fires only spread along one.&lt;/p&gt;
 &lt;p&gt;Following the convention for 1-dimensional cellular automata, we stack the arrays for subsequent time steps vertically and in sequence. In the resulting graphic, space is represented horizontally and time flows vertically from top to bottom.&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-07-26-at-11.54.01.png&quot; alt=&quot;Screenshot 2024 07 26 at 11.54.01&quot; width=&quot;530&quot; height=&quot;292&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-11.54.01-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-11.54.01-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-11.54.01-md.png 768w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-07-26-at-11.54.01.png 820w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;SeedRandom[1];
+With[{
+	(*Generate a 1D forest:*)
+	forest =
+		ArrayPad[{3}, 10, x] /. {x :&amp;gt; RandomChoice[{.2, .8} -&amp;gt; {0, 1}]},
+	forestPlot =&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:2ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;ArrayPlot[…]&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed is-block&quot; style=&quot;display:none;&quot;&gt;ArrayPlot[
+	#,
+	ColorRules -&amp;gt; {
+		0 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[
+			0.37297627222095064`,
+			0.6679636835278858,
+			0.9989725591922891]&quot; style=&quot;background-color: rgba(95, 170, 255, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[
+			0.37297627222095064`,
+			0.6679636835278858,
+			0.9989725591922891]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+		1 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.6, 0.2]&quot; style=&quot;background-color: rgba(51, 153, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.6, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+		2 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.2, 0.2]&quot; style=&quot;background-color: rgba(51, 51, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.2, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+		3 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[
+			0.9904478522926681,
+			0.5022507057297627,
+			0.03288319218738079]&quot; style=&quot;background-color: rgba(253, 128, 8, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[
+			0.9904478522926681,
+			0.5022507057297627,
+			0.03288319218738079]&lt;/span&gt;&lt;/span&gt;},&lt;/span&gt;
+	ImageSize -&amp;gt; #2,
+	Frame -&amp;gt; False]&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;ArrayPlot[
+	#,
+	ColorRules -&amp;gt; {
+		0 -&amp;gt; RGBColor[
+			0.37297627222095064`,
+			0.6679636835278858,
+			0.9989725591922891],
+		1 -&amp;gt; RGBColor[0.2, 0.6, 0.2],
+		2 -&amp;gt; RGBColor[0.2, 0.2, 0.2],
+		3 -&amp;gt; RGBColor[
+			0.9904478522926681,
+			0.5022507057297627,
+			0.03288319218738079]},
+	ImageSize -&amp;gt; #2,
+	Frame -&amp;gt; False]&lt;/span&gt;&lt;/span&gt;&amp;amp;
+	},
+	(*Plot the initial forest and the forest after one step:*)
+	(Column[
+		Riffle[Map[forestPlot[{#}, Small] &amp;amp;, #],
+			&quot;↓&quot;],&lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:6ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;{…}&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed&quot; style=&quot;display:none;&quot;&gt;Alignment -&amp;gt; Center&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;Alignment -&amp;gt; Center&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+		Frame -&amp;gt; True]⟶Framed[forestPlot[#, Small]]) &amp;amp;@
+		NestList[forestFireStep, forest, 5]] // Rasterize&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/output-22.png&quot; alt=&quot;Output&quot; width=&quot;401&quot; height=&quot;214&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-22-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-22-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-22-md.png 768w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/output-22.png 802w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/div&gt;
 &lt;p&gt;See some one dimensional trajectories in the animation below, or head to &lt;a href=&quot;https://community.wolfram.com/t/a-forest-fire-model-in-1-2-and-3-dimensions/23364&quot;&gt;the original post&lt;/a&gt; to see an interactive example:&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-07-26-at-12.07.29.png&quot; alt=&quot;Screenshot 2024 07 26 at 12.07.29&quot; width=&quot;609&quot; height=&quot;208&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-12.07.29-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-12.07.29-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-12.07.29-md.png 768w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-07-26-at-12.07.29.png 1152w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/ForestFireAnim4-2.gif&quot; alt=&quot;ForestFireAnim4 2&quot; width=&quot;434&quot; height=&quot;499&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;p class=&quot;codetext&quot;&gt;One-dimensional forest fire model trajectories explorer:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;Manipulate[SeedRandom[0];
+	Map[First,
+		NestList[
+			forestFireStep[#, &quot;MaxNewFires&quot; -&amp;gt; MaxNewFires,
+				&quot;NewFireProb&quot; -&amp;gt; NewFireProb, &quot;MaxNewTrees&quot; -&amp;gt; MaxNewTrees,
+				&quot;NewTreeProb&quot; -&amp;gt; NewTreeProb] &amp;amp;, forest, Steps]] //&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:8ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;
+		ArrayPlot[…]&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed is-block&quot; style=&quot;display:none;&quot;&gt;ArrayPlot[
+	#,
+	ColorRules -&amp;gt; {
+		0 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[
+			0.37297627222095064`,
+			0.6679636835278858,
+			0.9989725591922891]&quot; style=&quot;background-color: rgba(95, 170, 255, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[
+			0.37297627222095064`,
+			0.6679636835278858,
+			0.9989725591922891]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+		1 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.6, 0.2]&quot; style=&quot;background-color: rgba(51, 153, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.6, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+		2 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.2, 0.2]&quot; style=&quot;background-color: rgba(51, 51, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.2, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+		3 -&amp;gt; &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[
+			0.9904478522926681,
+			0.5022507057297627,
+			0.03288319218738079]&quot; style=&quot;background-color: rgba(253, 128, 8, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[
+			0.9904478522926681,
+			0.5022507057297627,
+			0.03288319218738079]&lt;/span&gt;&lt;/span&gt;}]&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;ArrayPlot[
+	#,
+	ColorRules -&amp;gt; {
+		0 -&amp;gt; RGBColor[
+			0.37297627222095064`,
+			0.6679636835278858,
+			0.9989725591922891],
+		1 -&amp;gt; RGBColor[0.2, 0.6, 0.2],
+		2 -&amp;gt; RGBColor[0.2, 0.2, 0.2],
+		3 -&amp;gt; RGBColor[
+			0.9904478522926681,
+			0.5022507057297627,
+			0.03288319218738079]}]&lt;/span&gt;&lt;/span&gt;&amp;amp;,
+	{forest, {{ReplacePart[Table[1, 101], 51 -&amp;gt; 3]} -&amp;gt;
+			&quot;All trees&quot;, {ReplacePart[
+			Table[1, 101], {51 -&amp;gt; 3, 20 -&amp;gt; 0, -20 -&amp;gt; 0}]} -&amp;gt;
+			&quot;Partitioned landscape&quot;}},
+	{{MaxNewFires, ∞}, 0, 101, 1}, {{NewFireProb, 1/1000}, 0,
+		1},
+	{{MaxNewTrees, ∞}, 0, 101, 1}, {{NewTreeProb, 1/10}, 0, 1},
+	{{Steps, 100}, 0, 200, 1}, SaveDefinitions -&amp;gt; True]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/ForestFireAnim4-2.gif&quot; alt=&quot;Output&quot; width=&quot;434&quot; height=&quot;499&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/div&gt;
 &lt;/details&gt;
 &lt;details class=&quot;post__fold post__fold--3&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h3&gt;Forest Fires in 3D&lt;/h3&gt;&lt;/summary&gt;
 &lt;p&gt;In three dimensions, we can also define forested landscapes with more complicated topographies, for example, by layering different cell types.&lt;/p&gt;
 &lt;p&gt;The following example is of a forested layer on top of a layer of soil. Both layers vary in thickness (check out &lt;a href=&quot;https://community.wolfram.com/t/a-forest-fire-model-in-1-2-and-3-dimensions/23364&quot;&gt;the original post&lt;/a&gt; for the interactive version).&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;Three-dimensional forest fire model trajectories through a dense hilly forest.&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-07-26-at-13.16.57.png&quot; alt=&quot;Screenshot 2024 07 26 at 13.16.57&quot; width=&quot;1378&quot; height=&quot;616&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-13.16.57-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-13.16.57-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-13.16.57-md.png 768w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-13.16.57-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;Depending on the forest initial configuration, it can be difficult to visualise all cell states at once. This is the case for forest fire trajectories through dense volumes of trees, for example:&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;Three-dimensional forest fire model trajectories through a cubic forest:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/Screenshot-2024-07-26-at-13.17.50.png&quot; alt=&quot;Screenshot 2024 07 26 at 13.17.50&quot; width=&quot;1378&quot; height=&quot;852&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-13.17.50-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-13.17.50-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-13.17.50-md.png 768w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/Screenshot-2024-07-26-at-13.17.50-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;p class=&quot;codetext&quot;&gt;Three-dimensional forest fire model trajectories through a dense hilly forest.&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;Manipulate[SeedRandom[0];
+	With[{forest =
+			Transpose[
+			Transpose /@
+				ReplacePart[
+				PadLeft[Map[
+					Join[Table[1, RandomInteger[{1, 3}]], Table[0, #1]] &amp;amp;,
+					Ceiling[With[{n = 6},
+						3 + Table[Sin[x] + Sin[y], {x, 61}, {y, 61}]]], {2}],
+					Automatic, 4], {32, 32, 4} -&amp;gt; 3]],
+		forestPlot3D =&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:4ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;ArrayPlot3D[…]&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed is-block&quot; style=&quot;display:none;&quot;&gt;ArrayPlot3D[
+	#,
+	Sequence[
+		ColorRules -&amp;gt; {
+			0 -&amp;gt; If[Soil, &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.6, 0.4, 0.2]&quot; style=&quot;background-color: rgba(153, 102, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.6, 0.4, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt; Transparent],
+			1 -&amp;gt; If[Trees, &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.6, 0.2]&quot; style=&quot;background-color: rgba(51, 153, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.6, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt; Transparent],
+			2 -&amp;gt; If[Wasteland, &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.2, 0.2]&quot; style=&quot;background-color: rgba(51, 51, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.2, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt; Transparent],
+			3 -&amp;gt; If[
+				Fire,
+				&lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.9904478522926681, 0.5022507057297627, 0.03288319218738079]&quot; style=&quot;background-color: rgba(253, 128, 8, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.9904478522926681, 0.5022507057297627, 0.03288319218738079]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+				Transparent],
+			4 -&amp;gt; Transparent},
+		ViewPoint -&amp;gt; {1.3, -2.4, 2.},
+		ImageSize -&amp;gt; Medium,
+		OpacityFunction -&amp;gt; None,
+		Lighting -&amp;gt; &quot;Neutral&quot;]]&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;ArrayPlot3D[
+	#,
+	Sequence[
+		ColorRules -&amp;gt; {
+			0 -&amp;gt; If[Soil, RGBColor[0.6, 0.4, 0.2], Transparent],
+			1 -&amp;gt; If[Trees, RGBColor[0.2, 0.6, 0.2], Transparent],
+			2 -&amp;gt; If[Wasteland, RGBColor[0.2, 0.2, 0.2], Transparent],
+			3 -&amp;gt; If[
+				Fire,
+				RGBColor[0.9904478522926681, 0.5022507057297627, 0.03288319218738079],
+				Transparent],
+			4 -&amp;gt; Transparent},
+		ViewPoint -&amp;gt; {1.3, -2.4, 2.},
+		ImageSize -&amp;gt; Medium,
+		OpacityFunction -&amp;gt; None,
+		Lighting -&amp;gt; &quot;Neutral&quot;]]&lt;/span&gt;&lt;/span&gt;&amp;amp;},
+		forestPlot3D@Nest[forestFireStep[#,
+			&quot;MaxNewFires&quot; -&amp;gt; MaxNewFires, &quot;NewFireProb&quot; -&amp;gt; NewFireProb,
+			&quot;MaxNewTrees&quot; -&amp;gt; MaxNewTrees, &quot;NewTreeProb&quot; -&amp;gt; NewTreeProb] &amp;amp;,
+			forest, Step]],
+	Row[{
+		Control[{Fire, {True, False}}], Spacer[5],
+		Control[{Trees, {True, False}}], Spacer[5],
+		Control[{Wasteland, {True, False}}], Spacer[5],
+		Control[{Soil, {True, False}}]}],
+	Delimiter,
+	{{MaxNewFires, ∞}, 0, 29768, 1}, {{NewFireProb, 1/25000},
+		0, 1},
+	{{MaxNewTrees, ∞}, 0, 29768, 1}, {{NewTreeProb, 1/25}, 0,
+		1},
+	Delimiter,
+	{{Step, 30}, 0, 100, 1}, ControlPlacement -&amp;gt; Left,
+	ContinuousAction -&amp;gt; False, SaveDefinitions -&amp;gt; True]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/output-26.png&quot; alt=&quot;Output&quot; width=&quot;687&quot; height=&quot;303&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-26-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-26-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-26-md.png 768w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-26-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;Depending on the forest’s initial configuration, it can be difficult to visualise all cell states at once. This is the case for forest fire trajectories through dense volumes of trees, for example:&lt;/p&gt;
+&lt;p class=&quot;codetext&quot;&gt;Three-dimensional forest fire model trajectories through a cubic forest:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;Manipulate[SeedRandom[0];
+	With[{forest = CenterArray[3, {21, 21, 21}, 1],
+		forestPlot3D =&lt;span class=&quot;wl-assoc-container&quot; style=&quot;--lead:4ch&quot;&gt;&lt;span class=&quot;wl-assoc-pill&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-expanded=&quot;false&quot; title=&quot;Iconized in the notebook. Click to show or hide.&quot;&gt;&lt;span class=&quot;wl-assoc-label&quot;&gt;ArrayPlot3D[…]&lt;/span&gt;&lt;span class=&quot;wl-assoc-toggle&quot;&gt;+&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;wl-assoc-content wl-assoc-collapsed is-block&quot; style=&quot;display:none;&quot;&gt;ArrayPlot3D[
+	#,
+	ColorRules -&amp;gt; {
+		1 -&amp;gt; If[Trees, &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.6, 0.2]&quot; style=&quot;background-color: rgba(51, 153, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.6, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt; Transparent],
+		2 -&amp;gt; If[Wasteland, &lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.2, 0.2, 0.2]&quot; style=&quot;background-color: rgba(51, 51, 51, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.2, 0.2, 0.2]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt; Transparent],
+		3 -&amp;gt; If[
+			Fire,
+			&lt;span class=&quot;wl-keep&quot;&gt;&lt;span class=&quot;wl-color-container&quot;&gt;&lt;span class=&quot;wl-color-swatch&quot; title=&quot;Click to copy code: RGBColor[0.9904478522926681, 0.5022507057297627, 0.03288319218738079]&quot; style=&quot;background-color: rgba(253, 128, 8, 1)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wl-color-text&quot; style=&quot;display: none !important;&quot;&gt;RGBColor[0.9904478522926681, 0.5022507057297627, 0.03288319218738079]&lt;/span&gt;&lt;/span&gt;,&lt;/span&gt;
+			Transparent]},
+	Mesh -&amp;gt; False,
+	PerformanceGoal -&amp;gt; &quot;Quality&quot;]&lt;/span&gt;&lt;span class=&quot;wl-assoc-text&quot; style=&quot;display: none !important;&quot;&gt;ArrayPlot3D[
+	#,
+	ColorRules -&amp;gt; {
+		1 -&amp;gt; If[Trees, RGBColor[0.2, 0.6, 0.2], Transparent],
+		2 -&amp;gt; If[Wasteland, RGBColor[0.2, 0.2, 0.2], Transparent],
+		3 -&amp;gt; If[
+			Fire,
+			RGBColor[0.9904478522926681, 0.5022507057297627, 0.03288319218738079],
+			Transparent]},
+	Mesh -&amp;gt; False,
+	PerformanceGoal -&amp;gt; &quot;Quality&quot;]&lt;/span&gt;&lt;/span&gt;&amp;amp;},
+		forestPlot3D@Nest[forestFireStep[#,
+			&quot;MaxNewFires&quot; -&amp;gt; MaxNewFires, &quot;NewFireProb&quot; -&amp;gt; NewFireProb,
+			&quot;MaxNewTrees&quot; -&amp;gt; MaxNewTrees, &quot;NewTreeProb&quot; -&amp;gt; NewTreeProb] &amp;amp;,
+			forest, Step]],
+
+	Row[{Control[{Fire, {True, False}}], Spacer[5],
+		Control[{Trees, {True, False}}], Spacer[5],
+		Control[{{Wasteland, False}, {True, False}}]}],
+	Delimiter,
+	{{MaxNewFires, ∞}, 0, 21^3, 1}, {{NewFireProb, 1/25000},
+		0, 1},
+	{{MaxNewTrees, ∞}, 0, 21^3, 1}, {{NewTreeProb, 1/25}, 0, 1},
+	Delimiter,
+	{{Step, 100}, 0, 400, 1}, ControlPlacement -&amp;gt; Left,
+	ContinuousAction -&amp;gt; False, SaveDefinitions -&amp;gt; True]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/output-28.png&quot; alt=&quot;Output&quot; width=&quot;687&quot; height=&quot;451&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-28-xs.png 300w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-28-sm.png 480w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-28-md.png 768w, https://phileasdg.github.io/media/posts/a-forest-fire-model-in-1-2-and-3-dimensions/responsive/output-28-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/div&gt;
 &lt;/details&gt;
 &lt;details class=&quot;post__fold post__fold--3&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h3&gt;Closing Note&lt;/h3&gt;&lt;/summary&gt;
 &lt;p&gt;I hope you found these examples interesting and entertaining! The implementation discussed in this short text should in principle work for higher than 3-dimensional arrays but I have not tested it for such cases. If you do, please make sure to share your results in the comment section under this post. In fact, please feel free to share any interesting behaviours you find or modifications you make in the comments! I look forward to hearing your ideas and suggestions!&lt;/p&gt;

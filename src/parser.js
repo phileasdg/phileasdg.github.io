@@ -215,9 +215,12 @@ export function parseAlignments(separatorRow) {
   });
 }
 
+// Underscores and asterisks written inside <code> tags are code, not emphasis
+const keepCodeLiteral = (text) => text.replace(/(<code>)([^<]*)(<\/code>)/g, (m, a, code, b) => a + code.replace(/_/g, '&#95;').replace(/\*/g, '&#42;') + b);
+
 // Helper to parse inline markdown elements
 export function parseInlineMarkdown(text) {
-  let processed = text;
+  let processed = keepCodeLiteral(text);
 
   // 1. Links
   processed = processed.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
@@ -508,6 +511,8 @@ export function parseMarkdown(md, { foldSections = false } = {}) {
     processedLine = processedLine.replace(/\$([^\$\n]+?)\$/g, (match, formula) => {
       return `<span class="katex-inline">${formula.replace(/&lt;/g, '<').replace(/&gt;/g, '>')}</span>`;
     });
+
+    processedLine = keepCodeLiteral(processedLine);
 
     // 2. Temporarily extract inline code to prevent formatting inside backticks
     const codeBlocks = [];

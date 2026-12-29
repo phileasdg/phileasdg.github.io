@@ -151,7 +151,7 @@ for(x_0 in x_0s){
   scale_colour_gradientn(colours = rainbow(10)) + # + theme(legend.position = "none")
   theme_tufte()</code></pre>
 <figure class="post__image post__image--center"><img src="../../media/posts/logistic-model-bifurcation-regressions/figure4.png" alt="figure4" width="1344" height="960" srcset="../../media/posts/logistic-model-bifurcation-regressions/responsive/figure4-xs.png 300w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure4-sm.png 480w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure4-md.png 768w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure4-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<p>The scatter plot gives us limited insight because values are stacked upon one another. But we can plot the <code>x_0</code> axis in the third dimension, as a 3d point cloud, as below:</p>
+<p>The scatter plot gives us limited insight because values are stacked upon one another. But we can plot the <code>x&#95;0</code> axis in the third dimension, as a 3d point cloud, as below:</p>
 <pre><code class="language-r" data-raw-code="data %>% unnest(everything()) %>% plot_ly(data=., 
                                           x = ~r, 
                                           y = ~x_0, 
@@ -180,7 +180,7 @@ for(x_0 in x_0s){
                     zaxis = list(title = "final state"), 
                     camera = list(eye = list(x = -1.25, y = 1.25, z = 1.25))))</code></pre>
 <figure class="post__image post__image--center"><img src="../../media/posts/logistic-model-bifurcation-regressions/figure5.png" alt="figure5" width="1404" height="890" srcset="../../media/posts/logistic-model-bifurcation-regressions/responsive/figure5-xs.png 300w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure5-sm.png 480w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure5-md.png 768w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure5-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<p>Note that the structure produced by the point cloud in the plot above has symmetry along the <code>x_0</code> axis. This tells us that for any r value and iteration step, a function cannot approach the orbit values for an initial condition between 0 and 1, as there will be two initial conditions for which the orbits are identical.</p>
+<p>Note that the structure produced by the point cloud in the plot above has symmetry along the <code>x&#95;0</code> axis. This tells us that for any r value and iteration step, a function cannot approach the orbit values for an initial condition between 0 and 1, as there will be two initial conditions for which the orbits are identical.</p>
 <p>However, all hope is not lost! The good news is that we can make a cheaper model that will work just as well! All we need to do is to cut the data set in half so as to contain only <code>x_0</code> values above or below <code>0.5</code> to obtain non-mirrored data for which the orbit coordinates for an iteration step and r value can be approached by a deterministic function.</p>
 <p>While we’re at it, let’s also visualise how the orbits gravitate towards a shape constituted of final states as the logistic equation is iterated:</p>
 <pre><code class="language-r" data-raw-code="data %>% unnest(everything()) %>% plot_ly(data=., 
@@ -209,7 +209,7 @@ for(x_0 in x_0s){
                     zaxis = list(title = "orbit values"), 
                     camera = list(eye = list(x = -1.25, y = 1.25, z = 1.25))))</code></pre>
 <figure class="post__image post__image--center"><img src="../../media/posts/logistic-model-bifurcation-regressions/figure6.png" alt="figure6" width="1324" height="886" srcset="../../media/posts/logistic-model-bifurcation-regressions/responsive/figure6-xs.png 300w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure6-sm.png 480w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure6-md.png 768w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure6-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<p>And let’s observe how the initial condition <code>x_0</code> affects the orbit values at different iterations:</p>
+<p>And let’s observe how the initial condition <code>x&#95;0</code> affects the orbit values at different iterations:</p>
 <pre><code class="language-r" data-raw-code="data %>% unnest(everything()) %>% plot_ly(data=., 
                                           x = ~x_0, 
                                           y = ~iter_num, 
@@ -236,7 +236,7 @@ for(x_0 in x_0s){
                     zaxis = list(title = "orbit values"), 
                     camera = list(eye = list(x = 1.25, y = -1.25, z = 1.25))))</code></pre>
 <figure class="post__image post__image--center"><img src="../../media/posts/logistic-model-bifurcation-regressions/figure7.png" alt="figure7" width="1232" height="902" srcset="../../media/posts/logistic-model-bifurcation-regressions/responsive/figure7-xs.png 300w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure7-sm.png 480w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure7-md.png 768w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure7-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<p>Let’s take slices of <code>x_0</code> by final state at different iteration numbers values and have a look at the shapes they form. But first, let’s generate higher resolution data to get nicer, more detailed plots.</p>
+<p>Let’s take slices of <code>x&#95;0</code> by final state at different iteration numbers values and have a look at the shapes they form. But first, let’s generate higher resolution data to get nicer, more detailed plots.</p>
 <pre><code class="language-r" data-raw-code="resolution <- 200 # resolution, in number of units per dimension
 x <- seq(0, 4, length=resolution) # r scale
 min_iter <- 0; max_iter <- 100
@@ -305,7 +305,7 @@ for(x_0 in x_0s){
        y="orbit values") +
   theme_tufte()</code></pre>
 <figure class="post__image post__image--center"><img src="../../media/posts/logistic-model-bifurcation-regressions/figure12.png" alt="figure12" width="1344" height="960" srcset="../../media/posts/logistic-model-bifurcation-regressions/responsive/figure12-xs.png 300w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure12-sm.png 480w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure12-md.png 768w, ../../media/posts/logistic-model-bifurcation-regressions/responsive/figure12-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<p>Optionally, we couls save an image sequence for <code>iter_num</code> values</p>
+<p>Optionally, we couls save an image sequence for <code>iter&#95;num</code> values</p>
 <pre><code class="language-r" data-raw-code="# iter_num <- min_iter:max_iter
 # for(i in iter_num){ # add in [1:10] when done with animation
 #   plot <- data %>% unnest(everything()) %>% filter(iter_num==i) %>%
@@ -378,7 +378,7 @@ for(x_0 in x_0s){
 </details>
 <details class="post__fold post__fold--2" open><summary><span class="fold-handle" title="Open or close this section"></span><h2>Model-planning considerations</h2></summary>
 <p>Now that we have a solid understanding of the shape of our data set, we can design a modelling approach.</p>
-<p>The goal is to predict the initial condition <span class="katex-inline">x<em>0</span> used to produce a bifurcation diagram. In other words, we are going to construct a model using <code>final</em>state</code> orbit values + <code>r</code> + <code>iter<em>num</code> to predict <code>x</em>0</code>.</p>
+<p>The goal is to predict the initial condition <span class="katex-inline">x_0</span> used to produce a bifurcation diagram. In other words, we are going to construct a model using <code>final&#95;state</code> orbit values + <code>r</code> + <code>iter&#95;num</code> to predict <code>x&#95;0</code>.</p>
 <p>I hypothesise that it will be easier to produce models with high predictive power and reliability for early iterations, and for <code>r</code> values under 3, but that predictive power will tend to be harder to maintain for later iterations, or most values or <code>r</code> above 3.</p>
 <p>We can confirm this hypothesis quite easily: Firstly, simply compare the orbit values for an initial condition at earlier iterations to those at later iterations. You will see that the earlier iterations result in distinct plots which overlap little and appear to be approachable by the curves of a function. Conversely, later iterations, such as those 55 and above plotted below appear less describable by curves due to their chaotic behaviour, and overlap exactly in the non-chaotic regions of the plot.</p>
 <pre><code class="language-r" data-raw-code="data %>% unnest(everything()) %>% 
