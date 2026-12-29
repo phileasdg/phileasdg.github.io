@@ -1,0 +1,1 @@
+Column[{IgM[0] == 100, Antigen[0] == 0, (IgM · Antigen)[0] == 0, IgG[0] == 0, (IgG · Antigen)[0] == 0, SelfAntigen[0] == 1.*^6, (IgM · SelfAntigen)[0] == 0, (IgG · SelfAntigen)[0] == 0, mRNA[0] == 1000000}]

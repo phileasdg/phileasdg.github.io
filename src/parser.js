@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { getResponsiveSrcsetAndSizes } from './images.js';
 import { formatWolframBlock, indentWolfram } from './wl-format.js';
+import { typeset } from './wl-typeset.js';
 
 // Entities show as they do in a notebook, in code and in output alike: common name, then type.
 // data/entity-names.json holds what Wolfram calls each one; anything missing is worked out from the expression.
@@ -33,6 +34,13 @@ function processWolframCode(rawCode) {
       // A list shows as {\u2026} in a notebook, anything else as Head[\u2026]
       html: `<span class="wl-assoc-container" style="--lead:${lead}ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">${label === 'String' ? '"\u2026"' : label === 'List' ? '{\u2026}' : `${safe(label)}[\u2026]`}</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed${content.includes('\n') ? ' is-block' : ''}" style="display:none;">${processWolframCode(content)}</span><span class="wl-assoc-text" style="display: none !important;">${safe(content)}</span></span>`
     });
+    return id;
+  });
+
+  // 0.5 Subscripts, primes and reaction arrows, as the notebook draws them
+  code = typeset(code, (html) => {
+    const id = `__WIDGET_FORM_${widgets.length}__`;
+    widgets.push({ id, html });
     return id;
   });
 

@@ -1009,3 +1009,10 @@ pre code, pre code[class*="language-"], .post pre code[class*="language-"], .wl-
 .content__entry :not(pre) > code[role="button"] { cursor: pointer; }
 .content__entry :not(pre) > code[role="button"]:hover { border-color: #b9c2cc; }
 .content__entry :not(pre) > code.is-copied { border-color: #007aa5; background: #e3f2f7 !important; }
+
+/* a labelled reaction arrow inside code, with its rates above and below */
+.wl-arrow { display: inline-grid; grid-template-rows: .8em 1em .8em; justify-items: center; align-items: center; vertical-align: middle; line-height: 1; min-width: 2.4ch; }
+.wl-arrow > span:nth-child(1), .wl-arrow > span:nth-child(3) { font-size: .75em; }
+.wl-arrow > span:nth-child(2) { font-size: 1.3em; }
+pre code sub, pre code sup { font-size: .72em; line-height: 0; }
+pre code sub .token, pre code sup .token, pre code .wl-arrow .token { color: inherit !important; }

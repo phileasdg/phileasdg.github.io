@@ -34,7 +34,7 @@ export function indentWolfram(code) {
     const text = line.trim();
     let level = new Set(stack).size;
     // a line carried on from an operator goes one level further in
-    if (/(\/\/|:=|->|:>|=|&&|\|\||\+|\*|@|<>|\/\.|\/;)$/.test(previous) && !/[[({]$/.test(previous)) level++;
+    if (/(\/\/|:=|->|:>|=|&&|\|\||\+|-|\*|@|<>|\/\.|\/;)$/.test(previous) && !/[[({]$/.test(previous)) level++;
     else if (/^(\/\/|\/\.|\/;|&&|\|\|)/.test(text)) level++;
     out.push(inString ? line : text && '\t'.repeat(level) + text);
     let bare = '';

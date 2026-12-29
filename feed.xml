@@ -256,7 +256,7 @@
 	ruleRegionMask =
 		Clip[Dilation[CrossMatrix[50], 10] +
 			ArrayPad[ConstantArray[1, {41, 41}], 30]] -
-	ArrayPad[ConstantArray[1, {31, 31}], 35] +
+		ArrayPad[ConstantArray[1, {31, 31}], 35] +
 		ArrayPad[ConstantArray[1, {21, 21}], 40]},
 	ListAnimate[
 		Map[ArrayPlot[# + ruleRegionMask,
@@ -295,7 +295,7 @@
 	ruleRegionMask =
 		Clip[Dilation[CrossMatrix[50], 10] +
 			ArrayPad[ConstantArray[1, {41, 41}], 30]] -
-	ArrayPad[ConstantArray[1, {31, 31}], 35] +
+		ArrayPad[ConstantArray[1, {31, 31}], 35] +
 		ArrayPad[ConstantArray[1, {21, 21}], 40];
 	init = ReplacePart[
 		ArrayPad[
@@ -338,7 +338,7 @@
 	ruleRegionMask =
 		Clip[Dilation[CrossMatrix[50], 10] +
 			ArrayPad[ConstantArray[1, {41, 41}], 30]] -
-	ArrayPad[ConstantArray[1, {31, 31}], 35] +
+		ArrayPad[ConstantArray[1, {31, 31}], 35] +
 		ArrayPad[ConstantArray[1, {21, 21}], 40];
 	init = ReplacePart[
 		ArrayPad[
@@ -464,7 +464,7 @@ maze = With[{dims = {10, 10}, s = 40},
 									RandomReal[10, (2 Times @@ dims) - Total[dims]]]],
 							{BaseStyle -&amp;gt; {Directive[Black, EdgeForm[], Opacity[1]]},
 								VertexShapeFunction -&amp;gt; (Rectangle[#1 + First[dims]/s, #1 -
-									Last[dims]/s] &amp;amp;),
+										Last[dims]/s] &amp;amp;),
 								EdgeShapeFunction -&amp;gt; (Rectangle[#1[[1]] +
 										First[dims]/s, #1[[2]] - Last[dims]/s] &amp;amp;)},
 							ImageSize -&amp;gt; Medium, PlotRangePadding -&amp;gt; None],
@@ -13033,57 +13033,275 @@ With[{
     <category term="Wolfram Language"/>
     <category term="Work at Wolfram"/>
     <summary>Note: This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live demonstrations or to download this text and source code as a…</summary>
-    <content type="html">&lt;p&gt;&lt;strong&gt;Note: &lt;/strong&gt;This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live demonstrations or to download this text and source code as a Wolfram Notebook, please visit the original post &lt;a href=&quot;https://community.wolfram.com/groups/-/m/t/3055726&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;
+    <content type="html">&lt;p&gt;&lt;strong&gt;Note:&lt;/strong&gt; This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live demonstrations or to download this text and source code as a Wolfram Notebook, please visit the original post &lt;a href=&quot;https://community.wolfram.com/groups/-/m/t/3055726&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Source article:&lt;/strong&gt; Zhaobin Xu, Jian Song, Hongmei Zhang, Zhenlin Wei, Dongqing Wei, Jacques Demongeot, A Mathematical Model Simulating the Adaptive Immune Response in Various Vaccines and Vaccination Strategies, medRxiv 2023.10.05.23296578. DOI: &lt;a href=&quot;https://doi.org/10.1101/2023.10.05.23296578&quot;&gt;https://doi.org/10.1101/2023.10.05.23296578&lt;/a&gt;&lt;/p&gt;
-&lt;details class=&quot;post__fold post__fold--2&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h2&gt;Introduction:&lt;/h2&gt;&lt;/summary&gt;
-&lt;p&gt;The accomplishments of vaccination are numerous, leading to significant advances in human health. Yet new infectious diseases and evolving pathogens constantly challenge our understanding of vaccine efficacy and immunity. Mathematical modelling is a crucial lens through which we can reach a more comprehensive understanding of these complexities. By simulating the biological responses to vaccines, models can provide critical insights into disease progression, vaccine performance, and optimal strategies for developing vaccines.&lt;/p&gt;
-&lt;div class=&quot;_3Dqn7hOe5vVS6Nh0S54gcV&quot;&gt;
-&lt;div class=&quot;native-layout native-layout-simple&quot;&gt;In this short text, we’ll explore an approach to constructing one such model in the Wolfram Language. We will reproduce a compartmental dynamical model of adaptive immune responses to vaccine treatments described in a recent preprint from medRxiv.org: A Mathematical Model Simulating the Adaptive Immune Response in Various Vaccines and Vaccination Strategies &lt;a class=&quot;GsEf0r4HiEK6fH_vutb_b EEKKPz0N2Ww3GdmB51Zgq&quot; href=&quot;https://www.medrxiv.org/content/10.1101/2023.10.05.23296578v1&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;(Xu et al. 2023)&lt;/a&gt;. Compartmental models are a class of mathematical models which divide variables of interest into sections or “compartments”. Each compartment represents a specific state within the system being studied. The models track how entities, like cells or molecules, interact within and between these compartments over time.
-&lt;div class=&quot;_3Dqn7hOe5vVS6Nh0S54gcV&quot;&gt;
-&lt;div class=&quot;native-layout native-layout-simple&quot;&gt;The stated goal of the paper is to construct a novel mathematical model to quantitatively research the activation of adaptive immune responses by vaccines. This model is used to simulate and compare the dynamics of antibody levels after administering different types of vaccines (inactivated, attenuated live virus, mRNA), thereby contributing to a better understanding of the mechanisms of various vaccines and vaccination strategies. Through the model, the authors aim to suggest strategies for vaccine design, while providing a comprehensive portrait of the inducible interactions between antibodies and antigens in the immune process.
+&lt;details class=&quot;post__fold post__fold--2&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h2&gt;Introduction&lt;/h2&gt;&lt;/summary&gt;
+&lt;p&gt;The accomplishments of vaccination are undeniable, leading to significant advances in human health. Yet, new infectious diseases and evolving pathogens constantly challenge our understanding of vaccine efficacy and immunity. Mathematical modelling is a crucial lens through which we can reach a more comprehensive understanding of these complexities. By simulating the biological responses to vaccines, models can provide critical insights into disease progression, vaccine performance, and optimal strategies for developing vaccines.&lt;/p&gt;
+&lt;p&gt;In this short text, we’ll explore an approach to constructing one such model in the Wolfram Language. We will reproduce a compartmental dynamical model of adaptive immune responses to vaccine treatments described in a recent preprint from medRxiv.org: A Mathematical Model Simulating the Adaptive Immune Response in Various Vaccines and Vaccination Strategies &lt;a href=&quot;https://www.medrxiv.org/content/10.1101/2023.10.05.23296578v1&quot;&gt;Xu et al. 2023&lt;/a&gt;. Compartmental models are a class of mathematical models which divide variables of interest into sections or “compartments”. Each compartment represents a specific state within the system being studied. The models track how entities, like cells or molecules, interact within and between these compartments over time.&lt;/p&gt;
+&lt;p&gt;The stated goal of the paper is to construct a novel mathematical model to quantitatively research the activation of adaptive immune responses by vaccines. This model is used to simulate and compare the dynamics of antibody levels after administering different types of vaccines (inactivated, attenuated live virus, mRNA), thereby contributing to a better understanding of the mechanisms of various vaccines and vaccination strategies. Through the model, the authors aim to suggest strategies for vaccine design, while providing a comprehensive portrait of the inducible interactions between antibodies and antigens in the immune process.&lt;/p&gt;
 &lt;/details&gt;
 &lt;details class=&quot;post__fold post__fold--2&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h2&gt;Setup&lt;/h2&gt;&lt;/summary&gt;
 &lt;details class=&quot;post__fold post__fold--3&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h3&gt;Dependencies&lt;/h3&gt;&lt;/summary&gt;
-&lt;p&gt;We will make use of the &lt;a href=&quot;https://resources.wolframcloud.com/PacletRepository/resources/RobertNachbar/CompartmentalModeling/&quot;&gt;CompartmentalModelling&lt;/a&gt; paclet. You can install and load the paclet like so:&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-09.49.26.png&quot; alt=&quot;Screenshot 2024 05 02 at 09.49.26&quot; width=&quot;560&quot; height=&quot;178&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-09.49.26-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-09.49.26-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-09.49.26-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-09.49.26-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;p&gt;We will make use of the &lt;a href=&quot;https://resources.wolframcloud.com/PacletRepository/resources/RobertNachbar/CompartmentalModeling/&quot;&gt;CompartmentalModeling&lt;/a&gt; paclet. You can install and load the paclet like so:&lt;/p&gt;
+&lt;div class=&quot;wl-cell is-init&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;PacletInstall[&quot;RobertNachbar/CompartmentalModeling&quot;]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/output-02.png&quot; alt=&quot;The installed paclet&quot; width=&quot;402&quot; height=&quot;42&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-02-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-02-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-02-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/output-02.png 803w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;wl-cell is-init&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;Needs[&quot;RobertNachbar`CompartmentalModeling`&quot;];&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
 &lt;p&gt;You can find documentation for this paclet by following &lt;a href=&quot;https://resources.wolframcloud.com/PacletRepository/resources/RobertNachbar/CompartmentalModeling/&quot;&gt;this link&lt;/a&gt;.&lt;/p&gt;
 &lt;/details&gt;
-&lt;details class=&quot;post__fold post__fold--3&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h3&gt;Paper Tables&lt;/h3&gt;&lt;/summary&gt;
-&lt;p&gt;You can find the definitions for the tables of reactions, reaction variables, and reaction parameters in the original version of this post on &lt;a href=&quot;https://community.wolfram.com/groups/-/m/t/3055726&quot;&gt;Wolfram Community&lt;/a&gt;.&lt;/p&gt;
+&lt;details class=&quot;post__fold post__fold--3&quot;&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h3&gt;Paper Tables&lt;/h3&gt;&lt;/summary&gt;
+&lt;div class=&quot;wl-cell is-init&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;reactions =
+	AssociationThread[{&quot;Index&quot;, &quot;Reaction&quot;}, Transpose[#1]] &amp;amp;@(
+	Thread[{Range[Length[#]], #}] &amp;amp;@{
+		IgM + Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;1&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;⇌&lt;/span&gt;&lt;span&gt;k&lt;sub&gt;−1&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt; IgM·Antigen,
+		IgM·Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;2&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment, (*Removed by immune system*)
+		IgM·Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;3&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; IgM,
+		IgM &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;4&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; IgG,
+		IgM + SelfAntigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;5&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;⇌&lt;/span&gt;&lt;span&gt;k&lt;sub&gt;−5&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt; IgM·SelfAntigen,
+		IgM·SelfAntigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;6&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment, (*Removed by immune system*)
+		IgM·SelfAntigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;7&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; IgM,
+		IgG + Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;8&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;⇌&lt;/span&gt;&lt;span&gt;k&lt;sub&gt;−8&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt; IgG·Antigen,
+		IgG·Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;9&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment, (*Removed by immune system*)
+		IgG·Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;10&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; IgG,
+		IgG + SelfAntigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;11&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;⇌&lt;/span&gt;&lt;span&gt;k&lt;sub&gt;−11&lt;/sub&gt;&lt;/span&gt;&lt;/span&gt; IgG·SelfAntigen,
+		IgG·SelfAntigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;12&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment, (*Removed by immune system*)
+		IgG·SelfAntigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;13&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; IgG,
+		Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;14&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; Antigen,
+		IgM &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;15&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment, (*Degradation*)
+		IgG &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;16&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment, (*Degradation*)
+		Antigen &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;17&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment, (*Degradation*)
+		mRNA &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;18&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; Antigen,
+		mRNA &lt;span class=&quot;wl-arrow&quot;&gt;&lt;span&gt;k&lt;sub&gt;19&lt;/sub&gt;&lt;/span&gt;&lt;span&gt;→&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; NullCompartment
+		});&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;div class=&quot;wl-cell is-init&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;modelParams = With[{
+	names = {
+		k&lt;sub&gt;1&lt;/sub&gt;, k&lt;sub&gt;−1&lt;/sub&gt;, k&lt;sub&gt;2&lt;/sub&gt;, k&lt;sub&gt;3&lt;/sub&gt;, k&lt;sub&gt;4&lt;/sub&gt;, k&lt;sub&gt;5&lt;/sub&gt;,
+		k&lt;sub&gt;−5&lt;/sub&gt;, k&lt;sub&gt;6&lt;/sub&gt;, k&lt;sub&gt;7&lt;/sub&gt;, k&lt;sub&gt;8&lt;/sub&gt;, k&lt;sub&gt;−8&lt;/sub&gt;, k&lt;sub&gt;9&lt;/sub&gt;,
+		k&lt;sub&gt;10&lt;/sub&gt;, k&lt;sub&gt;11&lt;/sub&gt;, k&lt;sub&gt;−11&lt;/sub&gt;, k&lt;sub&gt;12&lt;/sub&gt;, k&lt;sub&gt;13&lt;/sub&gt;, k&lt;sub&gt;14&lt;/sub&gt;,
+		k&lt;sub&gt;15&lt;/sub&gt;, k&lt;sub&gt;16&lt;/sub&gt;, k&lt;sub&gt;17&lt;/sub&gt;, k&lt;sub&gt;18&lt;/sub&gt;, k&lt;sub&gt;19&lt;/sub&gt;},
+	desc = {
+		&quot;IgM-antigen binding constant&quot;,
+		&quot;Dissociation constant of IgM-antigen complex&quot;,
+		&quot;Clearing rate of IgM-antigen complex&quot;,
+		&quot;Activation constant of IgM-antigen complex on IgM regeneration&quot;,
+		&quot;Transformation rate of IgG from IgM&quot;,
+		&quot;IgM-Self-antigen binding constant&quot;,
+		&quot;Dissociation constant of IgM-Self-antigen complex&quot;,
+		&quot;Clearing rate of IgM-Self-antigen complex&quot;,
+		&quot;Activation constant of IgM-Self-antigen complex&quot;,
+		&quot;IgG-antigen binding constant&quot;,
+		&quot;Dissociation constant of IgG-antigen complex&quot;,
+		&quot;Clearing rate of IgG-antigen complex&quot;,
+		&quot;Activation constant of IgG-antigen complex on IgG regeneration&quot;,
+		&quot;IgG-Self-antigen binding constant&quot;,
+		&quot;Dissociation constant of IgG-Self-antigen complex&quot;,
+		&quot;Clearing rate of IgG-Self-antigen complex&quot;,
+		&quot;Activation constant of IgG-Self-antigen complex on IgG regeneration&quot;,
+		&quot;Replication rate of viral antigens&quot;,
+		&quot;Degradation rate of IgM&quot;,
+		&quot;Degradation rate of IgG&quot;,
+		&quot;Degradation rate of antigen&quot;,
+		&quot;Translation rate of mRNA&quot;,
+		&quot;Degradation rate of mRNA&quot;},
+	values = (*ScientificForm/@*){
+		(1.*^-5), (1.*^-14), 1, 2,
+		(1.*^-3), (1.*^-8), (1.*^-14), 1, 2, (1.*^-5), (1.*^-14), 1, 2,
+		(1.*^-8), (1.*^-14), 1, 2,
+		.3(*for attenuated live virus vaccine*)| 0(*for other vaccines*),
+		0.1, 0.02, 0.02, 0.1, 0.1}},
+	AssociationThread[{&quot;Name&quot;, &quot;Description&quot;, &quot;Value&quot;}, {names, desc, values}]
+	];&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;div class=&quot;wl-cell is-init&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;stateVars = With[{
+	vars = Array[x&lt;sub&gt;#&lt;/sub&gt; &amp;amp;, 9],
+	longVars = {
+		IgM, Antigen, (IgM·Antigen),
+		IgG, (IgG·Antigen), SelfAntigen,
+		(IgM·SelfAntigen), (IgG·SelfAntigen), mRNA},
+	meanings = {
+		&quot;IgM&quot;, &quot;Antigen&quot;, &quot;IgM-antigen complex&quot;,
+		&quot;IgG&quot;, &quot;IgG-antigen complex&quot;, &quot;Self-antigen&quot;,
+		&quot;IgM-Self-antigen complex&quot;, &quot;IgG-Self-antigen complex&quot;, &quot;mRNA&quot;},
+	init = {
+		100,
+		1.*^6 (*For inactivated vaccine*) |
+		0 (*For mRNA vaccine*) |
+		1 (*for attenuated live virus vaccine*),
+		0, 0, 0, 1.*^6, 0, 0,
+		0 (*For inactivated vaccine... or attenuated live virus vaccine also.*) |
+		1.*^6 (*For mRNA vaccine*)}},
+	AssociationThread[{&quot;Variable&quot;, &quot;LongVariable&quot;, &quot;Meaning&quot;, &quot;InitialValue&quot;}, {vars, longVars, meanings, init}]
+	];&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
 &lt;/details&gt;
 &lt;/details&gt;
 &lt;details class=&quot;post__fold post__fold--2&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h2&gt;Reactions, Parameters, and State Variables of the Model&lt;/h2&gt;&lt;/summary&gt;
 &lt;p&gt;The authors of the paper helpfully provide three tables fully specifying the interactions between state variables (components) of the system, as well as model parameters and initial conditions. I have reproduced these tables below. Note that some parameter values and initial conditions depend on the selected vaccine treatment type. More precisely:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;The replication rate of viral antigens, described by parameter k_14 should be set to .3 in the case of a simulation of an attenuated live virus vaccine, and 0 otherwise.&lt;/li&gt;
+&lt;li&gt;The replication rate of viral antigens, described by parameter &lt;em&gt;k&lt;/em&gt;&lt;sub&gt;14&lt;/sub&gt;, should be set to .3 in the case of a simulation of the administration of an attenuated live virus vaccine, and 0 otherwise.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;ul&gt;
-&lt;li&gt;The initial condition of the state variable x_2 (Antigen) should be set to 10^6 for simulation with an inactivated vaccine, 0 with an mRNA vaccine, and 1 for an attenuated live virus vaccine.&lt;/li&gt;
+&lt;li&gt;The initial condition of the state variable &lt;em&gt;x&lt;/em&gt;&lt;sub&gt;2&lt;/sub&gt; (Antigen) should be set to 10&lt;sup&gt;6&lt;/sup&gt; for simulation with an inactivated vaccine, 0 with an mRNA vaccine, and 1 for an attenuated live virus vaccine.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;ul&gt;
-&lt;li&gt;The initial condition of the state variable x_9  (mRNA) should be set to 0 for simulation with an inactivated or attenuated live virus vaccine, and 10^6 for and mRNA vaccine.&lt;/li&gt;
+&lt;li&gt;The initial condition of the state variable &lt;em&gt;x&lt;/em&gt;&lt;sub&gt;9&lt;/sub&gt; (mRNA) should be set to 0 for simulation with an inactivated or attenuated live virus vaccine, and 10&lt;sup&gt;6&lt;/sup&gt; for an mRNA vaccine.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;For a more in depth explanation of these parameters and initial conditions, please refer to &lt;a href=&quot;https://www.medrxiv.org/content/10.1101/2023.10.05.23296578v1&quot;&gt;the paper&lt;/a&gt;.&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.05.51.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.05.51&quot; width=&quot;1266&quot; height=&quot;1226&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.05.51-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.05.51-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.05.51-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.05.51-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.06.39.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.06.39&quot; width=&quot;1330&quot; height=&quot;1144&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.06.39-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.06.39-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.06.39-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.06.39-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.06.54.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.06.54&quot; width=&quot;1330&quot; height=&quot;578&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.06.54-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.06.54-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.06.54-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.06.54-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;p&gt;For a more in-depth explanation of these parameters and initial conditions, please refer to &lt;a href=&quot;https://www.medrxiv.org/content/10.1101/2023.10.05.23296578v1&quot;&gt;the paper&lt;/a&gt;.&lt;/p&gt;
+&lt;p class=&quot;codetext&quot;&gt;Table 1: Model reaction index and descriptions.&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;Transpose[Dataset[reactions]]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;div class=&quot;post__table-wrapper&quot;&gt;
+&lt;table class=&quot;wl-data&quot;&gt;
+&lt;thead&gt;
+&lt;tr&gt;&lt;th&gt;Index&lt;/th&gt;&lt;th&gt;Reaction&lt;/th&gt;&lt;th&gt;Rate constant&lt;/th&gt;&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;IgM + Antigen ⇌ IgM·Antigen&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;1&lt;/sub&gt;, k&lt;sub&gt;−1&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;IgM·Antigen → ∅&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;2&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;IgM·Antigen → IgM&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;3&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;IgM → IgG&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;4&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;IgM + SelfAntigen ⇌ IgM·SelfAntigen&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;5&lt;/sub&gt;, k&lt;sub&gt;−5&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;IgM·SelfAntigen → ∅&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;6&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;IgM·SelfAntigen → IgM&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;7&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;IgG + Antigen ⇌ IgG·Antigen&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;8&lt;/sub&gt;, k&lt;sub&gt;−8&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;IgG·Antigen → ∅&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;9&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;10&lt;/td&gt;&lt;td&gt;IgG·Antigen → IgG&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;10&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;11&lt;/td&gt;&lt;td&gt;IgG + SelfAntigen ⇌ IgG·SelfAntigen&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;11&lt;/sub&gt;, k&lt;sub&gt;−11&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;12&lt;/td&gt;&lt;td&gt;IgG·SelfAntigen → ∅&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;12&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;13&lt;/td&gt;&lt;td&gt;IgG·SelfAntigen → IgG&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;13&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;14&lt;/td&gt;&lt;td&gt;Antigen → Antigen&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;14&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;15&lt;/td&gt;&lt;td&gt;IgM → ∅&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;15&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;16&lt;/td&gt;&lt;td&gt;IgG → ∅&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;16&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;17&lt;/td&gt;&lt;td&gt;Antigen → ∅&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;17&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;18&lt;/td&gt;&lt;td&gt;mRNA → Antigen&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;18&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;19&lt;/td&gt;&lt;td&gt;mRNA → ∅&lt;/td&gt;&lt;td&gt;k&lt;sub&gt;19&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Table 2: Estimates of the model parameters.&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;Transpose@Dataset[modelParams]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;div class=&quot;post__table-wrapper&quot;&gt;
+&lt;table class=&quot;wl-data&quot;&gt;
+&lt;thead&gt;
+&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;1&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;IgM-antigen binding constant&lt;/td&gt;&lt;td&gt;0.00001&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;−1&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Dissociation constant of IgM-antigen complex&lt;/td&gt;&lt;td&gt;0.00000000000001&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;2&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Clearing rate of IgM-antigen complex&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;3&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Activation constant of IgM-antigen complex on IgM regeneration&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;4&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Transformation rate of IgG from IgM&lt;/td&gt;&lt;td&gt;0.001&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;5&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;IgM-Self-antigen binding constant&lt;/td&gt;&lt;td&gt;0.00000001&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;−5&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Dissociation constant of IgM-Self-antigen complex&lt;/td&gt;&lt;td&gt;0.00000000000001&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;6&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Clearing rate of IgM-Self-antigen complex&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;7&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Activation constant of IgM-Self-antigen complex&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;8&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;IgG-antigen binding constant&lt;/td&gt;&lt;td&gt;0.00001&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;−8&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Dissociation constant of IgG-antigen complex&lt;/td&gt;&lt;td&gt;0.00000000000001&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;9&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Clearing rate of IgG-antigen complex&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;10&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Activation constant of IgG-antigen complex on IgG regeneration&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;11&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;IgG-Self-antigen binding constant&lt;/td&gt;&lt;td&gt;0.00000001&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;−11&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Dissociation constant of IgG-Self-antigen complex&lt;/td&gt;&lt;td&gt;0.00000000000001&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;12&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Clearing rate of IgG-Self-antigen complex&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;13&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Activation constant of IgG-Self-antigen complex on IgG regeneration&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;14&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Replication rate of viral antigens&lt;/td&gt;&lt;td&gt;0.3 | 0&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;15&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Degradation rate of IgM&lt;/td&gt;&lt;td&gt;0.1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;16&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Degradation rate of IgG&lt;/td&gt;&lt;td&gt;0.02&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;17&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Degradation rate of antigen&lt;/td&gt;&lt;td&gt;0.02&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;18&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Translation rate of mRNA&lt;/td&gt;&lt;td&gt;0.1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;k&lt;sub&gt;19&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Degradation rate of mRNA&lt;/td&gt;&lt;td&gt;0.1&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Table 3: Time-dependent variables of the model characterizing the antibody-antigen interactions.&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;Transpose@Dataset[stateVars]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;div class=&quot;post__table-wrapper&quot;&gt;
+&lt;table class=&quot;wl-data&quot;&gt;
+&lt;thead&gt;
+&lt;tr&gt;&lt;th&gt;Variable&lt;/th&gt;&lt;th&gt;LongVariable&lt;/th&gt;&lt;th&gt;Meaning&lt;/th&gt;&lt;th&gt;InitialValue&lt;/th&gt;&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;x&lt;sub&gt;1&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;IgM&lt;/td&gt;&lt;td&gt;IgM&lt;/td&gt;&lt;td&gt;100&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;x&lt;sub&gt;2&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;Antigen&lt;/td&gt;&lt;td&gt;Antigen&lt;/td&gt;&lt;td&gt;1.×10&lt;sup&gt;6&lt;/sup&gt; | 0 | 1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;x&lt;sub&gt;3&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;IgM·Antigen&lt;/td&gt;&lt;td&gt;IgM-antigen complex&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;x&lt;sub&gt;4&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;IgG&lt;/td&gt;&lt;td&gt;IgG&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;x&lt;sub&gt;5&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;IgG·Antigen&lt;/td&gt;&lt;td&gt;IgG-antigen complex&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;x&lt;sub&gt;6&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;SelfAntigen&lt;/td&gt;&lt;td&gt;Self-antigen&lt;/td&gt;&lt;td&gt;1000000.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;x&lt;sub&gt;7&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;IgM·SelfAntigen&lt;/td&gt;&lt;td&gt;IgM-Self-antigen complex&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;x&lt;sub&gt;8&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;IgG·SelfAntigen&lt;/td&gt;&lt;td&gt;IgG-Self-antigen complex&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;x&lt;sub&gt;9&lt;/sub&gt;&lt;/td&gt;&lt;td&gt;mRNA&lt;/td&gt;&lt;td&gt;mRNA&lt;/td&gt;&lt;td&gt;0 | 1.×10&lt;sup&gt;6&lt;/sup&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
 &lt;/details&gt;
 &lt;details class=&quot;post__fold post__fold--2&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h2&gt;Extracting Model Information&lt;/h2&gt;&lt;/summary&gt;
-&lt;p&gt;We can use tools from the &lt;strong&gt;CompartmentalModelling&lt;/strong&gt; paclet to extract useful information about the model. For instance, we can use &lt;strong&gt;CompartmentalModelGraph&lt;/strong&gt; from the CompartmentalModelling paclet to visualise the model’s structure:&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.10.06.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.10.06&quot; width=&quot;1682&quot; height=&quot;840&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.10.06-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.10.06-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.10.06-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.10.06-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;The CompartmentalModelling paclet contains convenient functions to streamline the process of building models. For instance, we can use &lt;strong&gt;KineticCompartmentalModel&lt;/strong&gt; to generate differential equations for from a list of component transitions (the reactions).&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;Fetch the model data:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.16.18.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.16.18&quot; width=&quot;476&quot; height=&quot;929&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.16.18-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.16.18-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.16.18.png 676w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;p&gt;We can use tools from the &lt;strong&gt;CompartmentalModeling&lt;/strong&gt; paclet to extract useful information about the model. For instance, we can use &lt;code&gt;CompartmentalModelGraph&lt;/code&gt; to visualise the model’s structure:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;CompartmentalModelGraph[reactions[&quot;Reaction&quot;], ImageSize -&amp;gt; Full]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/output-14.png&quot; alt=&quot;Graph of the model’s compartments and reactions&quot; width=&quot;788&quot; height=&quot;382&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-14-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-14-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-14-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-14-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;The CompartmentalModeling paclet contains convenient functions to streamline the process of building models. For instance, we can use &lt;code&gt;KineticCompartmentalModel&lt;/code&gt; to generate differential equations from a list of component transitions (the reactions).&lt;/p&gt;
+&lt;p class=&quot;codetext&quot;&gt;Fetch model data:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;modelData = KineticCompartmentalModel[reactions[&quot;Reaction&quot;], t];
+Dataset[modelData]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/output-16.png&quot; alt=&quot;The model data&quot; width=&quot;448&quot; height=&quot;638&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-16-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-16-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-16-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/output-16.png 895w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/div&gt;
 &lt;p&gt;These data are very useful for quickly building and simulating compartmental models.&lt;/p&gt;
 &lt;/details&gt;
 &lt;details class=&quot;post__fold post__fold--2&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h2&gt;Numerical Simulations&lt;/h2&gt;&lt;/summary&gt;
 &lt;details class=&quot;post__fold post__fold--3&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h3&gt;Preparing Model ODEs&lt;/h3&gt;&lt;/summary&gt;
-&lt;p&gt;Owing to details related to the original code implementation of the model, the authors provide a slightly modified system of ODEs describing the model. This system is reproduced below and numerically approximated using NDSolve for different vaccine treatments:&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;Reproduce the ODEs from the paper:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.17.43.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.17.43&quot; width=&quot;1308&quot; height=&quot;484&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.17.43-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.17.43-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.17.43-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.17.43-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;p&gt;Owing to details related to the original code implementation of the model, the authors provide a slightly modified system of ODEs describing the model. This system is reproduced below and numerically approximated using &lt;code&gt;NDSolve&lt;/code&gt; for different vaccine treatments:&lt;/p&gt;
+&lt;p class=&quot;codetext&quot;&gt;Reproduce the system of ODEs from the paper:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;paperODEs = {
+	x&lt;sub&gt;1&lt;/sub&gt;′[t] ==
+		-k&lt;sub&gt;4&lt;/sub&gt; x&lt;sub&gt;1&lt;/sub&gt;[t] - k&lt;sub&gt;15&lt;/sub&gt; x&lt;sub&gt;1&lt;/sub&gt;[t] - k&lt;sub&gt;1&lt;/sub&gt; x&lt;sub&gt;1&lt;/sub&gt;[t] x&lt;sub&gt;2&lt;/sub&gt;[t] + k&lt;sub&gt;−1&lt;/sub&gt; x&lt;sub&gt;3&lt;/sub&gt;[t] +
+		k&lt;sub&gt;3&lt;/sub&gt; x&lt;sub&gt;3&lt;/sub&gt;[t] - k&lt;sub&gt;5&lt;/sub&gt; x&lt;sub&gt;1&lt;/sub&gt;[t] x&lt;sub&gt;6&lt;/sub&gt;[t] + k&lt;sub&gt;−5&lt;/sub&gt; x&lt;sub&gt;7&lt;/sub&gt;[t] + k&lt;sub&gt;7&lt;/sub&gt; x&lt;sub&gt;7&lt;/sub&gt;[t],
+	x&lt;sub&gt;2&lt;/sub&gt;′[t] ==
+		k&lt;sub&gt;14&lt;/sub&gt; x&lt;sub&gt;2&lt;/sub&gt;[t] - k&lt;sub&gt;17&lt;/sub&gt; x&lt;sub&gt;2&lt;/sub&gt;[t] - k&lt;sub&gt;1&lt;/sub&gt; x&lt;sub&gt;1&lt;/sub&gt;[t] x&lt;sub&gt;2&lt;/sub&gt;[t] + k&lt;sub&gt;−1&lt;/sub&gt; x&lt;sub&gt;3&lt;/sub&gt;[t] -
+		k&lt;sub&gt;8&lt;/sub&gt; x&lt;sub&gt;2&lt;/sub&gt;[t] x&lt;sub&gt;4&lt;/sub&gt;[t] + k&lt;sub&gt;−8&lt;/sub&gt; x&lt;sub&gt;5&lt;/sub&gt;[t] + k&lt;sub&gt;18&lt;/sub&gt; x&lt;sub&gt;9&lt;/sub&gt;[t],
+	x&lt;sub&gt;3&lt;/sub&gt;′[t] == k&lt;sub&gt;1&lt;/sub&gt; x&lt;sub&gt;1&lt;/sub&gt;[t] x&lt;sub&gt;2&lt;/sub&gt;[t] - k&lt;sub&gt;−1&lt;/sub&gt; x&lt;sub&gt;3&lt;/sub&gt;[t] - k&lt;sub&gt;2&lt;/sub&gt; x&lt;sub&gt;3&lt;/sub&gt;[t],
+	x&lt;sub&gt;4&lt;/sub&gt;′[t] ==
+		k&lt;sub&gt;4&lt;/sub&gt; x&lt;sub&gt;1&lt;/sub&gt;[t] - k&lt;sub&gt;16&lt;/sub&gt; x&lt;sub&gt;4&lt;/sub&gt;[t] - k&lt;sub&gt;8&lt;/sub&gt; x&lt;sub&gt;2&lt;/sub&gt;[t] x&lt;sub&gt;4&lt;/sub&gt;[t] + k&lt;sub&gt;−8&lt;/sub&gt; x&lt;sub&gt;5&lt;/sub&gt;[t] +
+		k&lt;sub&gt;10&lt;/sub&gt; x&lt;sub&gt;5&lt;/sub&gt;[t] - k&lt;sub&gt;11&lt;/sub&gt; x&lt;sub&gt;4&lt;/sub&gt;[t] x&lt;sub&gt;6&lt;/sub&gt;[t] + k&lt;sub&gt;−11&lt;/sub&gt; x&lt;sub&gt;8&lt;/sub&gt;[t] + k&lt;sub&gt;13&lt;/sub&gt; x&lt;sub&gt;8&lt;/sub&gt;[t],
+	x&lt;sub&gt;5&lt;/sub&gt;′[t] == k&lt;sub&gt;8&lt;/sub&gt; x&lt;sub&gt;2&lt;/sub&gt;[t] x&lt;sub&gt;4&lt;/sub&gt;[t] - k&lt;sub&gt;−8&lt;/sub&gt; x&lt;sub&gt;5&lt;/sub&gt;[t] - k&lt;sub&gt;9&lt;/sub&gt; x&lt;sub&gt;5&lt;/sub&gt;[t],
+	x&lt;sub&gt;6&lt;/sub&gt;′[t] == 0.`,
+	x&lt;sub&gt;7&lt;/sub&gt;′[t] == k&lt;sub&gt;5&lt;/sub&gt; x&lt;sub&gt;1&lt;/sub&gt;[t] x&lt;sub&gt;6&lt;/sub&gt;[t] - k&lt;sub&gt;−5&lt;/sub&gt; x&lt;sub&gt;7&lt;/sub&gt;[t] - k&lt;sub&gt;6&lt;/sub&gt; x&lt;sub&gt;7&lt;/sub&gt;[t],
+	x&lt;sub&gt;8&lt;/sub&gt;′[t] == k&lt;sub&gt;11&lt;/sub&gt; x&lt;sub&gt;4&lt;/sub&gt;[t] x&lt;sub&gt;6&lt;/sub&gt;[t] - k&lt;sub&gt;−11&lt;/sub&gt; x&lt;sub&gt;8&lt;/sub&gt;[t] - k&lt;sub&gt;12&lt;/sub&gt; x&lt;sub&gt;8&lt;/sub&gt;[t],
+	x&lt;sub&gt;9&lt;/sub&gt;′[t] == -k&lt;sub&gt;19&lt;/sub&gt; x&lt;sub&gt;9&lt;/sub&gt;[t]
+	};&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
 &lt;p&gt;Let’s also get some replacement rules to easily convert between the variable names in plain English, and the symbols used in the paper for the model’s system of ODEs.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;Plain English variables &amp;lt;--&amp;gt; ODE variables:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.18.28.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.18.28&quot; width=&quot;588&quot; height=&quot;57&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.18.28-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.18.28-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.18.28-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.18.28.png 1080w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;p class=&quot;codetext&quot;&gt;Plain English variables ↔ ODE variables:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;{varsShort, varsLong} = Lookup[stateVars, {&quot;Variable&quot;, &quot;LongVariable&quot;}];
+toEng = Thread[varsShort -&amp;gt; varsLong];
+toSym = Thread[varsLong -&amp;gt; varsShort];&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
 &lt;/details&gt;
 &lt;details class=&quot;post__fold post__fold--3&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h3&gt;Vaccine Treatment Simulations&lt;/h3&gt;&lt;/summary&gt;
 &lt;p&gt;In the paper, the authors model three cases:&lt;/p&gt;
@@ -13096,71 +13314,202 @@ With[{
 &lt;ol start=&quot;3&quot;&gt;
 &lt;li&gt;mRNA Vaccine&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;These cases are solved numerically in the three following sections. The inactivated vaccine and mRNA vaccines each take two injections, one at one at&lt;/p&gt;
-&lt;div class=&quot;lines&quot;&gt;t=0, the other at t=50. The attenuated live-virus vaccine takes a single dose at t=0. The injection dosage is of 6^10 for all simulations.
+&lt;p&gt;These cases are solved numerically in the three following sections. The inactivated vaccine and mRNA vaccines each take two injections, one at &lt;em&gt;t&lt;/em&gt; = 0, the other at &lt;em&gt;t&lt;/em&gt; = 50. The attenuated live-virus vaccine takes a single dose at &lt;em&gt;t&lt;/em&gt; = 0. The injection dosage is 10&lt;sup&gt;6&lt;/sup&gt; for all simulations.&lt;/p&gt;
 &lt;/details&gt;
 &lt;details class=&quot;post__fold post__fold--3&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h3&gt;1. Inactivated Vaccine Simulation&lt;/h3&gt;&lt;/summary&gt;
 &lt;p&gt;Model-specific parameters and initial conditions:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Replication rate of viral antigens: k_14=0&lt;/li&gt;
+&lt;li&gt;Replication rate of viral antigens: &lt;em&gt;k&lt;/em&gt;&lt;sub&gt;14&lt;/sub&gt; = 0&lt;/li&gt;
 &lt;/ul&gt;
 &lt;ul&gt;
-&lt;li&gt;Antigen = x_2[0] = 10^6&lt;/li&gt;
+&lt;li&gt;Antigen = &lt;em&gt;x&lt;/em&gt;&lt;sub&gt;2&lt;/sub&gt;[0] = 10&lt;sup&gt;6&lt;/sup&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;ul&gt;
-&lt;li&gt;mRNA = x_9[0] = 0&lt;/li&gt;
+&lt;li&gt;mRNA = &lt;em&gt;x&lt;/em&gt;&lt;sub&gt;9&lt;/sub&gt;[0] = 0&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;em&gt;Define model parameters corresponding to the inactivated vaccine setup:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.21.55.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.21.55&quot; width=&quot;1484&quot; height=&quot;186&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.21.55-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.21.55-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.21.55-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.21.55-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;Define initial conditions of the system corresponding to the inactivated vaccine setup:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.22.21.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.22.21&quot; width=&quot;1414&quot; height=&quot;632&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.22.21-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.22.21-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.22.21-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.22.21-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;Construct the system of equations for NDSolve, with parameter values and initial conditions:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.22.40.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.22.40&quot; width=&quot;599&quot; height=&quot;29&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.22.40-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.22.40-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.22.40-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.22.40.png 1156w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;Solve numerically with NDSolve, from &lt;/em&gt;t=0&lt;em&gt; to &lt;/em&gt;t=100&lt;em&gt;:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.23.23.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.23.23&quot; width=&quot;485&quot; height=&quot;29&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.23.23-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.23.23-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.23.23-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.23.23.png 870w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;Plot the solution:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.23.50.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.23.50&quot; width=&quot;1448&quot; height=&quot;642&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.23.50-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.23.50-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.23.50-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.23.50-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;p class=&quot;codetext&quot;&gt;Define model parameters corresponding to the inactivated vaccine setup:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;params =
+	Thread[modelParams[&quot;Name&quot;] -&amp;gt; modelParams[&quot;Value&quot;]] /.
+	(k&lt;sub&gt;14&lt;/sub&gt; -&amp;gt; _) -&amp;gt; (k&lt;sub&gt;14&lt;/sub&gt; -&amp;gt; 0)&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;div class=&quot;wl-result&quot;&gt;&lt;div class=&quot;wl-result-text&quot;&gt;{k₁ → 0.00001, k₋₁ → 1.×10⁻¹⁴, k₂ → 1, k₃ → 2, k₄ → 0.001, k₅ → 1.×10⁻⁸, k₋₅ → 1.×10⁻¹⁴, k₆ → 1, k₇ → 2, k₈ → 0.00001, k₋₈ → 1.×10⁻¹⁴, k₉ → 1, k₁₀ → 2, k₁₁ → 1.×10⁻⁸, k₋₁₁ → 1.×10⁻¹⁴, k₁₂ → 1, k₁₃ → 2, k₁₄ → 0, k₁₅ → 0.1, k₁₆ → 0.02, k₁₇ → 0.02, k₁₈ → 0.1, k₁₉ → 0.1}&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Define initial conditions of the system corresponding to the inactivated vaccine setup:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;inits = ReplaceAll[
+	((Equal @@@ Thread[{Through[#1[0]], #2}] &amp;amp;) @@
+			Lookup[stateVars, {&quot;LongVariable&quot;, &quot;InitialValue&quot;}]),
+	{Antigen[0] == _ -&amp;gt; Antigen[0] == 1.*^6,
+		mRNA[0] == _ -&amp;gt; mRNA[0] == 0}];
+
+Column[inits]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;div class=&quot;wl-result&quot;&gt;&lt;div class=&quot;wl-result-text&quot;&gt;IgM[0] == 100
+Antigen[0] == 1.×10⁶
+(IgM·Antigen)[0] == 0
+IgG[0] == 0
+(IgG·Antigen)[0] == 0
+SelfAntigen[0] == 1.×10⁶
+(IgM·SelfAntigen)[0] == 0
+(IgG·SelfAntigen)[0] == 0
+mRNA[0] == 0&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Construct the system of equations for NDSolve, with parameter values and initial conditions:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;sys = {
+	paperODEs,
+	WhenEvent[t == 50, Antigen[t] -&amp;gt; 10&lt;sup&gt;6&lt;/sup&gt;],
+	inits
+	} /.
+	Join[params, toEng];&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;p&gt;To simulate the second injection, we use &lt;code&gt;WhenEvent&lt;/code&gt; to replace the value of the antigen state variable at &lt;em&gt;t&lt;/em&gt; = 50 with 10&lt;sup&gt;6&lt;/sup&gt;.&lt;/p&gt;
+&lt;p class=&quot;codetext&quot;&gt;Solve numerically with NDSolve, from &lt;em&gt;t&lt;/em&gt; = 0 to &lt;em&gt;t&lt;/em&gt; = 100:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;sol = First@NDSolve[sys, modelData[&quot;Variables&quot;], {t, 0, 100}];&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Plot the solution:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;Plot[Evaluate[Through[varsLong[t]] /. sol], {t, 0, 100},
+	PlotLegends -&amp;gt; varsLong, PlotRange -&amp;gt; Full, ImageSize -&amp;gt; 450]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/output-26.png&quot; alt=&quot;Simulated quantities over time&quot; width=&quot;581&quot; height=&quot;257&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-26-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-26-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-26-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/output-26.png 1162w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/div&gt;
 &lt;/details&gt;
 &lt;details class=&quot;post__fold post__fold--3&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h3&gt;2. Attenuated Live Virus Vaccine&lt;/h3&gt;&lt;/summary&gt;
 &lt;p&gt;Model-specific parameters and initial conditions:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Replication rate of viral antigens: k_14=0.3&lt;/li&gt;
+&lt;li&gt;Replication rate of viral antigens: &lt;em&gt;k&lt;/em&gt;&lt;sub&gt;14&lt;/sub&gt; = .3&lt;/li&gt;
 &lt;/ul&gt;
 &lt;ul&gt;
-&lt;li&gt;Antigen = x_2[0] = 1&lt;/li&gt;
+&lt;li&gt;Antigen = &lt;em&gt;x&lt;/em&gt;&lt;sub&gt;2&lt;/sub&gt;[0] = 1&lt;/li&gt;
 &lt;/ul&gt;
 &lt;ul&gt;
-&lt;li&gt;mRNA = x_9[0] = 0&lt;/li&gt;
+&lt;li&gt;mRNA = &lt;em&gt;x&lt;/em&gt;&lt;sub&gt;9&lt;/sub&gt;[0] = 0&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;em&gt;Define model parameters corresponding to the inactivated vaccine setup:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.25.32.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.25.32&quot; width=&quot;1484&quot; height=&quot;194&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.25.32-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.25.32-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.25.32-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.25.32-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;Define initial conditions of the system corresponding to the inactivated vaccine setup:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.25.49.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.25.49&quot; width=&quot;1402&quot; height=&quot;638&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.25.49-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.25.49-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.25.49-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.25.49-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;Construct the system of equations for NDSolve, with parameter values and initial conditions:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.26.00.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.26.00&quot; width=&quot;378&quot; height=&quot;35&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.26.00-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.26.00-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.26.00.png 670w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;Solve numerically with NDSolve, from &lt;/em&gt;t=0&lt;em&gt; to &lt;/em&gt;t=100&lt;em&gt;:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.26.19.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.26.19&quot; width=&quot;494&quot; height=&quot;38&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.26.19-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.26.19-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.26.19-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.26.19.png 854w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;Plot the solution:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.26.44.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.26.44&quot; width=&quot;1478&quot; height=&quot;646&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.26.44-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.26.44-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.26.44-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.26.44-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;p class=&quot;codetext&quot;&gt;Define model parameters corresponding to the attenuated live virus vaccine setup:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;params =
+	Thread[modelParams[&quot;Name&quot;] -&amp;gt; modelParams[&quot;Value&quot;]] /.
+	(k&lt;sub&gt;14&lt;/sub&gt; -&amp;gt; _) -&amp;gt; (k&lt;sub&gt;14&lt;/sub&gt; -&amp;gt; .3)&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;div class=&quot;wl-result&quot;&gt;&lt;div class=&quot;wl-result-text&quot;&gt;{k₁ → 0.00001, k₋₁ → 1.×10⁻¹⁴, k₂ → 1, k₃ → 2, k₄ → 0.001, k₅ → 1.×10⁻⁸, k₋₅ → 1.×10⁻¹⁴, k₆ → 1, k₇ → 2, k₈ → 0.00001, k₋₈ → 1.×10⁻¹⁴, k₉ → 1, k₁₀ → 2, k₁₁ → 1.×10⁻⁸, k₋₁₁ → 1.×10⁻¹⁴, k₁₂ → 1, k₁₃ → 2, k₁₄ → 0.3, k₁₅ → 0.1, k₁₆ → 0.02, k₁₇ → 0.02, k₁₈ → 0.1, k₁₉ → 0.1}&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Define initial conditions of the system corresponding to the attenuated live virus vaccine setup:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;inits = ReplaceAll[
+	((Equal @@@ Thread[{Through[#1[0]], #2}] &amp;amp;) @@
+			Lookup[stateVars, {&quot;LongVariable&quot;, &quot;InitialValue&quot;}]),
+	{Antigen[0] == _ -&amp;gt; Antigen[0] == 1,
+		mRNA[0] == _ -&amp;gt; mRNA[0] == 0}];
+
+Column[inits]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;div class=&quot;wl-result&quot;&gt;&lt;div class=&quot;wl-result-text&quot;&gt;IgM[0] == 100
+Antigen[0] == 1
+(IgM·Antigen)[0] == 0
+IgG[0] == 0
+(IgG·Antigen)[0] == 0
+SelfAntigen[0] == 1.×10⁶
+(IgM·SelfAntigen)[0] == 0
+(IgG·SelfAntigen)[0] == 0
+mRNA[0] == 0&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Construct the system of equations for NDSolve, with parameter values and initial conditions:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;sys = {
+	paperODEs,
+	inits
+	} /.
+	Join[params, toEng];&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Solve numerically with NDSolve, from &lt;em&gt;t&lt;/em&gt; = 0 to &lt;em&gt;t&lt;/em&gt; = 100:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;sol = First@NDSolve[sys, modelData[&quot;Variables&quot;], {t, 0, 100}];&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Plot the solution:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;Plot[Evaluate[Through[varsLong[t]] /. sol], {t, 0, 100},
+	PlotLegends -&amp;gt; varsLong, PlotRange -&amp;gt; Full, ImageSize -&amp;gt; 450]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/output-34.png&quot; alt=&quot;Simulated quantities over time&quot; width=&quot;580&quot; height=&quot;252&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-34-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-34-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-34-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/output-34.png 1161w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/div&gt;
 &lt;/details&gt;
 &lt;details class=&quot;post__fold post__fold--3&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h3&gt;3. mRNA Vaccine&lt;/h3&gt;&lt;/summary&gt;
-&lt;p&gt;Model-specific parameters and initial conditions:&lt;br&gt;&lt;br&gt;Replication rate of viral antigens: k&lt;em&gt;14=0&lt;br&gt;Antigen = x&lt;/em&gt;2[0] = 0&lt;br&gt;mRNA = x_9[0] = 10^6&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;Define model parameters corresponding to the inactivated vaccine setup:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.30.46.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.30.46&quot; width=&quot;1492&quot; height=&quot;206&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.30.46-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.30.46-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.30.46-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.30.46-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;Define initial conditions of the system corresponding to the inactivated vaccine setup:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.31.19.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.31.19&quot; width=&quot;1398&quot; height=&quot;646&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.31.19-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.31.19-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.31.19-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.31.19-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;Construct the system of equations for NDSolve, with parameter values and initial conditions:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.31.32.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.31.32&quot; width=&quot;649&quot; height=&quot;37&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.31.32-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.31.32-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.31.32-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.31.32.png 1130w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;Solve numerically with NDSolve, from t=0 to t=100:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.31.48.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.31.48&quot; width=&quot;519&quot; height=&quot;37&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.31.48-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.31.48-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.31.48-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.31.48.png 850w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;em&gt;Plot the solution:&lt;/em&gt;&lt;/p&gt;
-&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/Screenshot-2024-05-02-at-10.32.06.png&quot; alt=&quot;Screenshot 2024 05 02 at 10.32.06&quot; width=&quot;1460&quot; height=&quot;646&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.32.06-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.32.06-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.32.06-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/Screenshot-2024-05-02-at-10.32.06-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;p&gt;Model-specific parameters and initial conditions:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Replication rate of viral antigens: &lt;em&gt;k&lt;/em&gt;&lt;sub&gt;14&lt;/sub&gt; = 0&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ul&gt;
+&lt;li&gt;Antigen = &lt;em&gt;x&lt;/em&gt;&lt;sub&gt;2&lt;/sub&gt;[0] = 0&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ul&gt;
+&lt;li&gt;mRNA = &lt;em&gt;x&lt;/em&gt;&lt;sub&gt;9&lt;/sub&gt;[0] = 10&lt;sup&gt;6&lt;/sup&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p class=&quot;codetext&quot;&gt;Define model parameters corresponding to the mRNA vaccine setup:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;params =
+	Thread[modelParams[&quot;Name&quot;] -&amp;gt; modelParams[&quot;Value&quot;]] /.
+	(k&lt;sub&gt;14&lt;/sub&gt; -&amp;gt; _) -&amp;gt; (k&lt;sub&gt;14&lt;/sub&gt; -&amp;gt; 0)&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;div class=&quot;wl-result&quot;&gt;&lt;div class=&quot;wl-result-text&quot;&gt;{k₁ → 0.00001, k₋₁ → 1.×10⁻¹⁴, k₂ → 1, k₃ → 2, k₄ → 0.001, k₅ → 1.×10⁻⁸, k₋₅ → 1.×10⁻¹⁴, k₆ → 1, k₇ → 2, k₈ → 0.00001, k₋₈ → 1.×10⁻¹⁴, k₉ → 1, k₁₀ → 2, k₁₁ → 1.×10⁻⁸, k₋₁₁ → 1.×10⁻¹⁴, k₁₂ → 1, k₁₃ → 2, k₁₄ → 0, k₁₅ → 0.1, k₁₆ → 0.02, k₁₇ → 0.02, k₁₈ → 0.1, k₁₉ → 0.1}&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Define initial conditions of the system corresponding to the mRNA vaccine setup:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;inits = ReplaceAll[
+	((Equal @@@ Thread[{Through[#1[0]], #2}] &amp;amp;) @@
+			Lookup[stateVars, {&quot;LongVariable&quot;, &quot;InitialValue&quot;}]),
+	{Antigen[0] == _ -&amp;gt; Antigen[0] == 0,
+		mRNA[0] == _ -&amp;gt; mRNA[0] == 10&lt;sup&gt;6&lt;/sup&gt;}];
+
+Column[inits]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;div class=&quot;wl-result&quot;&gt;&lt;div class=&quot;wl-result-text&quot;&gt;IgM[0] == 100
+Antigen[0] == 0
+(IgM·Antigen)[0] == 0
+IgG[0] == 0
+(IgG·Antigen)[0] == 0
+SelfAntigen[0] == 1.×10⁶
+(IgM·SelfAntigen)[0] == 0
+(IgG·SelfAntigen)[0] == 0
+mRNA[0] == 1000000&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Construct the system of equations for NDSolve, with parameter values and initial conditions:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;sys = {
+	paperODEs,
+	WhenEvent[t == 50, mRNA[t] -&amp;gt; 10&lt;sup&gt;6&lt;/sup&gt;],
+	inits
+	} /.
+	Join[params, toEng];&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;p&gt;To simulate the second injection, we use &lt;code&gt;WhenEvent&lt;/code&gt; to replace the value of the mRNA state variable at &lt;em&gt;t&lt;/em&gt; = 50 with 10&lt;sup&gt;6&lt;/sup&gt;.&lt;/p&gt;
+&lt;p class=&quot;codetext&quot;&gt;Solve numerically with NDSolve, from &lt;em&gt;t&lt;/em&gt; = 0 to &lt;em&gt;t&lt;/em&gt; = 100:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;sol = First@NDSolve[sys, modelData[&quot;Variables&quot;], {t, 0, 100}];&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;p class=&quot;codetext&quot;&gt;Plot the solution:&lt;/p&gt;
+&lt;div class=&quot;wl-cell&quot;&gt;
+&lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;Plot[Evaluate[Through[varsLong[t]] /. sol], {t, 0, 100},
+	PlotLegends -&amp;gt; varsLong, PlotRange -&amp;gt; Full, ImageSize -&amp;gt; 450]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;wl-out&quot;&gt;
+&lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/output-42.png&quot; alt=&quot;Simulated quantities over time&quot; width=&quot;581&quot; height=&quot;257&quot; srcset=&quot;https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-42-xs.png 300w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-42-sm.png 480w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/responsive/output-42-md.png 768w, https://phileasdg.github.io/media/posts/a-dynamical-model-of-immune-system-response-to-mrna-live-virus-and-inactivated-vaccines-2/output-42.png 1162w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/div&gt;
 &lt;/details&gt;
 &lt;/details&gt;
 &lt;details class=&quot;post__fold post__fold--2&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;fold-handle&quot; title=&quot;Open or close this section&quot;&gt;&lt;/span&gt;&lt;h2&gt;Closing Notes&lt;/h2&gt;&lt;/summary&gt;
-&lt;div class=&quot;native-layout native-layout-simple&quot;&gt;Through the exploration of this dynamical immune response model, we have seen how mathematical modelling in the Wolfram Language, can be used to derive insights into complex biological systems.
-&lt;div class=&quot;_3Dqn7hOe5vVS6Nh0S54gcV&quot;&gt;
-&lt;div class=&quot;native-layout native-layout-simple&quot;&gt;If you are interested in this work, and would like to learn more, please make sure to give the &lt;a class=&quot;GsEf0r4HiEK6fH_vutb_b EEKKPz0N2Ww3GdmB51Zgq&quot; href=&quot;https://www.medrxiv.org/content/10.1101/2023.10.05.23296578v1&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;source paper &lt;/a&gt;a read! I primarily intend this post to demonstrate how one might conduct this form of modelling in the Wolfram Language. I also highly encourage you to try Bob Nachbar’s &lt;a class=&quot;GsEf0r4HiEK6fH_vutb_b EEKKPz0N2Ww3GdmB51Zgq&quot; href=&quot;https://resources.wolframcloud.com/PacletRepository/resources/RobertNachbar/CompartmentalModeling/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;CompartmentalModelling&lt;/a&gt; paclet. The CompartmentalModelling paclet is not just for biologists, but could be a valuable tool for anyone dealing with interconnected systems that can be represented as compartments.
+&lt;p&gt;Through the exploration of this dynamical immune response model, we have seen how mathematical modelling in the Wolfram Language can be used to derive insights into complex biological systems.&lt;/p&gt;
+&lt;p&gt;If you are interested in this work, and would like to learn more, please make sure to give the &lt;a href=&quot;https://www.medrxiv.org/content/10.1101/2023.10.05.23296578v1&quot;&gt;source paper&lt;/a&gt; a read! I primarily intend this post to demonstrate how one might conduct this form of modelling in the Wolfram Language. I also highly encourage you to try Bob Nachbar’s &lt;a href=&quot;https://resources.wolframcloud.com/PacletRepository/resources/RobertNachbar/CompartmentalModeling/&quot;&gt;CompartmentalModeling&lt;/a&gt; paclet. It is not just for biologists, but could be a valuable tool for anyone dealing with interconnected systems that can be represented as compartments.&lt;/p&gt;
 &lt;/details&gt;</content>
   </entry>
 </feed>
