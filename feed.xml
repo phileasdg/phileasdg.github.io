@@ -2871,7 +2871,7 @@ With[{
 &lt;p&gt;Likewise, I can generate histograms of visit frequencies for specific locations in the garden:&lt;/p&gt;
 &lt;div class=&quot;wl-cell&quot;&gt;
 &lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;Dataset[Dataset[KeySort@DeleteMissing[
-	Normal[Transpose[Dataset[Map[Counts, walks]]]], \[Infinity]]][All,
+	Normal[Transpose[Dataset[Map[Counts, walks]]]], &lt;span class=&quot;wl-form&quot;&gt;∞&lt;/span&gt;]][All,
 		Histogram[#, ChartStyle -&amp;gt; Lighter[StandardBlue, .5]] &amp;amp;], MaxItems -&amp;gt; 4]&lt;/code&gt;&lt;/pre&gt;
 &lt;div class=&quot;wl-out&quot;&gt;
 &lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/computational-plant-ecology-interactive-spatial-network-analysis-of-a-college-garden/08x6b11a9yb4b.png&quot; alt=&quot;Output&quot; width=&quot;300&quot; srcset=&quot;https://phileasdg.github.io/media/posts/computational-plant-ecology-interactive-spatial-network-analysis-of-a-college-garden/responsive/08x6b11a9yb4b-xs.png 300w, https://phileasdg.github.io/media/posts/computational-plant-ecology-interactive-spatial-network-analysis-of-a-college-garden/08x6b11a9yb4b.png 362w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
@@ -2880,7 +2880,7 @@ With[{
 &lt;p&gt;And I can fit distributions to the histograms for each location:&lt;/p&gt;
 &lt;div class=&quot;wl-cell&quot;&gt;
 &lt;pre&gt;&lt;code class=&quot;language-wolfram&quot;&gt;Dataset[Dataset[KeySort@DeleteMissing[
-	Normal[Transpose[Dataset[Map[Counts, walks]]]], \[Infinity]]][All,
+	Normal[Transpose[Dataset[Map[Counts, walks]]]], &lt;span class=&quot;wl-form&quot;&gt;∞&lt;/span&gt;]][All,
 		FindDistribution], MaxItems -&amp;gt; 4]&lt;/code&gt;&lt;/pre&gt;
 &lt;div class=&quot;wl-out&quot;&gt;
 &lt;figure class=&quot;post__image post__image--center&quot;&gt;&lt;img src=&quot;https://phileasdg.github.io/media/posts/computational-plant-ecology-interactive-spatial-network-analysis-of-a-college-garden/Screenshot-2025-09-13-at-20.49.05.png&quot; alt=&quot;Output&quot; width=&quot;2086&quot; height=&quot;284&quot; srcset=&quot;https://phileasdg.github.io/media/posts/computational-plant-ecology-interactive-spatial-network-analysis-of-a-college-garden/responsive/Screenshot-2025-09-13-at-20.49.05-xs.png 300w, https://phileasdg.github.io/media/posts/computational-plant-ecology-interactive-spatial-network-analysis-of-a-college-garden/responsive/Screenshot-2025-09-13-at-20.49.05-sm.png 480w, https://phileasdg.github.io/media/posts/computational-plant-ecology-interactive-spatial-network-analysis-of-a-college-garden/responsive/Screenshot-2025-09-13-at-20.49.05-md.png 768w, https://phileasdg.github.io/media/posts/computational-plant-ecology-interactive-spatial-network-analysis-of-a-college-garden/responsive/Screenshot-2025-09-13-at-20.49.05-lg.png 1200w&quot; sizes=&quot;(max-width: 48em) 100vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;&lt;/figure&gt;
@@ -9573,7 +9573,7 @@ globalWeightedImportRelationships = (Graph[#1, EdgeWeight -&amp;gt; #2,
 	Transpose[FromTabular[ConstructColumns[ConstructColumns[
 		internationalCommerceData,
 		&quot;EdgeWeights&quot; -&amp;gt; (Thread[Thread[
-			#Entity \[DirectedEdge] First /@ #ImportPartnersFractions] -&amp;gt; Last
+			#Entity &lt;span class=&quot;wl-form&quot;&gt;→&lt;/span&gt; First /@ #ImportPartnersFractions] -&amp;gt; Last
 			/@ #ImportPartnersFractions] &amp;amp;)],
 		{&quot;Edges&quot; -&amp;gt; (First /@ #EdgeWeights &amp;amp;), &quot;EdgeWeights&quot;}], &quot;Matrix&quot;]]]&lt;/code&gt;&lt;/pre&gt;
 &lt;div class=&quot;wl-out&quot;&gt;
@@ -9589,7 +9589,7 @@ globalWeightedExportRelationships = (Graph[#1, EdgeWeight -&amp;gt; #2,
 	Transpose[FromTabular[ConstructColumns[ConstructColumns[
 		internationalCommerceData,
 		&quot;EdgeWeights&quot; -&amp;gt; (Thread[Thread[
-			#Entity \[DirectedEdge] First /@ #ExportPartnersFractions] -&amp;gt; Last
+			#Entity &lt;span class=&quot;wl-form&quot;&gt;→&lt;/span&gt; First /@ #ExportPartnersFractions] -&amp;gt; Last
 			/@ #ExportPartnersFractions] &amp;amp;)],
 		{&quot;Edges&quot; -&amp;gt; (First /@ #EdgeWeights &amp;amp;), &quot;EdgeWeights&quot;}], &quot;Matrix&quot;]]]&lt;/code&gt;&lt;/pre&gt;
 &lt;div class=&quot;wl-out&quot;&gt;

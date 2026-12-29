@@ -1,0 +1,1 @@
+Column[{Derivative[1][x][t] == 1.5*x[t] - x[t]*y[t], Derivative[1][y][t] == -3*y[t] + x[t]*y[t], x[0] == 10, y[0] == 5}]

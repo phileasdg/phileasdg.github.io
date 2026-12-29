@@ -1,101 +1,773 @@
-<p><strong>Note: </strong>This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live demonstrations or to download this text and source source code as a Wolfram Notebook, please visit the original post <a href="https://community.wolfram.com/groups/-/m/t/3028599">here</a>. For brevity and readability, I've omitted several code implementation sections which were present in the original article. If you're looking to reproduce a function from this article and need the source code, please head to the original post.</p>
+<p><strong>Note:</strong> This post was originally a short technical article I shared on the Wolfram Community forum. For an interactive experience with live demonstrations or to download this text and source code as a Wolfram Notebook, please visit the original post <a href="https://community.wolfram.com/groups/-/m/t/3028599">here</a>.</p>
 <details class="post__fold post__fold--2" open><summary><span class="fold-handle" title="Open or close this section"></span><h2>Introduction: A review of the Lotka-Volterra Model</h2></summary>
 <details class="post__fold post__fold--3" open><summary><span class="fold-handle" title="Open or close this section"></span><h3>Overview</h3></summary>
-<div class="cell" id="cell-c3a94280-e8a4-4954-ac9d-109d26687d61"><div class="native-layout native-layout-simple">The Lotka-Volterra model, proposed in the early 20th century by mathematicians Alfred J. Lotka (1880-1949) and Vito Volterra (1860-1940), is an influential framework widely used to explore population dynamics of closed ecological systems.
-<div class="cell" id="cell-6a2d1478-3121-4d98-924f-9325cd35f2f4"><div class="_3Dqn7hOe5vVS6Nh0S54gcV">
-<div class="native-layout native-layout-simple">In general, the Lotka-Volterra model refers to the classic two-species construction by Lotka and Volterra, in which the respective instantaneous rates of population change of a predator and prey species are tied to the other species’ population size. In the two species case, the Lotka-Volterra model usually results in periodic population “boom and bust” cycles in which the predator population closely follows but lags behind the prey’s (Bacaër 2011).
-<div class="cell" id="cell-45ba991c-2672-48ea-bd83-7c376c0fba06"><div class="_3Dqn7hOe5vVS6Nh0S54gcV">
-<div class="native-layout native-layout-simple">Lotka proposed the classic formulation of the model in 1910 as a model of autocatalytic chemical reactions (Lotka 1910). In 1920, he applied the model to a two species food chain involving an idealised plant species and grazing predator (Lotka 1920). In 1925, Volterra independently began studying predator-prey interactions and published a short discussion of the subject in 1926 (Bacaër 2011). While Volterra’s work on the subject focused strictly on modelling predator-prey interactions in fisheries (Volterra 1927), Lotka took a broader interest in exploring competitive interactions and studying the “energetics of evolution” (Lotka 1922). He argued that natural selection could be understood as a physical principle as general as the laws of thermodynamics (Kingsland 2015).
-<div class="cell" id="cell-c2b48c5c-b6f1-4b04-be5c-3dedc320f043"><div class="_3Dqn7hOe5vVS6Nh0S54gcV">
-<div class="native-layout native-layout-simple">Lotka’s work is noteworthy beyond its contributions to the fields of theoretical population ecology, physical chemistry, and dynamical systems (non-exhaustive) for its interdisciplinarity. He envisioned and worked to create a new biological discipline, “physical biology”, which would apply physical principles and techniques to the study of biological systems composed of processes involving the exchange of matter or energy between system components (Kingsland, 2015). Lotka collected and published these ideas in Elements of Physical Biology (1925).
-<div class="cell" id="cell-64e966f6-bdd6-4625-88b1-c3c0e5efbd49"><div class="_3Dqn7hOe5vVS6Nh0S54gcV">
-<div class="native-layout native-layout-simple">Lotka-Volterra models serve as critical conceptual tools for ecologists, lending remarkable insights into real-world ecological system dynamics. Its simplicity makes it an excellent choice to demonstrate key ideas about predator-prey interactions, including the influential concept of the prey-predator cycle, whereby prey abundance increases followed by a delayed increase in predators. Its principles have been refined and extended by many subsequent researchers and continue to hold relevance. The primary contribution of the Lotka-Volterra model to the field of ecology is the theoretical underpinning it provides for understanding interspecies interactions, (mainly predation and competition). This fundamental understanding has guided the development of more complex models for describing the dynamics of entire ecosystems.
+<p>The Lotka-Volterra model, proposed in the early 20th century by mathematicians Alfred J. Lotka (1880-1949) and Vito Volterra (1860-1940), is an influential framework widely used to explore population dynamics of closed ecological systems.</p>
+<p>In general, the Lotka-Volterra model refers to the classic two-species construction by Lotka and Volterra, in which the respective instantaneous rates of population change of a predator and prey species are tied to the other species’ population size. In the two species case, the Lotka-Volterra model usually results in periodic population “boom and bust” cycles in which the predator population closely follows but lags behind the prey’s (Bacaër 2011).</p>
+<p>Lotka proposed the classic formulation of the model in 1910 as a model of autocatalytic chemical reactions (Lotka 1910). In 1920, he applied the model to a two species food chain involving an idealised plant species and grazing predator (Lotka 1920). In 1925, Volterra independently began studying predator-prey interactions and published a short discussion of the subject in 1926 (Bacaër 2011). While Volterra’s work on the subject focused strictly on modelling predator-prey interactions in fisheries (Volterra 1927), Lotka took a broader interest in exploring competitive interactions and studying the “energetics of evolution” (Lotka 1922). He argued that natural selection could be understood as a physical principle as general as the laws of thermodynamics (Kingsland 2015).</p>
+<p>Lotka’s work is noteworthy beyond its contributions to the fields of theoretical population ecology, physical chemistry, and dynamical systems (non-exhaustive) for its interdisciplinarity. He envisioned and worked to create a new biological discipline, “physical biology”, which would apply physical principles and techniques to the study of biological systems composed of processes involving the exchange of matter or energy between system components (Kingsland, 2015). Lotka collected and published these ideas in Elements of Physical Biology (1925).</p>
+<p>Lotka-Volterra models serve as critical conceptual tools for ecologists, lending remarkable insights into real-world ecological system dynamics. Its simplicity makes it an excellent choice to demonstrate key ideas about predator-prey interactions, including the influential concept of the prey-predator cycle, whereby prey abundance increases followed by a delayed increase in predators. Its principles have been refined and extended by many subsequent researchers and continue to hold relevance. The primary contribution of the Lotka-Volterra model to the field of ecology is the theoretical underpinning it provides for understanding interspecies interactions, (mainly predation and competition). This fundamental understanding has guided the development of more complex models for describing the dynamics of entire ecosystems.</p>
 </details>
 <details class="post__fold post__fold--3" open><summary><span class="fold-handle" title="Open or close this section"></span><h3>How does it work?</h3></summary>
-<div class="cell" id="cell-f023857b-392c-44a9-ae6e-9bdbaf3b962e"><div class="native-layout native-layout-simple">Consider two species, one which preys on the other (for example, the Canada lynx and snowshoe hare). Let <em>x(t)</em> be the population density of the prey, and <em>y(t)</em> be the population density of the predators at time <em>t</em>. To capture how the populations of each species will vary over time, we need two kinds of information:
-<div class="cell" id="cell-5239e989-3a09-491c-8b0c-4b1648af9769"><ol>- The growth rates of the species population in the absence of the other species.
-<ul>
+<p>Consider two species, one which preys on the other (for example, the Canada lynx and snowshoe hare). Let <em>x(t)</em> be the population density of the prey, and <em>y(t)</em> be the population density of the predators at time <em>t</em>. To capture how the populations of each species will vary over time, we need two kinds of information:</p>
+<ol>
+<li>The growth rates of the species population in the absence of the other species.</li>
 <li>The effect of the presence of the other species on each species’ growth.</li>
-</ul>
 </ol>
-<div class="cell" id="cell-bb246bdb-f5b8-461b-8235-c004afe4bf3f"><div class="_3Dqn7hOe5vVS6Nh0S54gcV">
-<div class="native-layout native-layout-simple">In the classic formulation by Alfred J. Lotka, (1920), these parameters are <em>a</em>, <em>b</em>, <em>c</em>, and <em>d</em>, where:
-<div class="cell" id="cell-a3ba13e8-e138-432e-ac6f-e82c06d31edb"><div class="HExNUSO6Shz5hgqMOEW9X"><div class="cell-dingbat">
+<p>In the classic formulation by Alfred J. Lotka, (1920), these parameters are <em>a</em>, <em>b</em>, <em>c</em>, and <em>d</em>, where:</p>
 <ul>
 <li><em>a</em> is the intrinsic growth rate of the prey species</li>
 <li><em>b</em> is the effect of the predators on the prey species growth rate; the rate at which predators kill prey</li>
 <li><em>c</em> is the death rate of the predator species when there are no prey</li>
 <li><em>d</em> is the effect of the prey on the predator species growth rate; the rate at which the predator population grows from consuming prey</li>
 </ul>
-<div class="cell" id="cell-66e601fc-fea5-4394-9542-5575b3f4df4c"><div class="_3Dqn7hOe5vVS6Nh0S54gcV">
-<div class="native-layout native-layout-simple">Using these parameters, we can write the coupled system of ordinary differential equations:
-<div class="cell" id="cell-4a78be8d-14d9-414a-be6b-8d0cff42114c"><div class="_3Dqn7hOe5vVS6Nh0S54gcV"><figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.03.23.png" alt="Screenshot 2024 05 01 at 13.03.23" width="198" height="127" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.03.23-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.03.23.png 344w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<div class="cell" id="cell-e07d02be-46c2-4e1e-b152-dc7aa7f24459"><div class="native-layout native-layout-simple">We assume that each of these parameters is positive. The terms <em>-b x y</em> and <em>d x y</em> indicate that the larger prey and predator species are, the higher the mass/population/energy transfer from prey to predators will be.<br/>
+<p>Using these parameters, we can write the coupled system of ordinary differential equations:</p>
+<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.03.23.png" alt="Screenshot 2024 05 01 at 13.03.23" width="198" height="127" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.03.23-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.03.23.png 344w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<p>We assume that each of these parameters is positive. The terms <em>-b x y</em> and <em>d x y</em> indicate that the larger prey and predator species are, the higher the mass/population/energy transfer from prey to predators will be.</p>
 </details>
-<details class="post__fold post__fold--3" open><summary><span class="fold-handle" title="Open or close this section"></span><h3><em>Implementation: </em>In the Wolfram Language</h3></summary>
-<p>Setting up a Lotka-Volterra model in the Wolfram Language is very straightforward using <code>[NDSolve](http://reference.wolfram.com/mathematica/ref/NDSolve.html)</code>, WL’s numerical differential equations solver.</p>
-<ul>
+<details class="post__fold post__fold--3" open><summary><span class="fold-handle" title="Open or close this section"></span><h3><em>Implementation:</em> In the Wolfram Language</h3></summary>
+<p>Setting up a Lotka-Volterra model in the Wolfram Language is very straightforward using <a href="https://reference.wolfram.com/language/ref/NDSolve.html"><code>NDSolve</code></a>, WL’s numerical differential equations solver.</p>
+<ol>
 <li>Since we know the model takes two initial conditions (species population sizes) and four parameters (<em>a</em>, <em>b</em>, <em>c</em>, <em>d</em>), we can write a helper function that takes in this information and returns the appropriate coupled equations:</li>
-</ul>
+</ol>
 <p><em>Set up the ODEs and initial conditions describing a two-species Lotka-Volterra model:</em></p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.14.07.png" alt="Screenshot 2024 05 01 at 13.14.07" width="415" height="264" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.14.07-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.14.07-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.14.07-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.14.07.png 1046w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="ClearAll[lotkaVolterra]
+
+lotkaVolterra[{xInit_, yInit_}, {a_, b_, c_, d_}] := {
+	(*prey population*)x'[t] == a*x[t] - b*x[t]*y[t],
+	(*predator population*)y'[t] == -c*y[t] + d*x[t]*y[t],
+	(*Initial conditions*)x[0] == xInit, y[0] == yInit}
+
+lotkaVolterra[] := lotkaVolterra[{xInit, yInit}, {a, b, c, d}]">ClearAll[lotkaVolterra]
+
+lotkaVolterra[{xInit_, yInit_}, {a_, b_, c_, d_}] := {
+	(*prey population*)x'[t] == a*x[t] - b*x[t]*y[t],
+	(*predator population*)y'[t] == -c*y[t] + d*x[t]*y[t],
+	(*Initial conditions*)x[0] == xInit, y[0] == yInit}
+
+lotkaVolterra[] := lotkaVolterra[{xInit, yInit}, {a, b, c, d}]</code></pre>
+</div>
 <p><em>Example:</em></p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.14.36.png" alt="Screenshot 2024 05 01 at 13.14.36" width="323" height="116" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.14.36-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.14.36-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.14.36-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.14.36.png 814w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<ul>
-<li>Now, we can simply call our helper function inside NDSolve, specifying our initial conditions and parameters. Additionally, we supply a list of variables to solve for, and another containing the name and range of the independent variable, <em>t</em>.</li>
-</ul>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2023-10-10-at-14.28.14.png" alt="Screenshot 2023 10 10 at 14.28.14" width="1388" height="198" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2023-10-10-at-14.28.14-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2023-10-10-at-14.28.14-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2023-10-10-at-14.28.14-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2023-10-10-at-14.28.14-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<ul>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="Column[lotkaVolterra [{10, 5}, {1.5, 1, 3, 1}]]">Column[lotkaVolterra [{10, 5}, {1.5, 1, 3, 1}]]</code></pre>
+<div class="wl-out">
+<div class="wl-result"><div class="wl-result-text">x′[t] == 1.5 x[t] − x[t] y[t]
+y′[t] == −3 y[t] + x[t] y[t]
+x[0] == 10
+y[0] == 5</div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/lotka-volterra-models-in-the-wolfram-language/data/output-03.wl"></button></div>
+</div>
+</div>
+<ol start="2">
+<li>Now, we can simply call our helper function inside <code>NDSolve</code>, specifying our initial conditions and parameters. Additionally, we supply a list of variables to solve for, and another containing the name and range of the independent variable, <em>t</em>.</li>
+</ol>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="sol = NDSolve[
+	lotkaVolterra[{10, 5}, {1.5, 1, 3, 1}], {x, y}, {t, 0, 20}]">sol = NDSolve[
+	lotkaVolterra[{10, 5}, {1.5, 1, 3, 1}], {x, y}, {t, 0, 20}]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-05.png" alt="Output" width="754" height="42" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-05-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-05-sm.png 480w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-05-md.png 768w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-05-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
+<ol start="3">
 <li>Finally, we can plot these results in the time domain and state space:</li>
-</ul>
+</ol>
 <p><em>Time domain plot:</em></p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.09.18.png" alt="Screenshot 2024 05 01 at 13.09.18" width="461" height="298" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.09.18-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.09.18-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.09.18-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.09.18.png 830w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<p><em>State space portrait: (I have iconised the options to make the code more readable, please visit the original community post to view the full code)</em></p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.12.40.png" alt="Screenshot 2024 05 01 at 13.12.40" width="1452" height="1238" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.12.40-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.12.40-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.12.40-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.12.40-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="input">
+<pre><code class="language-wolfram" data-raw-code="Plot[Evaluate[{x[t], y[t]} /. sol], {t, 0, 20},
+	Sequence[
+		PlotRange -> All,
+		PlotLegends -> {&quot;x&quot;, &quot;y&quot;},
+		PlotStyle -> {Lighter[Blue, 1/2], Lighter[Red, 1/2]},
+		PlotTheme -> &quot;Scientific&quot;]]">Plot[Evaluate[{x[t], y[t]} /. sol], {t, 0, 20},
+	<span class="wl-keep"><span class="wl-assoc-container" style="--lead:2ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Sequence[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Sequence[
+	PlotRange -&gt; All,
+	PlotLegends -&gt; {"x", "y"},
+	PlotStyle -&gt; {Lighter[Blue, 1/2], Lighter[Red, 1/2]},
+	PlotTheme -&gt; "Scientific"]</span><span class="wl-assoc-text" style="display: none !important;">Sequence[
+	PlotRange -&gt; All,
+	PlotLegends -&gt; {"x", "y"},
+	PlotStyle -&gt; {Lighter[Blue, 1/2], Lighter[Red, 1/2]},
+	PlotTheme -&gt; "Scientific"]</span></span>]</span></code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-07.png" alt="Output" width="401" height="224" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-07-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-07-sm.png 480w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-07-md.png 768w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-07.png 803w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
+<p><em>State space portrait:</em></p>
+<div class="wl-cell" data-hide="input">
+<pre><code class="language-wolfram" data-raw-code="Module[
+	{params = {a -> 1.5, b -> 1, c -> 3, d -> 1},
+		xRange = (First /@ {NMinimize[{#1[t], 0 < t <= 20}, t],
+			NMaximize[{#1[t], 0 < t <= 20}, t]} &amp;)[Values[sol][[1, 1]]],
+		yRange = (First /@ {NMinimize[{#1[t], 0 < t <= 20}, t],
+			NMaximize[{#1[t], 0 < t <= 20}, t]} &amp;)[Values[sol][[1, 2]]],
+		padding = 1/2, streamPlot, parametricPlot},
+
+	streamPlot = StreamPlot[
+		Evaluate[{a x - b x y, -c y + d x y} /. params],
+		{x, 0, Last@xRange}, {y, 0, Last@yRange}, StreamScale -> 1/10,
+		StreamColorFunction -> &quot;GrayTones&quot;, PlotLegends -> Automatic];
+
+	parametricPlot =
+		ParametricPlot[Evaluate[{x[t], y[t]} /. sol], {t, 0, 20},
+		AspectRatio -> True, PlotStyle -> Lighter[Blue, 1/2]];
+
+	Show[{streamPlot, parametricPlot}, FrameLabel -> {&quot;x&quot;, &quot;y&quot;},
+		PlotTheme -> &quot;Scientific&quot;, PlotRange -> {xRange, yRange},
+		PlotRangePadding -> padding]
+	]">Module[
+	{params = {a -&gt; 1.5, b -&gt; 1, c -&gt; 3, d -&gt; 1},
+		xRange = (First /@ {NMinimize[{#1[t], 0 &lt; t &lt;= 20}, t],
+			NMaximize[{#1[t], 0 &lt; t &lt;= 20}, t]} &amp;)[Values[sol][[1, 1]]],
+		yRange = (First /@ {NMinimize[{#1[t], 0 &lt; t &lt;= 20}, t],
+			NMaximize[{#1[t], 0 &lt; t &lt;= 20}, t]} &amp;)[Values[sol][[1, 2]]],
+		padding = 1/2, streamPlot, parametricPlot},
+
+	streamPlot = StreamPlot[
+		Evaluate[{a x - b x y, -c y + d x y} /. params],
+		{x, 0, Last@xRange}, {y, 0, Last@yRange}, StreamScale -&gt; 1/10,
+		StreamColorFunction -&gt; "GrayTones", PlotLegends -&gt; Automatic];
+
+	parametricPlot =
+		ParametricPlot[Evaluate[{x[t], y[t]} /. sol], {t, 0, 20},
+		AspectRatio -&gt; True, PlotStyle -&gt; Lighter[Blue, 1/2]];
+
+	Show[{streamPlot, parametricPlot}, FrameLabel -&gt; {"x", "y"},
+		PlotTheme -&gt; "Scientific", PlotRange -&gt; {xRange, yRange},
+		PlotRangePadding -&gt; padding]
+	]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-09.png" alt="Output" width="407" height="362" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-09-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-09-sm.png 480w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-09-md.png 768w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-09.png 815w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
+<details class="post__fold post__fold--4"><summary><span class="fold-handle" title="Open or close this section"></span><h4><em>Bonus:</em> Explore it yourself using <code>Manipulate</code></h4></summary>
+<p>Take a minute to familiarise yourself with the two-species model and its behaviour by playing with its parameters in the interactive examples below!</p>
+<p><em>Explore the model in the time domain:</em></p>
+<div class="wl-cell" data-hide="input">
+<pre><code class="language-wolfram" data-raw-code="Manipulate[
+	With[{sol = NDSolve[
+		lotkaVolterra[{xInit, yInit}, {a, b, c, d}],
+		{x, y}, {t, 0, dur}]},
+		Quiet@Plot[Evaluate[{x[t], y[t]} /. sol], {t, 0, 20},
+			PlotRange -> All, PlotLegends -> {&quot;x&quot;, &quot;y&quot;},
+			PlotStyle -> {Lighter[Blue, 1/2], Lighter[Red, 1/2]},
+			PlotTheme -> &quot;Scientific&quot;]
+		],
+	{{xInit, 10}, 0, 20},
+	{{yInit, 5}, 0, 20}, Delimiter,
+	{{a, 1.5}, 0, 10},
+	{{b, 1}, 0, 10},
+	{{c, 3}, 0, 10},
+	{{d, 1}, 0, 10}, Delimiter,
+	{{dur, 20}, 0, 100},Sequence[SaveDefinitions -> True, ControlPlacement -> Left]]">Manipulate[
+	With[{sol = NDSolve[
+		lotkaVolterra[{xInit, yInit}, {a, b, c, d}],
+		{x, y}, {t, 0, dur}]},
+		Quiet@Plot[Evaluate[{x[t], y[t]} /. sol], {t, 0, 20},
+			PlotRange -&gt; All, PlotLegends -&gt; {"x", "y"},
+			PlotStyle -&gt; {Lighter[Blue, 1/2], Lighter[Red, 1/2]},
+			PlotTheme -&gt; "Scientific"]
+		],
+	{{xInit, 10}, 0, 20},
+	{{yInit, 5}, 0, 20}, Delimiter,
+	{{a, 1.5}, 0, 10},
+	{{b, 1}, 0, 10},
+	{{c, 3}, 0, 10},
+	{{d, 1}, 0, 10}, Delimiter,
+	{{dur, 20}, 0, 100},<span class="wl-keep"><span class="wl-assoc-container" style="--lead:2ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Sequence[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Sequence[SaveDefinitions -&gt; True, ControlPlacement -&gt; Left]</span><span class="wl-assoc-text" style="display: none !important;">Sequence[SaveDefinitions -&gt; True, ControlPlacement -&gt; Left]</span></span>]</span></code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-11.png" alt="Output" width="692" height="288" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-11-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-11-sm.png 480w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-11-md.png 768w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-11-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
+<p><em>Explore it in state space:</em></p>
+<div class="wl-cell" data-hide="input">
+<pre><code class="language-wolfram" data-raw-code="Manipulate[
+	Quiet@Module[
+		{sol = NDSolve[
+			lotkaVolterra[{xInit, yInit}, {a, b, c, d}],
+			{x, y}, {t, 0, dur}],
+			xRange, yRange, padding = 1/2, streamPlot, parametricPlot},
+
+		xRange = (
+			Map[
+				First,
+				{NMinimize[{#[t], 0 < t <= 20}, t], NMaximize[{#[t], 0 < t <= 20}, t]}] &amp;)[Values[sol][[1, 1]]];
+		yRange = (
+			Map[
+				First,
+				{NMinimize[{#[t], 0 < t <= 20}, t], NMaximize[{#[t], 0 < t <= 20}, t]}] &amp;)[Values[sol][[1, 2]]];
+
+		streamPlot = StreamPlot[
+			Evaluate[{a x - b x y, -c y + d x y}],
+			{x, 0, Last@xRange}, {y, 0, Last@yRange},Sequence[
+				StreamScale -> 1/10,
+				StreamColorFunction -> &quot;GrayTones&quot;,
+				PlotLegends -> Automatic]];
+
+		parametricPlot =
+			ParametricPlot[
+			Evaluate[{x[t], y[t]} /. sol], {t, 0, 20},Sequence[AspectRatio -> True, PlotStyle -> Lighter[Blue, 1/2]]];
+
+		Show[{streamPlot, parametricPlot}, FrameLabel -> {&quot;x&quot;, &quot;y&quot;},
+			PlotTheme -> &quot;Scientific&quot;, PlotRange -> {xRange, yRange},
+			PlotRangePadding -> padding]
+		],
+	{{xInit, 10}, 0, 20},
+	{{yInit, 5}, 0, 20},
+	{{a, 1.5}, 0, 10},
+	{{b, 1}, 0, 10},
+	{{c, 3}, 0, 10},
+	{{d, 1}, 0, 10},
+	{{dur, 20}, 0, 100},Sequence[SaveDefinitions -> True, ControlPlacement -> Left]]">Manipulate[
+	Quiet@Module[
+		{sol = NDSolve[
+			lotkaVolterra[{xInit, yInit}, {a, b, c, d}],
+			{x, y}, {t, 0, dur}],
+			xRange, yRange, padding = 1/2, streamPlot, parametricPlot},
+
+		xRange = <span class="wl-keep"><span class="wl-assoc-container" style="--lead:4ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">{…}</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">(
+	Map[
+		First,
+		{NMinimize[{#[t], 0 &lt; t &lt;= 20}, t], NMaximize[{#[t], 0 &lt; t &lt;= 20}, t]}] &amp;)[Values[sol][[1, 1]]]</span><span class="wl-assoc-text" style="display: none !important;">(
+	Map[
+		First,
+		{NMinimize[{#[t], 0 &lt; t &lt;= 20}, t], NMaximize[{#[t], 0 &lt; t &lt;= 20}, t]}] &amp;)[Values[sol][[1, 1]]]</span></span>;</span>
+		yRange = <span class="wl-keep"><span class="wl-assoc-container" style="--lead:4ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">{…}</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">(
+	Map[
+		First,
+		{NMinimize[{#[t], 0 &lt; t &lt;= 20}, t], NMaximize[{#[t], 0 &lt; t &lt;= 20}, t]}] &amp;)[Values[sol][[1, 2]]]</span><span class="wl-assoc-text" style="display: none !important;">(
+	Map[
+		First,
+		{NMinimize[{#[t], 0 &lt; t &lt;= 20}, t], NMaximize[{#[t], 0 &lt; t &lt;= 20}, t]}] &amp;)[Values[sol][[1, 2]]]</span></span>;</span>
+
+		streamPlot = StreamPlot[
+			Evaluate[{a x - b x y, -c y + d x y}],
+			{x, 0, Last@xRange}, {y, 0, Last@yRange},<span class="wl-keep"><span class="wl-assoc-container" style="--lead:6ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Sequence[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Sequence[
+	StreamScale -&gt; 1/10,
+	StreamColorFunction -&gt; "GrayTones",
+	PlotLegends -&gt; Automatic]</span><span class="wl-assoc-text" style="display: none !important;">Sequence[
+	StreamScale -&gt; 1/10,
+	StreamColorFunction -&gt; "GrayTones",
+	PlotLegends -&gt; Automatic]</span></span>];</span>
+
+		parametricPlot =
+			ParametricPlot[
+			Evaluate[{x[t], y[t]} /. sol], {t, 0, 20},<span class="wl-keep"><span class="wl-assoc-container" style="--lead:6ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Sequence[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Sequence[AspectRatio -&gt; True, PlotStyle -&gt; Lighter[Blue, 1/2]]</span><span class="wl-assoc-text" style="display: none !important;">Sequence[AspectRatio -&gt; True, PlotStyle -&gt; Lighter[Blue, 1/2]]</span></span>];</span>
+
+		Show[{streamPlot, parametricPlot}, FrameLabel -&gt; {"x", "y"},
+			PlotTheme -&gt; "Scientific", PlotRange -&gt; {xRange, yRange},
+			PlotRangePadding -&gt; padding]
+		],
+	{{xInit, 10}, 0, 20},
+	{{yInit, 5}, 0, 20},
+	{{a, 1.5}, 0, 10},
+	{{b, 1}, 0, 10},
+	{{c, 3}, 0, 10},
+	{{d, 1}, 0, 10},
+	{{dur, 20}, 0, 100},<span class="wl-keep"><span class="wl-assoc-container" style="--lead:2ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Sequence[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Sequence[SaveDefinitions -&gt; True, ControlPlacement -&gt; Left]</span><span class="wl-assoc-text" style="display: none !important;">Sequence[SaveDefinitions -&gt; True, ControlPlacement -&gt; Left]</span></span>]</span></code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-13.png" alt="Output" width="701" height="426" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-13-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-13-sm.png 480w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-13-md.png 768w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-13-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
+</details>
 </details>
 </details>
 <details class="post__fold post__fold--2" open><summary><span class="fold-handle" title="Open or close this section"></span><h2>Relationships and Food Webs</h2></summary>
 <details class="post__fold post__fold--3" open><summary><span class="fold-handle" title="Open or close this section"></span><h3>Predation Relationships and Food Webs</h3></summary>
-<p>Suppose we would like to extend our model to three or more species. For a given <em>n</em>-species system, will need too keep track of the <strong>relationships</strong> between species, and their <strong>effects</strong> on one another. We will discuss two ways of storing this information: one to facilitate our conceptual understanding of model configurations, and the other to facilitate the process of building the model system of ODEs. We will discuss the first of these ways here.</p>
-<p>Notice that as the number of species n in our model grows, so does the number of possible relationships between species (at a rate of 2^<em>n</em>, or 2^(<em>n</em>-1) if we assume the absence of cannibalism in the community). The number of possible combinations of relationships also grows without bounds (at a rate of 2^(<em>n</em>^2), or 2^((<em>n</em>-1)^2)without cannibalism). A set of predation relationships between species is known as a food web.</p>
+<p>Suppose we would like to extend our model to three or more species. For a given <em>n</em>-species system, we will need to keep track of the <strong>relationships</strong> between species, and their <strong>effects</strong> on one another. We will discuss two ways of storing this information: one to facilitate our conceptual understanding of model configurations, and the other to facilitate the process of building the model system of ODEs. We will discuss the first of these ways here.</p>
+<p>Notice that as the number of species <em>n</em> in our model grows, so does the number of possible relationships between species (at a rate of 2<sup><em>n</em></sup>, or 2<sup><em>n</em>−1</sup> if we assume the absence of cannibalism in the community). The number of possible combinations of relationships also grows without bounds (at a rate of 2<sup><em>n</em>²</sup>, or 2<sup>(<em>n</em>−1)²</sup> without cannibalism). A set of predation relationships between species is known as a food web.</p>
 <p>In a food web, predation relationships are usually represented as arrows from prey to predator species, representing transfer of energy up the web’s component food chains.</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.15.55.png" alt="Screenshot 2024 05 01 at 13.15.55" width="234" height="278" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.15.55-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.15.55-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.15.55.png 596w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<p>Since food webs are graphs, we can express them directly in the Wolfram Language using Graph objects (see documentation: <code>[Graph](https://reference.wolfram.com/language/ref/Graph.html)</code>). Not all food web configurations will be ecologically meaningful, and some will be analogous to one-another, but expressing them like this helps to get a strong qualitative impression of the relationships they depict (Are we modelling a really simple web, or is it very complicated? How tangled is it? How loopy? How close together are the species? Do they form clusters? And so on). We can also answer questions about the food web parameter spaces. For instance: what structurally distinct categories of 3-species food web are there?</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.17.56.png" alt="Screenshot 2024 05 01 at 13.17.56" width="481" height="577" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.17.56-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.17.56-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.17.56-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.17.56-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<p><em>A simple 3-species food web:</em></p>
+<div class="wl-cell" data-hide="input">
+<pre><code class="language-wolfram" data-raw-code="GraphPlot[Graph[{1 -> 2, 1 -> 3, 2 -> 3},
+	VertexLabels -> Thread[Range[3] -> {&quot;Fish&quot;, &quot;Bigger fish&quot;, &quot;Shark&quot;}],
+	ImageSize -> Small, PlotTheme -> &quot;Monochrome&quot;],
+	PlotRangePadding -> 1/4]">GraphPlot[Graph[{1 -&gt; 2, 1 -&gt; 3, 2 -&gt; 3},
+	VertexLabels -&gt; Thread[Range[3] -&gt; {"Fish", "Bigger fish", "Shark"}],
+	ImageSize -&gt; Small, PlotTheme -&gt; "Monochrome"],
+	PlotRangePadding -&gt; 1/4]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-16.png" alt="Output" width="116" height="184" loading="lazy" /></figure>
+</div>
+</div>
+<p>Since food webs are graphs, we can express them directly in the Wolfram Language using Graph objects (see documentation: <a href="https://reference.wolfram.com/language/ref/Graph.html"><code>Graph</code></a>). Not all food web configurations will be ecologically meaningful, and some will be analogous to one-another, but expressing them like this helps to get a strong qualitative impression of the relationships they depict (Are we modelling a really simple web, or is it very complicated? How tangled is it? How loopy? How close together are the species? Do they form clusters? And so on). We can also answer questions about the food web parameter spaces. For instance: what structurally distinct categories of 3-species food web are there?</p>
+<p><em>Categories of three species food webs (Hsu, Ruan, and Yang 2015):</em></p>
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-categories.png" alt="Output" width="367" height="463" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-categories-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-categories-sm.png 480w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-categories.png 734w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
 </details>
-<details class="post__fold post__fold--3" open><summary><span class="fold-handle" title="Open or close this section"></span><h3>Aside: What species relationships are possible in an <em>n</em>-species system?</h3></summary>
-<p>We can write a function to generate the possible predation configurations for a species in an n-species food web.</p>
+<details class="post__fold post__fold--3" open><summary><span class="fold-handle" title="Open or close this section"></span><h3><em>Aside:</em> What species relationships are possible in an <em>n</em>-species system?</h3></summary>
+<p>We can write a function to generate the possible predation configurations for a species in an <em>n</em>-species food web:</p>
 <p><em>Predation configurations for a species in an n-species food web:</em></p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.18.42.png" alt="Screenshot 2024 05 01 at 13.18.42" width="1568" height="514" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.18.42-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.18.42-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.18.42-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.18.42-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<p>In a 3-species food web, the predation relationship configurations for a species N1 are:</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-15.18.48.png" alt="Screenshot 2024 05 01 at 15.18.48" width="276" height="414" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-15.18.48-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-15.18.48-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-15.18.48.png 586w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="ClearAll[predationConfigs]
+Options[predationConfigs] = {&quot;ID&quot; -> 1, &quot;Cannibalism&quot; -> True};
+
+predationConfigs[n_Integer?Positive, OptionsPattern[]] :=
+	DeleteDuplicates@Map[
+	Rule @@@ If[TrueQ[OptionValue[&quot;Cannibalism&quot;]],
+		#, DeleteCases[#, {#, #} &amp;@OptionValue[&quot;ID&quot;]]] &amp;@
+		Thread[{#, OptionValue[&quot;ID&quot;]}] &amp;,
+	DeleteDuplicates[Sort /@ Permutations[Range[n], n]]]">ClearAll[predationConfigs]
+Options[predationConfigs] = {"ID" -&gt; 1, "Cannibalism" -&gt; True};
+
+predationConfigs[n_Integer?Positive, OptionsPattern[]] :=
+	DeleteDuplicates@Map[
+	Rule @@@ If[TrueQ[OptionValue["Cannibalism"]],
+		#, DeleteCases[#, {#, #} &amp;@OptionValue["ID"]]] &amp;@
+		Thread[{#, OptionValue["ID"]}] &amp;,
+	DeleteDuplicates[Sort /@ Permutations[Range[n], n]]]</code></pre>
+</div>
+<p>In a 3-species food web, the predation relationship configurations for a species <em>N</em><sub>1</sub> are:</p>
+<div class="wl-cell" data-hide="input">
+<pre><code class="language-wolfram" data-raw-code="Transpose@
+	Dataset[AssociationThread[{&quot;Non-cannibalistic&quot;, &quot;Cannibalistic&quot;},
+	GatherBy[
+		With[{n = 3},
+			Map[Graph[{1}, #, ImageSize -> Tiny, PlotRangePadding -> 1/10^3,
+				VertexLabels ->
+					Thread[(#1 -> Subscript[N, #1] &amp;) /@ VertexList[#1]],
+				PlotTheme -> &quot;Monochrome&quot;, VertexStyle -> LightGray] &amp;,
+				predationConfigs[n, &quot;Cannibalism&quot; -> True]]],
+		Length[Cases[EdgeList[#], a_ \[DirectedEdge] a_]] > 0 &amp;]]]">Transpose@
+	Dataset[AssociationThread[{"Non-cannibalistic", "Cannibalistic"},
+	GatherBy[
+		With[{n = 3},
+			Map[Graph[{1}, #, ImageSize -&gt; Tiny, PlotRangePadding -&gt; 1/<span class="wl-form" data-code="10^3">10<sup>3</sup></span>,
+				VertexLabels -&gt;
+					Thread[(#1 -&gt; <span class="wl-form" data-code="Subscript[N, #1]">N<sub>#1</sub></span> &amp;) /@ VertexList[#1]],
+				PlotTheme -&gt; "Monochrome", VertexStyle -&gt; LightGray] &amp;,
+				predationConfigs[n, "Cannibalism" -&gt; True]]],
+		Length[Cases[EdgeList[#], a_ <span class="wl-form" data-code="\[DirectedEdge]">→</span> a_]] &gt; 0 &amp;]]]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-20.png" alt="Output" width="228" height="323" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-20-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-20.png 456w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
 <p>We can sample possible food web configurations randomly, but this will rarely yield realistic food webs for most contexts. Instead, we might restrict configurations to a subset of forms that fit our criteria, or we might simply look to real world systems for examples.</p>
 <p><em>Random valid 3-species food webs (with cannibalism):</em></p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.19.19.png" alt="Screenshot 2024 05 01 at 13.19.19" width="1498" height="282" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.19.19-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.19.19-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.19.19-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.19.19-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="input">
+<pre><code class="language-wolfram" data-raw-code="SeedRandom[&quot;a&quot;];
+Row@Table[
+	With[{n = 3}, GraphPlot[#, ImageSize -> Tiny] &amp;@Flatten[Table[
+		RandomChoice[predationConfigs[3, &quot;ID&quot; -> i]], {i, n}]]],
+	5]">SeedRandom["a"];
+Row@Table[
+	With[{n = 3}, GraphPlot[#, ImageSize -&gt; Tiny] &amp;@Flatten[Table[
+		RandomChoice[predationConfigs[3, "ID" -&gt; i]], {i, n}]]],
+	5]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-22.png" alt="Output" width="496" height="82" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-22-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-22-sm.png 480w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-22-md.png 768w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-22.png 992w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
 <p><em>Random valid 3-species food webs (without cannibalism):</em></p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.19.48.png" alt="Screenshot 2024 05 01 at 13.19.48" width="1526" height="298" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.19.48-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.19.48-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.19.48-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.19.48-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="input">
+<pre><code class="language-wolfram" data-raw-code="SeedRandom[&quot;a&quot;];
+Row@Table[
+	With[{n = 3}, GraphPlot[#, ImageSize -> Tiny] &amp;@Flatten[Table[
+		RandomChoice[
+			predationConfigs[3, &quot;ID&quot; -> i, &quot;Cannibalism&quot; -> False]], {i, n}]]],
+	5]">SeedRandom["a"];
+Row@Table[
+	With[{n = 3}, GraphPlot[#, ImageSize -&gt; Tiny] &amp;@Flatten[Table[
+		RandomChoice[
+			predationConfigs[3, "ID" -&gt; i, "Cannibalism" -&gt; False]], {i, n}]]],
+	5]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-24.png" alt="Output" width="496" height="84" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-24-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-24-sm.png 480w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-24-md.png 768w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-24.png 992w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
 </details>
 <details class="post__fold post__fold--3" open><summary><span class="fold-handle" title="Open or close this section"></span><h3>Species to Species Effects Representation: The Community Matrix</h3></summary>
 <p>Whereas graphs are great at helping us intuit the nature of interactions in a community, we typically express interactions in n-species Lotka-Volterra models using a matrix of interaction coefficients called an <em>interaction matrix</em>. A perk of this strategy is that it allows us to write the generalised Lotka-Volterra model in a condensed form using linear algebra. We will discuss this condensed form shortly. When the matrix stores the effects of species on other species growth rates, we call this matrix a <em>community matrix</em>.</p>
-<p>Community matrices are a key concept in quantitative ecology and are used in many competition and predation models. A community matrix A is a square matrix where each element represents the interaction strength between pairs of species in an ecological community. Each cell <em>A[i,j]</em> represents the effect of the average species <em>j</em> individual on species <em>i</em>’s population growth rate (Novak et al. 2016). The principal diagonal of the matrix captures the species self-interactions, which we usually assume to be negative, to capture the effect of interspecific competition. This constrains species growth in the absence of prey, imposing implicit instantaneous carrying capacities of the system for different species.</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.21.29.png" alt="Screenshot 2024 05 01 at 13.21.29" width="354" height="120" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.21.29-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.21.29-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.21.29-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.21.29.png 860w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<p>Note that values in an interaction matrix don’t necessarily correspond to predation relationships. If both <em>A[i,j]</em> and <em>A[j,i]</em> are negative, then the two species are considered to be in direct competition with one another as they negatively affect each other’s population. If <em>A[i,j]</em> is positive but <em>A[i,j]</em> is negative then species <em>i</em> is a predator or parasite of species <em>j</em>, since <em>i</em>’s population grows at <em>j</em>’s expense (Positive values for <em>A[i,j] </em>and <em>A[j,i] </em>would be considered mutualism, but we won’t go into that).</p>
-<p>To translate between community matrices and food webs, I have implemented some simple tools which you can find definitions for in the original version of this post.</p>
+<p>Community matrices are a key concept in quantitative ecology and are used in many competition and predation models. A community matrix A is a square matrix where each element represents the interaction strength between pairs of species in an ecological community. Each cell <em>A</em><sub><em>i,j</em></sub> represents the effect of the average species <em>j</em> individual on species <em>i</em>’s population growth rate (Novak et al. 2016). The principal diagonal of the matrix captures the species self-interactions, which we usually assume to be negative, to capture the effect of interspecific competition. This constrains species growth in the absence of prey, imposing implicit instantaneous carrying capacities of the system for different species.</p>
+<p><em>An example Community/Interaction matrix:</em></p>
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-matrix.png" alt="Community matrix" width="146" height="56" loading="lazy" /></figure>
+<p>Note that values in an interaction matrix don’t necessarily correspond to predation relationships. If both <em>A</em><sub><em>i,j</em></sub> and <em>A</em><sub><em>j,i</em></sub> are negative, then the two species are considered to be in direct competition with one another as they negatively affect each other’s population. If <em>A</em><sub><em>i,j</em></sub> is positive but <em>A</em><sub><em>j,i</em></sub> is negative then species <em>i</em> is a predator or parasite of species <em>j</em>, since <em>i</em>’s population grows at <em>j</em>’s expense (Positive values for <em>A</em><sub><em>i,j</em></sub> and <em>A</em><sub><em>j,i</em></sub> would be considered mutualism, but we won’t go into that).</p>
+<p>In the following sections, I have implemented some simple tools to translate between community matrices and food webs.</p>
+<details class="post__fold post__fold--4"><summary><span class="fold-handle" title="Open or close this section"></span><h4><em>Implementation:</em> Constructing Community Matrices</h4></summary>
+<p>First, here are a few ways to construct a community matrix:</p>
+<p><em>Construct a community matrix from a list of (relationship ⇒ effect) rules:</em></p>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="ClearAll[CommunityMatrix]
+CommunityMatrix[effects_List] := With[{n = VertexCount[effects]},
+	Normal[SparseArray[Map[List @@ #1 -> #2 &amp; @@ # &amp;, effects]]]
+	]
+
+(*CommunityMatrix[{1\[UndirectedEdge]2->0,1\[DirectedEdge]3->0,2\[DirectedEdge]3->0,2\[DirectedEdge]1->0,3\[DirectedEdge]1->0,3\[DirectedEdge]2->0}]*)">ClearAll[CommunityMatrix]
+CommunityMatrix[effects_List] := With[{n = VertexCount[effects]},
+	Normal[SparseArray[Map[List @@ #1 -&gt; #2 &amp; @@ # &amp;, effects]]]
+	]
+
+(*CommunityMatrix[{1<span class="wl-form" data-code="\[UndirectedEdge]">↔</span>2-&gt;0,1<span class="wl-form" data-code="\[DirectedEdge]">→</span>3-&gt;0,2<span class="wl-form" data-code="\[DirectedEdge]">→</span>3-&gt;0,2<span class="wl-form" data-code="\[DirectedEdge]">→</span>1-&gt;0,3<span class="wl-form" data-code="\[DirectedEdge]">→</span>1-&gt;0,3<span class="wl-form" data-code="\[DirectedEdge]">→</span>2-&gt;0}]*)</code></pre>
+</div>
+<p><em>Construct a community matrix from a list of relationship effects on predators <code>onPredators</code>, a list of relationship effects on prey <code>onPrey</code>, and an optional list of intraspecific competition effects <code>onSelf</code>:</em></p>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="CommunityMatrix[onPredators_List, onPrey_List,
+	onSelf_List : Nothing] :=
+	CommunityMatrix[Flatten[{onPredators, onPrey, \[Gamma]}]]
+
+(*CommunityMatrix[
+{1\[DirectedEdge]2->0,1\[DirectedEdge]3->0,2\[DirectedEdge]3->0},
+{2\[DirectedEdge]1->0,3\[DirectedEdge]1->0,3\[DirectedEdge]2->0}]*)">CommunityMatrix[onPredators_List, onPrey_List,
+	onSelf_List : Nothing] :=
+	CommunityMatrix[Flatten[{onPredators, onPrey, <span class="wl-form" data-code="\[Gamma]">γ</span>}]]
+
+(*CommunityMatrix[
+{1<span class="wl-form" data-code="\[DirectedEdge]">→</span>2-&gt;0,1<span class="wl-form" data-code="\[DirectedEdge]">→</span>3-&gt;0,2<span class="wl-form" data-code="\[DirectedEdge]">→</span>3-&gt;0},
+{2<span class="wl-form" data-code="\[DirectedEdge]">→</span>1-&gt;0,3<span class="wl-form" data-code="\[DirectedEdge]">→</span>1-&gt;0,3<span class="wl-form" data-code="\[DirectedEdge]">→</span>2-&gt;0}]*)</code></pre>
+</div>
+<p><em>Construct a community matrix from webs of interaction effects on predators, prey, and self-effects:</em></p>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="CommunityMatrix[onPredators_Graph, onPrey_Graph,
+	onSelf_Graph : Nothing] := With[{effects = Flatten[
+	Thread[EdgeList[#] -> PropertyValue[#, EdgeWeight]] &amp; /@
+		{onPredators, onPrey, onSelf}]},
+	CommunityMatrix[effects]]
+
+CommunityMatrix[{onPredators_Graph, onPrey_Graph}] :=
+	CommunityMatrix[onPredators, onPrey]
+CommunityMatrix[{onPredators_Graph, onPrey_Graph,
+	onSelf_Graph : Nothing}] :=
+	CommunityMatrix[onPredators, onPrey, onSelf]
+
+(*CommunityMatrix[onPredators,onPrey]*)">CommunityMatrix[onPredators_Graph, onPrey_Graph,
+	onSelf_Graph : Nothing] := With[{effects = Flatten[
+	Thread[EdgeList[#] -&gt; PropertyValue[#, EdgeWeight]] &amp; /@
+		{onPredators, onPrey, onSelf}]},
+	CommunityMatrix[effects]]
+
+CommunityMatrix[{onPredators_Graph, onPrey_Graph}] :=
+	CommunityMatrix[onPredators, onPrey]
+CommunityMatrix[{onPredators_Graph, onPrey_Graph,
+	onSelf_Graph : Nothing}] :=
+	CommunityMatrix[onPredators, onPrey, onSelf]
+
+(*CommunityMatrix[onPredators,onPrey]*)</code></pre>
+</div>
+<p><em>Construct a community matrix from an association containing relationship effect-weighted food webs or the equivalent weighted adjacency matrices:</em></p>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="CommunityMatrix[effects_Association] :=
+	With[{head = Head[First[effects]]}, Which[
+	head === Graph, CommunityMatrix[Values[effects]],
+	head === List, Total[Values[effects]]]] /;
+	TrueQ[Equal @@ (Head /@ Values[effects])]
+
+(*CommunityMatrix[model4Webs[[1]]]*)">CommunityMatrix[effects_Association] :=
+	With[{head = Head[First[effects]]}, Which[
+	head === Graph, CommunityMatrix[Values[effects]],
+	head === List, Total[Values[effects]]]] /;
+	TrueQ[Equal @@ (Head /@ Values[effects])]
+
+(*CommunityMatrix[model4Webs[[1]]]*)</code></pre>
+</div>
+</details>
+<details class="post__fold post__fold--4"><summary><span class="fold-handle" title="Open or close this section"></span><h4><em>Implementation:</em> Extracting information from the Community Matrix</h4></summary>
+<p>We might also like to recover information from community matrices. Here are a few functions to help with that too:</p>
+<p><em>Construct a weighted graph representing the interactions specified in a community matrix:</em></p>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="ClearAll[CommunityMatrixGraph]
+CommunityMatrixGraph[mat_List] :=
+	WeightedAdjacencyGraph[ReplaceAll[mat, 0 -> \[Infinity]],
+	Sequence[
+		EdgeLabels -> &quot;EdgeWeight&quot;,
+		VertexLabels -> With[
+			{l = Length[mat]},
+			If[l > 26, Range[l], Thread[Range[l] -> Take[Alphabet[], -l]]]],
+		PlotTheme -> &quot;Monochrome&quot;]]
+
+(*CommunityMatrixGraph[{{-2,-1,0},{0,-1,-2},{-2.6,-1.6,-3}}]*)">ClearAll[CommunityMatrixGraph]
+CommunityMatrixGraph[mat_List] :=
+	WeightedAdjacencyGraph[ReplaceAll[mat, 0 -&gt; <span class="wl-form" data-code="\[Infinity]">∞</span>],
+	<span class="wl-keep"><span class="wl-assoc-container" style="--lead:2ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Sequence[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Sequence[
+	EdgeLabels -&gt; "EdgeWeight",
+	VertexLabels -&gt; With[
+		{l = Length[mat]},
+		If[l &gt; 26, Range[l], Thread[Range[l] -&gt; Take[Alphabet[], -l]]]],
+	PlotTheme -&gt; "Monochrome"]</span><span class="wl-assoc-text" style="display: none !important;">Sequence[
+	EdgeLabels -&gt; "EdgeWeight",
+	VertexLabels -&gt; With[
+		{l = Length[mat]},
+		If[l &gt; 26, Range[l], Thread[Range[l] -&gt; Take[Alphabet[], -l]]]],
+	PlotTheme -&gt; "Monochrome"]</span></span>]</span>
+
+(*CommunityMatrixGraph[{{-2,-1,0},{0,-1,-2},{-2.6,-1.6,-3}}]*)</code></pre>
+</div>
 </details>
 </details>
-<details class="post__fold post__fold--2" open><summary><span class="fold-handle" title="Open or close this section"></span><h2>Generalised Lotka-Volterra: How Does it Work?</h2></summary>
+</details>
+<details class="post__fold post__fold--2" open><summary><span class="fold-handle" title="Open or close this section"></span><h2>Three+ species Lotka-Volterra</h2></summary>
+<details class="post__fold post__fold--3" open><summary><span class="fold-handle" title="Open or close this section"></span><h3>Generalised Lotka-Volterra: How Does it Work?</h3></summary>
 <p>We can model competition and predation systems with more than two species using the generalised form of the Lotka-Volterra model, which we write:</p>
 <figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.24.26.png" alt="Screenshot 2024 05 01 at 13.24.26" width="181" height="94" loading="lazy" /></figure>
 <p>where</p>
 <ul>
 <li><em>X</em> is a vector of population sizes or densities.</li>
-<li>The vector <em>f</em> is given by <em>f</em>=<em>r</em>+<em>A</em><em>X</em>, where <em>r</em> is a vector of intrinsic growth rates, and <em>A </em>is the community matrix or interaction matrix of the system.</li>
+<li>The vector <em>f</em> is given by <em>f</em> = <em>r</em> + <em>A X</em>, where <em>r</em> is a vector of intrinsic growth rates, and <em>A</em> is the community matrix or interaction matrix of the system.</li>
 </ul>
-<p>We will define the intrinsic growth rates slightly differently from our approach for the two-species model, as we assume that each species has a positive intrinsic growth rate. We account for the negative effect of a species' intraspecific competition in the absence of food (on its intrinsic growth rates) in the diagonal of the community matrix.<br/></p>
+<p>We will define the intrinsic growth rates slightly differently from our approach for the two-species model, as we assume that each species has a positive intrinsic growth rate. We account for the negative effect of a species' intraspecific competition in the absence of food (on its intrinsic growth rates) in the diagonal of the community matrix.</p>
 </details>
-<details class="post__fold post__fold--2" open><summary><span class="fold-handle" title="Open or close this section"></span><h2>Three Species Lotka-Volterra in the Wolfram Language</h2></summary>
-<p>First, let's define a function to generate ODEs for an n-species Lotka-Volterra model:</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-13.23.34.png" alt="Screenshot 2024 05 01 at 13.23.34" width="2102" height="886" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.23.34-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.23.34-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.23.34-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-13.23.34-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<details class="post__fold post__fold--3" open><summary><span class="fold-handle" title="Open or close this section"></span><h3>Three Species Lotka-Volterra in the Wolfram Language</h3></summary>
+<details class="post__fold post__fold--4"><summary><span class="fold-handle" title="Open or close this section"></span><h4><em>Implementation:</em> Constructing Generalised Lotka Volterra Systems of ODEs and Vector Fields</h4></summary>
+<p>To build the model, we need to express the differential equations that describe it. We can write a short function to generate these equations for us:</p>
+<p><em>Set up the ODEs and initial conditions describing a n-species Lotka-Volterra model:</em></p>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="ClearAll[GeneralizedLotkaVolterraODEs]
+Options[GeneralizedLotkaVolterraODEs] = {&quot;Variables&quot; -> Automatic};
+
+GeneralizedLotkaVolterraODEs[init_List, r_List,
+	interactionMatrix_List, OptionsPattern[]] :=
+	Module[{unks, eqs, initEqs},
+	If[OptionValue[&quot;Variables&quot;] === Automatic,
+		unks = Array[x[#][t] &amp;, Length[init]],
+		unks = Table[
+			var[t], {var, OptionValue[&quot;Variables&quot;]}]];(*define the unkowns*)
+	eqs =
+		Thread[D[unks, t] ==
+			unks (r + interactionMatrix . unks)];(*write the system of ODEs*)
+	initEqs =
+		Thread[(unks /. t -> 0) ==
+			init];(*write the equations for initial conditions*)
+	{eqs, initEqs}(*return the resulting model setup*)
+	] /; SameQ @@ (Length /@ {init, r, interactionMatrix})
+
+GeneralizedLotkaVolterraODEs[vars_List, init_List, r_List,
+	interactionMatrix_List] := GeneralizedLotkaVolterraODEs[
+	init, r, interactionMatrix, &quot;Variables&quot; -> vars]
+
+(*GeneralizedLotkaVolterraODEs[{x,y,z},{.1,.8,.3},{3,4,7.2},{{-.5,-1.,0.},{0.,-1.,-2.},{-2.6,-1.6,-3.}}]*)">ClearAll[GeneralizedLotkaVolterraODEs]
+Options[GeneralizedLotkaVolterraODEs] = {"Variables" -&gt; Automatic};
+
+GeneralizedLotkaVolterraODEs[init_List, r_List,
+	interactionMatrix_List, OptionsPattern[]] :=
+	Module[{unks, eqs, initEqs},
+	If[OptionValue["Variables"] === Automatic,
+		unks = Array[x[#][t] &amp;, Length[init]],
+		unks = Table[
+			var[t], {var, OptionValue["Variables"]}]];(*define the unkowns*)
+	eqs =
+		Thread[D[unks, t] ==
+			unks (r + interactionMatrix . unks)];(*write the system of ODEs*)
+	initEqs =
+		Thread[(unks /. t -&gt; 0) ==
+			init];(*write the equations for initial conditions*)
+	{eqs, initEqs}(*return the resulting model setup*)
+	] /; SameQ @@ (Length /@ {init, r, interactionMatrix})
+
+GeneralizedLotkaVolterraODEs[vars_List, init_List, r_List,
+	interactionMatrix_List] := GeneralizedLotkaVolterraODEs[
+	init, r, interactionMatrix, "Variables" -&gt; vars]
+
+(*GeneralizedLotkaVolterraODEs[{x,y,z},{.1,.8,.3},{3,4,7.2},{{-.5,-1.,0.},{0.,-1.,-2.},{-2.6,-1.6,-3.}}]*)</code></pre>
+</div>
+<p><em>Example:</em></p>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="Column /@
+	GeneralizedLotkaVolterraODEs[{x, y, z}, {.1, .8, .3}, {3, 4,
+	7.2}, {{-.5, -1., 0.}, {0., -1., -2.}, {-2.6, -1.6, -3.}}]">Column /@
+	GeneralizedLotkaVolterraODEs[{x, y, z}, {.1, .8, .3}, {3, 4,
+	7.2}, {{-.5, -1., 0.}, {0., -1., -2.}, {-2.6, -1.6, -3.}}]</code></pre>
+<div class="wl-out">
+<div class="wl-result"><div class="wl-result-text">x′[t] == x[t] (3. − 0.5 x[t] − 1. y[t])                x[0] == 0.1
+y′[t] == y[t] (4. − 1. y[t] − 2. z[t])                 y[0] == 0.8
+z′[t] == (7.2 − 2.6 x[t] − 1.6 y[t] − 3. z[t]) z[t]    z[0] == 0.3</div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/lotka-volterra-models-in-the-wolfram-language/data/output-32.wl"></button></div>
+</div>
+</div>
+<p>We may also need to study the vector field corresponding to a given model setup.</p>
+<p><em>Construct the vector field describing a configuration of the generalised Lotka-Volterra model:</em></p>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="ClearAll[LotkaVolterraVectorField]
+Options[LotkaVolterraVectorField] = {&quot;Variables&quot; -> Automatic};
+
+LotkaVolterraVectorField[init_List, r_List, interactionMatrix_List,
+	OptionsPattern[]] :=
+	(GeneralizedLotkaVolterraODEs[##] &amp; @@ {init, r, interactionMatrix,
+	If[
+		OptionValue[&quot;Variables&quot;] === Automatic,
+		Nothing,
+		&quot;Variables&quot; -> OptionValue[&quot;Variables&quot;]]})[[1, All, -1]] /. a_[t] -> a
+
+LotkaVolterraVectorField[vars_List, init_List, r_List,
+	interactionMatrix_List] :=
+	LotkaVolterraVectorField[init, r, interactionMatrix,
+	&quot;Variables&quot; -> vars]
+
+(*StreamPlot3D[LotkaVolterraVectorField[{x,y,z},{.1,.8,.3},{3,4,7.2},{{-.5,-1.,0.},{0.,-1.,-2.},{-2.6,-1.6,-3.}}],{x,0,2},{y,0,2},{z,0,2}]*)">ClearAll[LotkaVolterraVectorField]
+Options[LotkaVolterraVectorField] = {"Variables" -&gt; Automatic};
+
+LotkaVolterraVectorField[init_List, r_List, interactionMatrix_List,
+	OptionsPattern[]] :=
+	(GeneralizedLotkaVolterraODEs[##] &amp; @@ {init, r, interactionMatrix,
+	<span class="wl-keep"><span class="wl-assoc-container" style="--lead:2ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">If[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">If[
+	OptionValue["Variables"] === Automatic,
+	Nothing,
+	"Variables" -&gt; OptionValue["Variables"]]</span><span class="wl-assoc-text" style="display: none !important;">If[
+	OptionValue["Variables"] === Automatic,
+	Nothing,
+	"Variables" -&gt; OptionValue["Variables"]]</span></span>})</span>[[1, All, -1]] /. a_[t] -&gt; a
+
+LotkaVolterraVectorField[vars_List, init_List, r_List,
+	interactionMatrix_List] :=
+	LotkaVolterraVectorField[init, r, interactionMatrix,
+	"Variables" -&gt; vars]
+
+(*StreamPlot3D[LotkaVolterraVectorField[{x,y,z},{.1,.8,.3},{3,4,7.2},{{-.5,-1.,0.},{0.,-1.,-2.},{-2.6,-1.6,-3.}}],{x,0,2},{y,0,2},{z,0,2}]*)</code></pre>
+</div>
+<p><em>Example:</em></p>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="Column@LotkaVolterraVectorField[{x, y, z}, {.1, .8, .3}, {3, 4,
+	7.2}, {{-.5, -1., 0.}, {0., -1., -2.}, {-2.6, -1.6, -3.}}]">Column@LotkaVolterraVectorField[{x, y, z}, {.1, .8, .3}, {3, 4,
+	7.2}, {{-.5, -1., 0.}, {0., -1., -2.}, {-2.6, -1.6, -3.}}]</code></pre>
+<div class="wl-out">
+<div class="wl-result"><div class="wl-result-text">x (3. − 0.5 x − 1. y)
+y (4. − 1. y − 2. z)
+(7.2 − 2.6 x − 1.6 y − 3. z) z</div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/lotka-volterra-models-in-the-wolfram-language/data/output-35.wl"></button></div>
+</div>
+</div>
+<p>And finally, it will be helpful to have a function to preview 3-species model trajectories in phase space.</p>
+<p><em>Make a phase space plot of the trajectory of a Lotka-Volterra 3-species model:</em></p>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="ClearAll[LotkaVolterraPhasePortrait3D]
+Options[LotkaVolterraPhasePortrait3D] = {&quot;Variables&quot; -> Automatic,
+	PlotRangePadding -> 1/4, AxesLabel -> Automatic};
+LotkaVolterraPhasePortrait3D[init_List, r_List,
+	interactionMatrix_List, duration_, OptionsPattern[]] := Module[{
+	vars, sol, field, crdBounds},
+
+	vars =
+		If[OptionValue[&quot;Variables&quot;] === Automatic,
+		Array[x[#1] &amp;, Length[init]], OptionValue[&quot;Variables&quot;]];
+	sol =
+		NDSolve[GeneralizedLotkaVolterraODEs[##] &amp; @@ {vars, init, r,
+		interactionMatrix}, vars, {t, 0, duration}];
+	field =
+		LotkaVolterraVectorField[##] &amp; @@ {vars, init, r,
+		interactionMatrix};
+
+	crdBounds = With[{fs = Values[First[sol]]},
+		Table[{-OptionValue[PlotRangePadding],
+			OptionValue[PlotRangePadding]}, 3] +
+			Array[First /@ With[{f = fs[[#]]}, {
+			NMinimize[f[t], #1 < t <= #2, t],
+			NMaximize[f[t], #1 < t <= #2, t]} &amp; @@
+				f[&quot;Domain&quot;][[1]]] &amp;, 3]];
+
+	Show[VectorPlot3D[field, ##,
+		Sequence[
+			PlotTheme -> &quot;Detailed&quot;,
+			VectorStyle -> Directive[Thickness[1/10^3], Opacity[1/10]],
+			VectorColorFunction -> &quot;GrayTones&quot;,
+			VectorPoints -> 6,
+			Lighting -> {{&quot;Ambient&quot;, White}}]] &amp; @@
+			Map[Flatten, Thread[{vars, crdBounds}]],
+		ParametricPlot3D[
+			Evaluate[Table[var[t], {var, vars}] /. sol], {t, 0, duration},
+			PlotStyle -> Directive[Thickness[1/(100 2)], Lighter[Blue, 1/2]]],
+		Sequence[
+			Axes -> True,
+			AxesLabel -> If[
+				OptionValue[AxesLabel] === Automatic,
+				vars,
+				OptionValue[AxesLabel]],
+			BoxRatios -> True]]]
+
+LotkaVolterraPhasePortrait3D[vars_List, init_List, r_List,
+	interactionMatrix_List, duration_?NumericQ, OptionsPattern[]] :=
+	LotkaVolterraPhasePortrait3D @@ {init, r, interactionMatrix,
+	duration,
+	Sequence[
+		&quot;Variables&quot; -> vars,
+		Sequence[
+			AxesLabel -> OptionValue[AxesLabel],
+			PlotRangePadding -> OptionValue[PlotRangePadding]]]}">ClearAll[LotkaVolterraPhasePortrait3D]
+Options[LotkaVolterraPhasePortrait3D] = {"Variables" -&gt; Automatic,
+	PlotRangePadding -&gt; 1/4, AxesLabel -&gt; Automatic};
+LotkaVolterraPhasePortrait3D[init_List, r_List,
+	interactionMatrix_List, duration_, OptionsPattern[]] := Module[{
+	vars, sol, field, crdBounds},
+
+	vars =
+		If[OptionValue["Variables"] === Automatic,
+		Array[x[#1] &amp;, Length[init]], OptionValue["Variables"]];
+	sol =
+		NDSolve[GeneralizedLotkaVolterraODEs[##] &amp; @@ {vars, init, r,
+		interactionMatrix}, vars, {t, 0, duration}];
+	field =
+		LotkaVolterraVectorField[##] &amp; @@ {vars, init, r,
+		interactionMatrix};
+
+	crdBounds = With[{fs = Values[First[sol]]},
+		Table[{-OptionValue[PlotRangePadding],
+			OptionValue[PlotRangePadding]}, 3] +
+			Array[First /@ With[{f = fs[[#]]}, {
+			NMinimize[f[t], #1 &lt; t &lt;= #2, t],
+			NMaximize[f[t], #1 &lt; t &lt;= #2, t]} &amp; @@
+				f["Domain"][[1]]] &amp;, 3]];
+
+	Show[VectorPlot3D[field, ##,
+		<span class="wl-keep"><span class="wl-assoc-container" style="--lead:4ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Sequence[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Sequence[
+	PlotTheme -&gt; "Detailed",
+	VectorStyle -&gt; Directive[Thickness[1/<span class="wl-form" data-code="10^3">10<sup>3</sup></span>], Opacity[1/10]],
+	VectorColorFunction -&gt; "GrayTones",
+	VectorPoints -&gt; 6,
+	Lighting -&gt; {{"Ambient", White}}]</span><span class="wl-assoc-text" style="display: none !important;">Sequence[
+	PlotTheme -&gt; "Detailed",
+	VectorStyle -&gt; Directive[Thickness[1/10^3], Opacity[1/10]],
+	VectorColorFunction -&gt; "GrayTones",
+	VectorPoints -&gt; 6,
+	Lighting -&gt; {{"Ambient", White}}]</span></span>]</span> &amp; @@
+			Map[Flatten, Thread[{vars, crdBounds}]],
+		ParametricPlot3D[
+			Evaluate[Table[var[t], {var, vars}] /. sol], {t, 0, duration},
+			<span class="wl-keep"><span class="wl-assoc-container" style="--lead:6ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">{…}</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">PlotStyle -&gt; Directive[Thickness[1/(100 2)], Lighter[Blue, 1/2]]</span><span class="wl-assoc-text" style="display: none !important;">PlotStyle -&gt; Directive[Thickness[1/(100 2)], Lighter[Blue, 1/2]]</span></span>],</span>
+		<span class="wl-keep"><span class="wl-assoc-container" style="--lead:4ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Sequence[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Sequence[
+	Axes -&gt; True,
+	AxesLabel -&gt; If[
+		OptionValue[AxesLabel] === Automatic,
+		vars,
+		OptionValue[AxesLabel]],
+	BoxRatios -&gt; True]</span><span class="wl-assoc-text" style="display: none !important;">Sequence[
+	Axes -&gt; True,
+	AxesLabel -&gt; If[
+		OptionValue[AxesLabel] === Automatic,
+		vars,
+		OptionValue[AxesLabel]],
+	BoxRatios -&gt; True]</span></span>]]</span>
+
+LotkaVolterraPhasePortrait3D[vars_List, init_List, r_List,
+	interactionMatrix_List, duration_?NumericQ, OptionsPattern[]] :=
+	LotkaVolterraPhasePortrait3D @@ {init, r, interactionMatrix,
+	duration,
+	<span class="wl-keep"><span class="wl-assoc-container" style="--lead:2ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Sequence[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Sequence[
+	"Variables" -&gt; vars,
+	Sequence[
+		AxesLabel -&gt; OptionValue[AxesLabel],
+		PlotRangePadding -&gt; OptionValue[PlotRangePadding]]]</span><span class="wl-assoc-text" style="display: none !important;">Sequence[
+	"Variables" -&gt; vars,
+	Sequence[
+		AxesLabel -&gt; OptionValue[AxesLabel],
+		PlotRangePadding -&gt; OptionValue[PlotRangePadding]]]</span></span>}</span></code></pre>
+</div>
+<p><em>Example:</em></p>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="LotkaVolterraPhasePortrait3D[
+	(*(*List of of state variables*){x,y,z},*)
+	(*Initial conditions*){.1, .8, .3},
+	(*Intrinsic growth rates*){3, 4, 7.2},
+	(*Interaction matrix*)
+	{{-.5, -1., 0.}, {0., -1., -2.}, {-2.6, -1.6, -3.}},
+	100,
+	AxesLabel -> {&quot;Species 1 (x)&quot;, &quot;Species 2 (y)&quot;, &quot;Species 3 (z)&quot;}]">LotkaVolterraPhasePortrait3D[
+	(*(*List of of state variables*){x,y,z},*)
+	(*Initial conditions*){.1, .8, .3},
+	(*Intrinsic growth rates*){3, 4, 7.2},
+	(*Interaction matrix*)
+	{{-.5, -1., 0.}, {0., -1., -2.}, {-2.6, -1.6, -3.}},
+	100,
+	AxesLabel -&gt; {"Species 1 (x)", "Species 2 (y)", "Species 3 (z)"}]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-38.png" alt="Output" width="358" height="304" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-38-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-38-sm.png 480w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-38.png 716w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
+</details>
+<details class="post__fold post__fold--4" open><summary><span class="fold-handle" title="Open or close this section"></span><h4>Numerical Approximation of Generalised Lotka-Volterra Dynamics</h4></summary>
+<p>We can compose the <code>GeneralizedLotkaVolterraODEs</code> function defined in the previous subsection with <code>NDSolve</code> to numerically approximate the trajectories of arbitrary three-species Lotka-Volterra models. The process is the same as for the two-species model.</p>
 <p>We can use <code>GeneralizedLotkaVolterraODEs</code> to generate the system of ODEs for the given initial parameters:</p>
 <ul>
 <li><em>vars</em> - a list of variable names (optional),</li>
@@ -104,34 +776,371 @@
 <li><em>interactionMatrix</em> - a matrix describing community interactions (in our examples, a community matrix)</li>
 </ul>
 <p><em>Generate a system of ODEs for a Generalised Lotka-Volterra model from provided parameters:</em></p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-16.20.24.png" alt="Screenshot 2024 05 01 at 16.20.24" width="582" height="310" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.20.24-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.20.24-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.20.24-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-16.20.24.png 1178w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<p>Using <code>CommunityMatrixGraph</code> (see definition in original post), we can construct a weighted graph from the community matrix to get an idea of the relationships that define the system at a glance.</p>
+<div class="wl-cell" data-hide="input">
+<pre><code class="language-wolfram" data-raw-code="sys = GeneralizedLotkaVolterraODEs[
+	(*List of of state variables*){x, y, z},
+	(*Initial conditions*){.1, .8, .3},
+	(*Intrinsic growth rates*){3, 4, 7.2},
+	(*Interaction matrix*){{-0.5, -1.,
+		0.}, {0., -1., -2.}, {-2.6, -1.6, -3.}}];
+
+Column /@ sys">sys = GeneralizedLotkaVolterraODEs[
+	(*List of of state variables*){x, y, z},
+	(*Initial conditions*){.1, .8, .3},
+	(*Intrinsic growth rates*){3, 4, 7.2},
+	(*Interaction matrix*){{-0.5, -1.,
+		0.}, {0., -1., -2.}, {-2.6, -1.6, -3.}}];
+
+Column /@ sys</code></pre>
+<div class="wl-out">
+<div class="wl-result"><div class="wl-result-text">x′[t] == x[t] (3. − 0.5 x[t] − 1. y[t])                x[0] == 0.1
+y′[t] == y[t] (4. − 1. y[t] − 2. z[t])                 y[0] == 0.8
+z′[t] == (7.2 − 2.6 x[t] − 1.6 y[t] − 3. z[t]) z[t]    z[0] == 0.3</div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/lotka-volterra-models-in-the-wolfram-language/data/output-40.wl"></button></div>
+</div>
+</div>
+<p>Using <code>CommunityMatrixGraph</code>, we can construct a weighted graph from the community matrix to get an idea of the relationships that define the system at a glance.</p>
 <p><em>Visualise the community interactions described by the community matrix:</em></p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-16.22.53.png" alt="Screenshot 2024 05 01 at 16.22.53" width="1278" height="526" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.22.53-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.22.53-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.22.53-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.22.53-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="input">
+<pre><code class="language-wolfram" data-raw-code="CommunityMatrixGraph[{{-0.5, -1., 0.}, {0., -1., -2.}, {-2.6, -1.6, -3.}}] //
+	GraphPlot[#, ImageSize -> Small] &amp;">CommunityMatrixGraph[{{-0.5, -1., 0.}, {0., -1., -2.}, {-2.6, -1.6, -3.}}] //
+	GraphPlot[#, ImageSize -&gt; Small] &amp;</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-42.png" alt="Output" width="178" height="155" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-42-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-42.png 356w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
 <p>And <code>NDSolve</code> to numerically approximate the population trajectories of the model.</p>
 <p><em>Numerical solutions to the model ODEs:</em></p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-16.23.38.png" alt="Screenshot 2024 05 01 at 16.23.38" width="1774" height="390" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.23.38-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.23.38-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.23.38-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.23.38-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="sol3D = NDSolve[(*Equations*)sys, {x, y, z}, {t, 0, 100}]">sol3D = NDSolve[(*Equations*)sys, {x, y, z}, {t, 0, 100}]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-44.png" alt="Output" width="765" height="93" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-44-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-44-sm.png 480w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-44-md.png 768w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-44-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
 <p>We can then plot the solutions in the time domain and state space:</p>
 <p><em>Time domain plot:</em></p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-16.24.12.png" alt="Screenshot 2024 05 01 at 16.24.12" width="1564" height="638" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.24.12-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.24.12-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.24.12-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.24.12-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="Plot[Evaluate[{x[t], y[t], z[t]} /. sol3D], {t, 0, 100},
+	PlotLegends -> Table[&quot;Species &quot; <> ToString[n], {n, 3}]]">Plot[Evaluate[{x[t], y[t], z[t]} /. sol3D], {t, 0, 100},
+	PlotLegends -&gt; Table["Species " &lt;&gt; ToString[n], {n, 3}]]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-46.png" alt="Output" width="453" height="218" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-46-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-46-sm.png 480w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-46-md.png 768w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-46.png 906w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
 <p><em>State space portrait (now in 3D!):</em></p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-16.24.34.png" alt="Screenshot 2024 05 01 at 16.24.34" width="472" height="469" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.24.34-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.24.34-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.24.34-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-16.24.34.png 1036w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="ParametricPlot3D[Evaluate[{x[t], y[t], z[t]} /. sol3D],
+	{t, 0, 100}, AxesLabel -> Table[&quot;Species &quot; <> ToString[n], {n, 3}]]">ParametricPlot3D[Evaluate[{x[t], y[t], z[t]} /. sol3D],
+	{t, 0, 100}, AxesLabel -&gt; Table["Species " &lt;&gt; ToString[n], {n, 3}]]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-48.png" alt="Output" width="358" height="331" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-48-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-48-sm.png 480w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-48.png 717w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
+</details>
+<details class="post__fold post__fold--4" open><summary><span class="fold-handle" title="Open or close this section"></span><h4><em>Bonus:</em> Explore it yourself using <code>Manipulate</code></h4></summary>
+<p>Take a minute to familiarise yourself with the three-species model by playing with its parameters in the interactive examples below. Note, however, that the behaviour is to a large extent determined by the community matrix, and that you do not control this directly in the following demonstrations (although if you unfold the code cells, you can). Note also that these demonstrations will run slower in the browser. Keep these limitations in mind while you explore.</p>
+<p><em>Explore the model in the time domain:</em></p>
+<div class="wl-cell" data-hide="input">
+<pre><code class="language-wolfram" data-raw-code="Manipulate[
+	Module[{
+		x0 = {x01, x02, x03},
+		r = {r1, r2, r3},
+		A = {{-.5, -1., 0.}, {0., -1., -2.}, {-2.6, -1.6, -3.}},
+		unks, sys, sol},
+
+		unks = {x[t], y[t], z[t]};
+		sol = Quiet@
+			NDSolve[GeneralizedLotkaVolterraODEs[{x, y, z}, x0, r, A],
+			unks, {t, 0, dur}];
+
+		Plot[Evaluate[unks /. sol], {t, 0, dur}, PlotRange -> All]
+		],
+	{{x01, .1}, 0, 1}, {{x02, .8}, 0, 1}, {{x03, .3}, 0, 1}, Delimiter,
+	{{r1, 3}, 0, 10}, {{r2, 4}, 0, 10}, {{r3, 7.2}, 0, 10}, Delimiter,
+	{{dur, 100}, 1, 400},Sequence[ControlPlacement -> Left, SaveDefinitions -> True]]">Manipulate[
+	Module[{
+		x0 = {x01, x02, x03},
+		r = {r1, r2, r3},
+		A = {{-.5, -1., 0.}, {0., -1., -2.}, {-2.6, -1.6, -3.}},
+		unks, sys, sol},
+
+		unks = {x[t], y[t], z[t]};
+		sol = Quiet@
+			NDSolve[GeneralizedLotkaVolterraODEs[{x, y, z}, x0, r, A],
+			unks, {t, 0, dur}];
+
+		Plot[Evaluate[unks /. sol], {t, 0, dur}, PlotRange -&gt; All]
+		],
+	{{x01, .1}, 0, 1}, {{x02, .8}, 0, 1}, {{x03, .3}, 0, 1}, Delimiter,
+	{{r1, 3}, 0, 10}, {{r2, 4}, 0, 10}, {{r3, 7.2}, 0, 10}, Delimiter,
+	{{dur, 100}, 1, 400},<span class="wl-keep"><span class="wl-assoc-container" style="--lead:2ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Sequence[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Sequence[ControlPlacement -&gt; Left, SaveDefinitions -&gt; True]</span><span class="wl-assoc-text" style="display: none !important;">Sequence[ControlPlacement -&gt; Left, SaveDefinitions -&gt; True]</span></span>]</span></code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-50.png" alt="Output" width="641" height="285" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-50-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-50-sm.png 480w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-50-md.png 768w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-50-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
+<p><em>Explore it in state space:</em></p>
+<div class="wl-cell" data-hide="input">
+<pre><code class="language-wolfram" data-raw-code="Manipulate[
+	Module[{
+		init = {x01, x02, x03},
+		r = {r1, r2, r3},
+		A = {{-.5, -1., 0.}, {0., -1., -2.}, {-2.6, -1.6, -3.}},
+		unks, sys, sol, dur = dur},
+
+		(*sys=*)Quiet@LotkaVolterraPhasePortrait3D[
+			(*Initial conditions*)init,
+			(*Intrinsic growth rates*)r,
+			(*Interaction matrix*)A,
+			(*Simulation duration*)100,
+			AxesLabel -> {&quot;Species 1 (x)&quot;, &quot;Species 2 (y)&quot;, &quot;Species 3 (z)&quot;}]
+		(*unks={x[t],y[t],z[t]};
+		sol=NDSolve[sys,unks,{t,0,dur}];
+
+		ParametricPlot3D[Evaluate[unks/.sol],{t,0,dur},PlotRange->All]
+		*)],
+	{{x01, .1}, 0, 1}, {{x02, .1}, 0, 1}, {{x03, .1}, 0, 1}, Delimiter,
+	{{r1, 3}, 0, 10}, {{r2, 4}, 0, 10}, {{r3, 7.2}, 0, 10}, Delimiter,
+	{{dur, 40}, 1, 400},Sequence[ControlPlacement -> Left, SaveDefinitions -> True]]">Manipulate[
+	Module[{
+		init = {x01, x02, x03},
+		r = {r1, r2, r3},
+		A = {{-.5, -1., 0.}, {0., -1., -2.}, {-2.6, -1.6, -3.}},
+		unks, sys, sol, dur = dur},
+
+		(*sys=*)Quiet@LotkaVolterraPhasePortrait3D[
+			(*Initial conditions*)init,
+			(*Intrinsic growth rates*)r,
+			(*Interaction matrix*)A,
+			(*Simulation duration*)100,
+			AxesLabel -&gt; {"Species 1 (x)", "Species 2 (y)", "Species 3 (z)"}]
+		(*unks={x[t],y[t],z[t]};
+		sol=NDSolve[sys,unks,{t,0,dur}];
+
+		ParametricPlot3D[Evaluate[unks/.sol],{t,0,dur},PlotRange-&gt;All]
+		*)],
+	{{x01, .1}, 0, 1}, {{x02, .1}, 0, 1}, {{x03, .1}, 0, 1}, Delimiter,
+	{{r1, 3}, 0, 10}, {{r2, 4}, 0, 10}, {{r3, 7.2}, 0, 10}, Delimiter,
+	{{dur, 40}, 1, 400},<span class="wl-keep"><span class="wl-assoc-container" style="--lead:2ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Sequence[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Sequence[ControlPlacement -&gt; Left, SaveDefinitions -&gt; True]</span><span class="wl-assoc-text" style="display: none !important;">Sequence[ControlPlacement -&gt; Left, SaveDefinitions -&gt; True]</span></span>]</span></code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-52.png" alt="Output" width="641" height="350" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-52-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-52-sm.png 480w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-52-md.png 768w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-52-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
+</details>
+</details>
 </details>
 <details class="post__fold post__fold--2" open><summary><span class="fold-handle" title="Open or close this section"></span><h2>Closing Notes: Four species and more</h2></summary>
 <p>The generalised model we have discussed in this short text extends beyond three species systems. In fact, the tools we have developed will allow us to model any finite n-species closed-food web, that is, any system that we can express using a finite number of species initial population sizes, intrinsic growth rates, and interactions. It should be noted that just because we can specify a model does not always mean we can accurately solve for its behaviour: we are restricted by the limits of numerical approximation and our available computational power)</p>
 <p>Still, we can easily model four species webs. Let’s prepare two four species models. We’ll define some weighted webs describing the various interaction effects of our system:</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-16.25.03.png" alt="Screenshot 2024 05 01 at 16.25.03" width="380" height="318" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.25.03-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.25.03-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-16.25.03.png 758w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<p>We can construct the community matrix describing either of these using the <code>CommunityMatrix</code> function defined in the original version of this post. For example, take the first row of interaction webs from the above dataset:</p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2023-10-10-at-15.20.16.png" alt="Screenshot 2023 10 10 at 15.20.16" width="403" height="136" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2023-10-10-at-15.20.16-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2023-10-10-at-15.20.16-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2023-10-10-at-15.20.16.png 724w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<p><em>Time domain plot:</em></p>
-<figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-16.25.51.png" alt="Screenshot 2024 05 01 at 16.25.51" width="1932" height="1216" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.25.51-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.25.51-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.25.51-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.25.51-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure><figure class="post__image post__image--center"><img src="../../media/posts/lotka-volterra-models-in-the-wolfram-language/Screenshot-2024-05-01-at-16.25.31.png" alt="Screenshot 2024 05 01 at 16.25.31" width="1892" height="938" srcset="../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.25.31-xs.png 300w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.25.31-sm.png 480w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.25.31-md.png 768w, ../../media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/Screenshot-2024-05-01-at-16.25.31-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
-<p>To interact with this graphical user interface, head to the original version of this post.</p>
+<div class="wl-cell" data-hide="input">
+<pre><code class="language-wolfram" data-raw-code="fourSpeciesWebs = {
+	<|&quot;onPredators&quot; -> Graph[
+		{1, 2, 3, 4},
+		{1 -> 2, 1 -> 3, 2 -> 3, 2 -> 4, 3 -> 4},
+		EdgeWeight -> {-1.09, -1.52, -0.3168, -0.9792, -0.7191},
+		EdgeLabels -> &quot;EdgeWeight&quot;,
+		VertexLabels -> {1 -> &quot;w&quot;, 2 -> &quot;x&quot;, 3 -> &quot;y&quot;, 4 -> &quot;z&quot;},
+		ImageSize -> Tiny,
+		PlotTheme -> &quot;Monochrome&quot;],
+		&quot;onPrey&quot; -> Graph[
+			{1, 2, 3, 4},
+			{3 -> 1, 4 -> 1, 4 -> 2, 4 -> 3},
+			EdgeWeight -> {-3.5649, -1.5367, -0.6477, -0.4445},
+			EdgeLabels -> &quot;EdgeWeight&quot;,
+			VertexLabels -> {1 -> &quot;w&quot;, 2 -> &quot;x&quot;, 3 -> &quot;y&quot;, 4 -> &quot;z&quot;},
+			ImageSize -> Tiny,
+			PlotTheme -> &quot;Monochrome&quot;],
+		&quot;onSelf&quot; -> Graph[
+			{1, 2, 3, 4},
+			{1 <-> 1, 2 <-> 2, 3 <-> 3, 4 <-> 4},
+			EdgeWeight -> {-1., -0.72, -1.53, -1.27},
+			EdgeLabels -> &quot;EdgeWeight&quot;,
+			VertexLabels -> {1 -> &quot;w&quot;, 2 -> &quot;x&quot;, 3 -> &quot;y&quot;, 4 -> &quot;z&quot;},
+			ImageSize -> Tiny,
+			PlotTheme -> &quot;Monochrome&quot;]|>,
+	<|&quot;onPredators&quot; -> Graph[
+		{1, 2, 3, 4},
+		{1 -> 2, 1 -> 3, 1 -> 4, 2 -> 3, 2 -> 4, 3 -> 4},
+		EdgeWeight -> {-1.09, -1, -0.4, -0.3168, -0.9792, -0.7191},
+		EdgeLabels -> &quot;EdgeWeight&quot;,
+		VertexLabels -> {1 -> &quot;w&quot;, 2 -> &quot;x&quot;, 3 -> &quot;y&quot;, 4 -> &quot;z&quot;},
+		ImageSize -> Tiny,
+		PlotTheme -> &quot;Monochrome&quot;],
+		&quot;onPrey&quot; -> Graph[
+			{1, 2, 3, 4},
+			{3 -> 1, 4 -> 1, 4 -> 2, 4 -> 3},
+			EdgeWeight -> {-3.5649, -1.5367, -0.6477, -0.4445},
+			EdgeLabels -> &quot;EdgeWeight&quot;,
+			VertexLabels -> {1 -> &quot;w&quot;, 2 -> &quot;x&quot;, 3 -> &quot;y&quot;, 4 -> &quot;z&quot;},
+			ImageSize -> Tiny,
+			PlotTheme -> &quot;Monochrome&quot;],
+		&quot;onSelf&quot; -> Graph[
+			{1, 2, 3, 4},
+			{1 <-> 1, 2 <-> 2, 3 <-> 3, 4 <-> 4},
+			EdgeWeight -> {-1., -0.72, -1.53, -1.27},
+			EdgeLabels -> &quot;EdgeWeight&quot;,
+			VertexLabels -> {1 -> &quot;w&quot;, 2 -> &quot;x&quot;, 3 -> &quot;y&quot;, 4 -> &quot;z&quot;},
+			ImageSize -> Tiny,
+			PlotTheme -> &quot;Monochrome&quot;]|>};
+
+Dataset[fourSpeciesWebs]">fourSpeciesWebs = {
+	&lt;|"onPredators" -&gt; <span class="wl-keep"><span class="wl-assoc-container" style="--lead:2ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Graph[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Graph[
+	{1, 2, 3, 4},
+	{1 -&gt; 2, 1 -&gt; 3, 2 -&gt; 3, 2 -&gt; 4, 3 -&gt; 4},
+	EdgeWeight -&gt; {-1.09, -1.52, -0.3168, -0.9792, -0.7191},
+	EdgeLabels -&gt; "EdgeWeight",
+	VertexLabels -&gt; {1 -&gt; "w", 2 -&gt; "x", 3 -&gt; "y", 4 -&gt; "z"},
+	ImageSize -&gt; Tiny,
+	PlotTheme -&gt; "Monochrome"]</span><span class="wl-assoc-text" style="display: none !important;">Graph[
+	{1, 2, 3, 4},
+	{1 -&gt; 2, 1 -&gt; 3, 2 -&gt; 3, 2 -&gt; 4, 3 -&gt; 4},
+	EdgeWeight -&gt; {-1.09, -1.52, -0.3168, -0.9792, -0.7191},
+	EdgeLabels -&gt; "EdgeWeight",
+	VertexLabels -&gt; {1 -&gt; "w", 2 -&gt; "x", 3 -&gt; "y", 4 -&gt; "z"},
+	ImageSize -&gt; Tiny,
+	PlotTheme -&gt; "Monochrome"]</span></span>,</span>
+		"onPrey" -&gt; <span class="wl-keep"><span class="wl-assoc-container" style="--lead:4ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Graph[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Graph[
+	{1, 2, 3, 4},
+	{3 -&gt; 1, 4 -&gt; 1, 4 -&gt; 2, 4 -&gt; 3},
+	EdgeWeight -&gt; {-3.5649, -1.5367, -0.6477, -0.4445},
+	EdgeLabels -&gt; "EdgeWeight",
+	VertexLabels -&gt; {1 -&gt; "w", 2 -&gt; "x", 3 -&gt; "y", 4 -&gt; "z"},
+	ImageSize -&gt; Tiny,
+	PlotTheme -&gt; "Monochrome"]</span><span class="wl-assoc-text" style="display: none !important;">Graph[
+	{1, 2, 3, 4},
+	{3 -&gt; 1, 4 -&gt; 1, 4 -&gt; 2, 4 -&gt; 3},
+	EdgeWeight -&gt; {-3.5649, -1.5367, -0.6477, -0.4445},
+	EdgeLabels -&gt; "EdgeWeight",
+	VertexLabels -&gt; {1 -&gt; "w", 2 -&gt; "x", 3 -&gt; "y", 4 -&gt; "z"},
+	ImageSize -&gt; Tiny,
+	PlotTheme -&gt; "Monochrome"]</span></span>,</span>
+		"onSelf" -&gt; <span class="wl-assoc-container" style="--lead:4ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Graph[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Graph[
+	{1, 2, 3, 4},
+	{1 &lt;-&gt; 1, 2 &lt;-&gt; 2, 3 &lt;-&gt; 3, 4 &lt;-&gt; 4},
+	EdgeWeight -&gt; {-1., -0.72, -1.53, -1.27},
+	EdgeLabels -&gt; "EdgeWeight",
+	VertexLabels -&gt; {1 -&gt; "w", 2 -&gt; "x", 3 -&gt; "y", 4 -&gt; "z"},
+	ImageSize -&gt; Tiny,
+	PlotTheme -&gt; "Monochrome"]</span><span class="wl-assoc-text" style="display: none !important;">Graph[
+	{1, 2, 3, 4},
+	{1 &lt;-&gt; 1, 2 &lt;-&gt; 2, 3 &lt;-&gt; 3, 4 &lt;-&gt; 4},
+	EdgeWeight -&gt; {-1., -0.72, -1.53, -1.27},
+	EdgeLabels -&gt; "EdgeWeight",
+	VertexLabels -&gt; {1 -&gt; "w", 2 -&gt; "x", 3 -&gt; "y", 4 -&gt; "z"},
+	ImageSize -&gt; Tiny,
+	PlotTheme -&gt; "Monochrome"]</span></span>|&gt;,
+	&lt;|"onPredators" -&gt; <span class="wl-keep"><span class="wl-assoc-container" style="--lead:2ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Graph[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Graph[
+	{1, 2, 3, 4},
+	{1 -&gt; 2, 1 -&gt; 3, 1 -&gt; 4, 2 -&gt; 3, 2 -&gt; 4, 3 -&gt; 4},
+	EdgeWeight -&gt; {-1.09, -1, -0.4, -0.3168, -0.9792, -0.7191},
+	EdgeLabels -&gt; "EdgeWeight",
+	VertexLabels -&gt; {1 -&gt; "w", 2 -&gt; "x", 3 -&gt; "y", 4 -&gt; "z"},
+	ImageSize -&gt; Tiny,
+	PlotTheme -&gt; "Monochrome"]</span><span class="wl-assoc-text" style="display: none !important;">Graph[
+	{1, 2, 3, 4},
+	{1 -&gt; 2, 1 -&gt; 3, 1 -&gt; 4, 2 -&gt; 3, 2 -&gt; 4, 3 -&gt; 4},
+	EdgeWeight -&gt; {-1.09, -1, -0.4, -0.3168, -0.9792, -0.7191},
+	EdgeLabels -&gt; "EdgeWeight",
+	VertexLabels -&gt; {1 -&gt; "w", 2 -&gt; "x", 3 -&gt; "y", 4 -&gt; "z"},
+	ImageSize -&gt; Tiny,
+	PlotTheme -&gt; "Monochrome"]</span></span>,</span>
+		"onPrey" -&gt; <span class="wl-keep"><span class="wl-assoc-container" style="--lead:4ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Graph[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Graph[
+	{1, 2, 3, 4},
+	{3 -&gt; 1, 4 -&gt; 1, 4 -&gt; 2, 4 -&gt; 3},
+	EdgeWeight -&gt; {-3.5649, -1.5367, -0.6477, -0.4445},
+	EdgeLabels -&gt; "EdgeWeight",
+	VertexLabels -&gt; {1 -&gt; "w", 2 -&gt; "x", 3 -&gt; "y", 4 -&gt; "z"},
+	ImageSize -&gt; Tiny,
+	PlotTheme -&gt; "Monochrome"]</span><span class="wl-assoc-text" style="display: none !important;">Graph[
+	{1, 2, 3, 4},
+	{3 -&gt; 1, 4 -&gt; 1, 4 -&gt; 2, 4 -&gt; 3},
+	EdgeWeight -&gt; {-3.5649, -1.5367, -0.6477, -0.4445},
+	EdgeLabels -&gt; "EdgeWeight",
+	VertexLabels -&gt; {1 -&gt; "w", 2 -&gt; "x", 3 -&gt; "y", 4 -&gt; "z"},
+	ImageSize -&gt; Tiny,
+	PlotTheme -&gt; "Monochrome"]</span></span>,</span>
+		"onSelf" -&gt; <span class="wl-assoc-container" style="--lead:4ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Graph[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed is-block" style="display:none;">Graph[
+	{1, 2, 3, 4},
+	{1 &lt;-&gt; 1, 2 &lt;-&gt; 2, 3 &lt;-&gt; 3, 4 &lt;-&gt; 4},
+	EdgeWeight -&gt; {-1., -0.72, -1.53, -1.27},
+	EdgeLabels -&gt; "EdgeWeight",
+	VertexLabels -&gt; {1 -&gt; "w", 2 -&gt; "x", 3 -&gt; "y", 4 -&gt; "z"},
+	ImageSize -&gt; Tiny,
+	PlotTheme -&gt; "Monochrome"]</span><span class="wl-assoc-text" style="display: none !important;">Graph[
+	{1, 2, 3, 4},
+	{1 &lt;-&gt; 1, 2 &lt;-&gt; 2, 3 &lt;-&gt; 3, 4 &lt;-&gt; 4},
+	EdgeWeight -&gt; {-1., -0.72, -1.53, -1.27},
+	EdgeLabels -&gt; "EdgeWeight",
+	VertexLabels -&gt; {1 -&gt; "w", 2 -&gt; "x", 3 -&gt; "y", 4 -&gt; "z"},
+	ImageSize -&gt; Tiny,
+	PlotTheme -&gt; "Monochrome"]</span></span>|&gt;};
+
+Dataset[fourSpeciesWebs]</code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-54.png" alt="Output" width="300" height="250" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-54-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-54-sm.png 480w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-54.png 600w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
+<p>We can construct the community matrix describing either of these using the <code>CommunityMatrix</code> function. For example, take the first row of interaction webs from the above dataset:</p>
+<div class="wl-cell" data-hide="none">
+<pre><code class="language-wolfram" data-raw-code="MatrixForm@CommunityMatrix[First[fourSpeciesWebs]]">MatrixForm@CommunityMatrix[First[fourSpeciesWebs]]</code></pre>
+<div class="wl-out">
+<div class="wl-result"><div class="wl-result-text">(  −1.      −1.09    −1.52     0      )
+(   0       −0.72    −0.3168  −0.9792 )
+(  −3.5649   0       −1.53    −0.7191 )
+(  −1.5367  −0.6477  −0.4445  −1.27   )</div><button type="button" class="wl-result-copy" title="Copy this output as code" aria-label="Copy this output as code" data-copy-src="media/posts/lotka-volterra-models-in-the-wolfram-language/data/output-56.wl"></button></div>
+</div>
+</div>
+<p>We model following the model construction steps discussed in the previous section.</p>
+<p><em>Explore the models in the time domain:</em></p>
+<div class="wl-cell" data-hide="input">
+<pre><code class="language-wolfram" data-raw-code="Manipulate[
+	Module[{
+		x0 = {x01, x02, x03, x04},
+		r = {r1, r2, r3, r4},
+		A = CommunityMatrix[fourSpeciesWebs[[web]]],
+		unks, sys, sol, dur = dur},
+
+		sys = GeneralizedLotkaVolterraODEs[{w, x, y, z}, x0, r, A];
+		unks = {w[t], x[t], y[t], z[t]};
+		sol = Quiet@NDSolve[sys, unks, {t, 0, dur}];
+
+		Plot[Evaluate[unks /. sol], {t, 0, dur}, PlotRange -> All]],
+
+	{{web, 1, &quot;Web&quot;},
+		Thread[Range[2] -> {&quot;Four species web 1&quot;, &quot;Four species web 2&quot;}],
+		ControlType -> PopupMenu}, Delimiter,
+	{{x01, .1}, 0, 1}, {{x02, .8}, 0, 1}, {{x03, .3}, 0, 1}, {{x04, .5},
+		0, 1}, Delimiter,
+	{{r1, 1}, 0, 10}, {{r2, 0.72}, 0, 10}, {{r3, 1.53}, 0,
+		10}, {{r4, 1.27}, 0, 10}, Delimiter,
+	{{dur, 300}, 1, 500},Sequence[ControlPlacement -> Left, SaveDefinitions -> True]]">Manipulate[
+	Module[{
+		x0 = {x01, x02, x03, x04},
+		r = {r1, r2, r3, r4},
+		A = CommunityMatrix[fourSpeciesWebs[[web]]],
+		unks, sys, sol, dur = dur},
+
+		sys = GeneralizedLotkaVolterraODEs[{w, x, y, z}, x0, r, A];
+		unks = {w[t], x[t], y[t], z[t]};
+		sol = Quiet@NDSolve[sys, unks, {t, 0, dur}];
+
+		Plot[Evaluate[unks /. sol], {t, 0, dur}, PlotRange -&gt; All]],
+
+	{{web, 1, "Web"},
+		Thread[Range[2] -&gt; {"Four species web 1", "Four species web 2"}],
+		ControlType -&gt; PopupMenu}, Delimiter,
+	{{x01, .1}, 0, 1}, {{x02, .8}, 0, 1}, {{x03, .3}, 0, 1}, {{x04, .5},
+		0, 1}, Delimiter,
+	{{r1, 1}, 0, 10}, {{r2, 0.72}, 0, 10}, {{r3, 1.53}, 0,
+		10}, {{r4, 1.27}, 0, 10}, Delimiter,
+	{{dur, 300}, 1, 500},<span class="wl-keep"><span class="wl-assoc-container" style="--lead:2ch"><span class="wl-assoc-pill" role="button" tabindex="0" aria-expanded="false" title="Iconized in the notebook. Click to show or hide."><span class="wl-assoc-label">Sequence[…]</span><span class="wl-assoc-toggle">+</span></span><span class="wl-assoc-content wl-assoc-collapsed" style="display:none;">Sequence[ControlPlacement -&gt; Left, SaveDefinitions -&gt; True]</span><span class="wl-assoc-text" style="display: none !important;">Sequence[ControlPlacement -&gt; Left, SaveDefinitions -&gt; True]</span></span>]</span></code></pre>
+<div class="wl-out">
+<figure class="post__image post__image--center"><img src="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/output-58.png" alt="Output" width="645" height="376" srcset="https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-58-xs.png 300w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-58-sm.png 480w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-58-md.png 768w, https://phileasdg.github.io/media/posts/lotka-volterra-models-in-the-wolfram-language/responsive/output-58-lg.png 1200w" sizes="(max-width: 48em) 100vw, 100vw" loading="lazy" /></figure>
+</div>
+</div>
 <p><strong>Note:</strong> What happened to the state-space plot? Well, we’ve run out of spatial dimensions to express the behaviour of the system, and in the interest of keeping this post short, we’ll leave things there for now.</p>
 <p>Consider what we have achieved in this short text. If you have read this far, I hope to have inspired you to think of how you might answer your own ecological questions in the Wolfram Language. If your questions expand on the subject of this post, I hope the tools I have developed within will help jumpstart your exploration! And please, don’t hesitate to reach out to me with any questions you may have about this work.</p>
 </details>
 <details class="post__fold post__fold--2" open><summary><span class="fold-handle" title="Open or close this section"></span><h2>Sources Cited</h2></summary>
 <p>Allesina, Stefano. 2 Generalized Lotka-Volterra | A Tour of the Generalized Lotka-Volterra Model. Accessed 5 October 2023. <a href="https://stefanoallesina.github.io/Sao_Paulo_School/intro.html">https://stefanoallesina.github.io/Sao<em>Paulo</em>School/intro.html</a>.</p>
-<p>———. 2 Generalized Lotka-Volterra | A Tour of the Generalized Lotka-Volterra Model. Accessed 5 October 2023. <a href="https://stefanoallesina.github.io/Sao_Paulo_School/intro.html">https://stefanoallesina.github.io/Sao<em>Paulo</em>School/intro.html</a>.</p>
 <p>Bacaër, Nicolas. ‘Lotka, Volterra and the Predator–Prey System (1920–1926)’. In A Short History of Mathematical Population Dynamics, edited by Nicolas Bacaër, 71–76. London: Springer, 2011. <a href="https://doi.org/10.1007/978-0-85729-115-8_13">https://doi.org/10.1007/978-0-85729-115-8_13</a>.</p>
 <p>Baigent, Steve. ‘Lotka-Volterra Dynamics - An Introduction.’, 2010.</p>
 <p>Hsu, Sze-Bi, Shigui Ruan, and Ting-Hui Yang. ‘Analysis of Three Species Lotka–Volterra Food Web Models with Omnivory’. Journal of Mathematical Analysis and Applications 426, no. 2 (15 June 2015): 659–87. <a href="https://doi.org/10.1016/j.jmaa.2015.01.035">https://doi.org/10.1016/j.jmaa.2015.01.035</a>.</p>

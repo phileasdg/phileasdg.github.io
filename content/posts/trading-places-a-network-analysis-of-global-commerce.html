@@ -457,7 +457,7 @@ globalWeightedImportRelationships = (Graph[#1, EdgeWeight -&gt; #2,
 	Transpose[FromTabular[ConstructColumns[ConstructColumns[
 		internationalCommerceData,
 		"EdgeWeights" -&gt; (Thread[Thread[
-			#Entity \[DirectedEdge] First /@ #ImportPartnersFractions] -&gt; Last
+			#Entity <span class="wl-form" data-code="\[DirectedEdge]">→</span> First /@ #ImportPartnersFractions] -&gt; Last
 			/@ #ImportPartnersFractions] &amp;)],
 		{"Edges" -&gt; (First /@ #EdgeWeights &amp;), "EdgeWeights"}], "Matrix"]]]</code></pre>
 <div class="wl-out">
@@ -482,7 +482,7 @@ globalWeightedExportRelationships = (Graph[#1, EdgeWeight -&gt; #2,
 	Transpose[FromTabular[ConstructColumns[ConstructColumns[
 		internationalCommerceData,
 		"EdgeWeights" -&gt; (Thread[Thread[
-			#Entity \[DirectedEdge] First /@ #ExportPartnersFractions] -&gt; Last
+			#Entity <span class="wl-form" data-code="\[DirectedEdge]">→</span> First /@ #ExportPartnersFractions] -&gt; Last
 			/@ #ExportPartnersFractions] &amp;)],
 		{"Edges" -&gt; (First /@ #EdgeWeights &amp;), "EdgeWeights"}], "Matrix"]]]</code></pre>
 <div class="wl-out">

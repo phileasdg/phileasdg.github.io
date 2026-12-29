@@ -1,0 +1,1 @@
+{Column[{Derivative[1][x][t] == x[t]*(3. - 0.5*x[t] - 1.*y[t]), Derivative[1][y][t] == y[t]*(4. - 1.*y[t] - 2.*z[t]), Derivative[1][z][t] == (7.2 - 2.6*x[t] - 1.6*y[t] - 3.*z[t])*z[t]}], Column[{x[0] == 0.1, y[0] == 0.8, z[0] == 0.3}]}

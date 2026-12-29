@@ -1,5 +1,8 @@
 // Draws the parts of Wolfram code that a notebook shows in two dimensions: subscripts, primes,
-// powers of ten and labelled reaction arrows. Only the page changes; copying still gives the code.
+// powers of ten, named symbols and labelled reaction arrows. Only the page changes; copying still gives the code.
+
+// Named characters a notebook shows as a single symbol
+const NAMED = { CenterDot: '·', DirectedEdge: '→', UndirectedEdge: '↔', Infinity: '∞', Gamma: 'γ' };
 
 // The arguments of the bracket that opens at `open`, and where it closes
 function args(code, open) {
@@ -50,7 +53,8 @@ function form(code, i) {
   }
   const power = !/[\w.]/.test(code[i - 1] || '') && /^10\^(-?\d+)(?![\d.])/.exec(code.slice(i, i + 12));
   if (power) return { html: `10<sup>${power[1]}</sup>`, end: i + power[0].length };
-  if (code.startsWith('\\[CenterDot]', i)) return { html: '·', end: i + 12 };
+  const named = /^\\\[([A-Za-z]+)\]/.exec(code.slice(i, i + 20));
+  if (named && NAMED[named[1]] && code[i - 1] !== '\\') return { html: NAMED[named[1]], end: i + named[0].length };
   return null;
 }
 
