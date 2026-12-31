@@ -455,19 +455,12 @@ collections:
                 label: Date as shown
                 widget: string
                 required: false
+                hint: 'For example "May 3, 2027" or "October 27–28, 2027". This decides whether the event shows as upcoming.'
               - name: year
                 label: Year
                 widget: number
                 required: false
                 value_type: int
-              - name: status
-                label: Status
-                widget: select
-                required: false
-                options:
-                  - past
-                  - upcoming
-                default: past
               - name: featured
                 label: Featured
                 widget: boolean

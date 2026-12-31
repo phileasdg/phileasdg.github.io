@@ -71,4 +71,9 @@ html body .tg-about li small { display: block; color: #9aa3ab; }
 @media (min-width: 48.01em) { html body.tags-template main.page--tags { margin-top: -2.2rem; } }
 /* this view has small labels, so it takes a little more height */
 html body .tg-stage.is-arcs { height: clamp(24rem, 100vh - 13rem, 48rem); }
-@media (max-width: 48em) { html body .tg-stage.is-arcs { height: auto; } }
+@media (max-width: 70em) {
+  html body .tg-stage.is-arcs { height: auto; flex-direction: column; gap: 2rem; }
+  .tg-stage.is-arcs .tg-net { height: auto; max-width: 27rem; }
+  .tg-stage.is-arcs .tg-net.tg-small { max-width: 34rem; }
+  .tg-net.tg-small .tg-label { font-size: 11.5px; }
+}

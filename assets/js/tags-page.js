@@ -77,27 +77,37 @@ function map(d, narrow, aspect) {
 }
 
 // Arcs and grid: one column of names. Arcs on the left join tags that share posts; dots on the right count them.
+// Unless the window is wide, the two halves go one above the other, each drawn about as wide as a phone.
+const stacked = window.matchMedia('(max-width: 70em)');
 function arcs(d) {
+  const narrow = stacked.matches;
   const { names, n, links } = d, N = names.length;
-  const A = 250, G = A + 190, T = 132, S = 26;
-  const y = (i) => T + i * S + S / 2, x = (j) => G + j * S + S / 2;
+  const A = narrow ? 130 : 250, G = narrow ? 138 : A + 190, T = narrow ? 134 : 132, S = 26;
+  const C = narrow ? (360 - G) / N : S; // a grid cell: square, and smaller when there is little room
+  const y = (i) => (narrow ? 8 : T) + i * S + S / 2, x = (j) => G + j * C + C / 2, gy = (i) => T + i * C + C / 2;
   const curves = [...links].reverse().map((l) => {
     const [i, j] = l.a < l.b ? [l.a, l.b] : [l.b, l.a];
     const ry = (y(j) - y(i)) / 2, rx = ry * (A - 12) / ((S * (N - 1)) / 2);
     return `<path class="tg-e tg-arc" data-a="${i}" data-b="${j}" d="M${A} ${y(i)}A${rx} ${ry} 0 0 0 ${A} ${y(j)}" stroke-width="${(0.6 + 4 * l.w / links[0].w).toFixed(2)}"/>`;
   }).join('');
-  let grid = '', rows = '';
+  let grid = '', rows = '', heads = '';
   names.forEach((name, i) => {
-    grid += `<line class="tg-rule" x1="${G}" x2="${G + S * N}" y1="${y(i) + S / 2}" y2="${y(i) + S / 2}"/>`;
+    const foot = narrow ? gy(i) + C / 2 : y(i) + S / 2;
+    grid += `<line class="tg-rule" x1="${G}" x2="${G + C * N}" y1="${foot}" y2="${foot}"/>`;
     rows += node(d, i, `<rect class="tg-hit" x="${A - 8}" y="${y(i) - S / 2}" width="${G - A + 8}" height="${S}"/><circle class="tg-end" cx="${A}" cy="${y(i)}" r="${2 + 5 * Math.sqrt(n[i] / n[0])}"/><text class="tg-label" x="${A + 14}" y="${y(i) + 5}">${esc(name)} <tspan class="tg-c">${n[i]}</tspan></text>`);
-    // the column names repeat the row names, so keyboard users only meet the rows
-    rows += `<g class="tg-n" data-i="${i}" aria-hidden="true"><text class="tg-label" transform="translate(${x(i)} ${T - 8}) rotate(-50)">${esc(name)}</text></g>`;
+    // the other names repeat the row names, so keyboard users only meet the rows
+    const again = (body) => `<g class="tg-n" data-i="${i}" aria-hidden="true">${body}</g>`;
+    heads += again(`<text class="tg-label" transform="translate(${x(i) + (narrow ? 4 : 0)} ${T - 8}) rotate(${narrow ? -90 : -50})">${esc(name)}</text>`);
+    if (narrow) heads += again(`<rect class="tg-hit" x="0" y="${gy(i) - C / 2}" width="${G}" height="${C}"/><text class="tg-label" x="${G - 6}" y="${gy(i) + 3.5}" text-anchor="end">${esc(name)}</text>`);
   });
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
     const w = i === j ? n[i] : d.weight(i, j);
-    if (w) grid += `<circle class="${i === j ? 'tg-own' : 'tg-e tg-dot'}" data-a="${i}" data-b="${j}" cx="${x(j)}" cy="${y(i)}" r="${(2 + 9 * Math.sqrt(w / n[0])).toFixed(1)}"><title>${esc(names[i])}${i === j ? '' : ' + ' + esc(names[j])}: ${w}</title></circle>`;
+    const r = narrow ? C * (0.18 + 0.32 * Math.sqrt(w / n[0])) : 2 + 9 * Math.sqrt(w / n[0]);
+    if (w) grid += `<circle class="${i === j ? 'tg-own' : 'tg-e tg-dot'}" data-a="${i}" data-b="${j}" cx="${x(j)}" cy="${narrow ? gy(i) : y(i)}" r="${r.toFixed(1)}"><title>${esc(names[i])}${i === j ? '' : ' + ' + esc(names[j])}: ${w}</title></circle>`;
   }
-  return svg(`0 0 ${G + S * N + 90} ${T + S * N + 4}`, 'tg-arcs', 'Tags as arcs and a grid', curves + grid + rows);
+  const label = 'Tags as arcs and a grid';
+  if (narrow) return svg(`0 0 360 ${N * S + 16}`, 'tg-arcs', label, curves + rows) + svg(`0 0 360 ${T + C * N + 4}`, 'tg-arcs tg-small', label, grid + heads);
+  return svg(`0 0 ${G + S * N + 90} ${T + S * N + 4}`, 'tg-arcs', label, curves + grid + rows + heads);
 }
 
 const pill = (d, i, num) => `<button type="button" class="tg-pill" data-pick="${i}">${esc(d.names[i])}<i>${num}</i></button>`;
@@ -112,9 +122,8 @@ const VIEWS = { map: ['Map', map], arcs: ['Arcs and grid', arcs], list: ['List',
 
 export function renderTagsPage(mainEl, { items, tags, basePath, focus, view }) {
   const d = analyse(items, tags);
-  // arcs and grid are too wide to read on a phone
   const narrow = window.matchMedia('(max-width: 48em)').matches;
-  const offered = narrow ? ['map', 'list'] : ['map', 'arcs', 'list'];
+  const offered = ['map', 'arcs', 'list'];
   // older links asked for the ring or the grid, which are now one view
   const asked = view === 'ring' || view === 'grid' ? 'arcs' : view;
   let shown = offered.includes(asked) ? asked : offered[0];
@@ -207,6 +216,8 @@ export function renderTagsPage(mainEl, { items, tags, basePath, focus, view }) {
     pick(i);
     remember();
   });
+
+  stacked.addEventListener('change', () => { if (shown === 'arcs' && stage.isConnected) show(shown); });
 
   pick(picked);
   // the map measures its words, so it is drawn once the fonts are in

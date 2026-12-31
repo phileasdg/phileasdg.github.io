@@ -32,6 +32,15 @@
   align-items: center;
 }
 
+/* with no "Past Events" heading above them, the years are the page's section headings */
+.content__entry #speaking-events-container:not(:has(.speaking-past-title)) .speaking-year-section[data-year] > h3.speaking-year-header {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 2.75rem 0 0.75rem 0;
+  border-bottom: 1px solid var(--light, #D5D5D5);
+  padding-bottom: 0.35rem;
+}
+
 .speaking-list {
   display: flex;
   flex-direction: column;

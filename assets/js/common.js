@@ -282,6 +282,20 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   let speakingData = null;
+  // The end of an event's last day, from text like "October 27–28, 2026", "May 1st, 2027" or "June 2026".
+  // Without a day it lasts to the end of the month, and without a month to the end of the year.
+  const eventEnd = (e) => {
+    const text = String(e.date || '');
+    const year = +((text.match(/\b(19|20)\d\d\b/g) || []).pop() || e.year || 0);
+    if (!year) return null;
+    const names = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+    const found = [...text.matchAll(/(?:\b(\d{1,2})(?:st|nd|rd|th)?\s+)?\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:\s*(\d{1,2})(?!\d)(?:st|nd|rd|th)?(?:\s*[–—-]\s*(\d{1,2})(?!\d))?)?/gi)].pop();
+    if (!found) return new Date(year, 11, 31, 23, 59, 59);
+    const month = names.indexOf(found[2].toLowerCase());
+    const day = found[4] || found[3] || found[1];
+    return day ? new Date(year, month, +day, 23, 59, 59) : new Date(year, month + 1, 0, 23, 59, 59);
+  };
+
   const getSpeakingData = async () => {
     if (!speakingData) {
       const basePath = getSiteBasePath();
@@ -1561,8 +1575,10 @@ document.addEventListener("DOMContentLoaded", () => {
               const speakingEvents = await getSpeakingData();
               const container = mainEl.querySelector('#speaking-events-container');
               if (container) {
-                const upcoming = speakingEvents.filter(e => e.status === 'upcoming');
-                const past = speakingEvents.filter(e => e.status !== 'upcoming');
+                // The date as written decides: an event is upcoming until its last day is over
+                const now = new Date();
+                const upcoming = speakingEvents.filter(e => eventEnd(e) >= now).sort((a, b) => eventEnd(a) - eventEnd(b));
+                const past = speakingEvents.filter(e => !(eventEnd(e) >= now)).sort((a, b) => (eventEnd(b) || 0) - (eventEnd(a) || 0));
 
                 let html = '';
 
@@ -1596,7 +1612,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
                 if (past.length > 0) {
-                  html += `<h2 class="speaking-past-title">Past Events</h2>`;
+                  // the heading only tells past events apart from upcoming ones, so it needs both
+                  if (upcoming.length > 0) html += `<h2 class="speaking-past-title">Past Events</h2>`;
                   
                   const pastByYear = {};
                   past.forEach(e => {

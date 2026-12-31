@@ -4,7 +4,6 @@
     "host": "University of Pennsylvania & Drexel University",
     "date": "October 27–28, 2026",
     "year": 2026,
-    "status": "past",
     "links": [
       {
         "type": "slides (nb)",
@@ -17,7 +16,6 @@
     "host": "Edge Cases (CCS 2026)",
     "date": "October 14, 2026",
     "year": 2026,
-    "status": "past",
     "links": [
       {
         "type": "event",
@@ -34,7 +32,6 @@
     "host": "Illinois Tech",
     "date": "September 24, 2026",
     "year": 2026,
-    "status": "past",
     "links": []
   },
   {
@@ -42,7 +39,6 @@
     "host": "Harvard Innovation Labs & Sundai Club",
     "date": "September 6, 2026",
     "year": 2026,
-    "status": "past",
     "links": [
       {
         "type": "event (Harvard i-lab)",
@@ -59,7 +55,6 @@
     "host": "Levin Lab (Tufts University) & Wolfram Institute",
     "date": "August 17, 2026",
     "year": 2026,
-    "status": "past",
     "links": []
   },
   {
@@ -67,7 +62,6 @@
     "host": "NetSci 2026",
     "date": "June 2026",
     "year": 2026,
-    "status": "past",
     "featured": true,
     "links": [
       {
@@ -81,7 +75,6 @@
     "host": "Northeastern University College of Social Sciences and Humanities: NULab for Digital Humanities and Computational Social Science",
     "date": "May 1st, 2026",
     "year": 2026,
-    "status": "past",
     "featured": true,
     "links": [
       {
@@ -95,7 +88,6 @@
     "host": "Kent State University Business Analytics Student Group",
     "date": "February 5, 2026",
     "year": 2026,
-    "status": "past",
     "links": [
       {
         "type": "slides (nb)",
@@ -108,7 +100,6 @@
     "host": "Illinois Wesleyan University IEEE Student Group",
     "date": "February 5, 2026",
     "year": 2026,
-    "status": "past",
     "links": [
       {
         "type": "slides (nb)",
@@ -121,7 +112,6 @@
     "host": "Wentworth Institute of Technology",
     "date": "February 18, 2026",
     "year": 2026,
-    "status": "past",
     "links": [
       {
         "type": "slides (nb)",
@@ -134,7 +124,6 @@
     "host": "Boston University",
     "date": "February 17, 2026",
     "year": 2026,
-    "status": "past",
     "links": []
   },
   {
@@ -142,7 +131,6 @@
     "host": "Florida International University: Students in Undergraduate Math and Computing (student organization)",
     "date": "February 5, 2026",
     "year": 2026,
-    "status": "past",
     "links": []
   },
   {
@@ -150,7 +138,6 @@
     "host": "Princeton University: Princeton Research Computing",
     "date": "January 21, 2026",
     "year": 2026,
-    "status": "past",
     "links": [
       {
         "type": "slides (pdf)",
@@ -163,7 +150,6 @@
     "host": "Princeton University: Princeton Research Computing",
     "date": "January 21, 2026",
     "year": 2026,
-    "status": "past",
     "featured": true,
     "links": [
       {
@@ -177,7 +163,6 @@
     "host": "Princeton University: Princeton Research Computing",
     "date": "January 21, 2026",
     "year": 2026,
-    "status": "past",
     "links": [
       {
         "type": "slides (pdf)",
@@ -190,7 +175,6 @@
     "host": "Wolfram Winter School",
     "date": "January 9, 2026",
     "year": 2026,
-    "status": "past",
     "links": [
       {
         "type": "slides (nb)",
@@ -203,7 +187,6 @@
     "host": "Wolfram Technology Conference",
     "date": "November 5, 2025",
     "year": 2025,
-    "status": "past",
     "featured": true,
     "links": [
       {
@@ -217,7 +200,6 @@
     "host": "Complexity Coffee: Nascent Research Ideas",
     "date": "October 15, 2025",
     "year": 2025,
-    "status": "past",
     "featured": true,
     "links": [
       {
@@ -231,7 +213,6 @@
     "host": "Indiana University",
     "date": "October 22, 2025",
     "year": 2025,
-    "status": "past",
     "links": [
       {
         "type": "slides (nb)",
@@ -244,7 +225,6 @@
     "host": "Cornell College of Human Ecology",
     "date": "October 6, 2025",
     "year": 2025,
-    "status": "past",
     "links": [
       {
         "type": "slides (nb)",
@@ -257,7 +237,6 @@
     "host": "Augmentation Lab Human Augmentation Summit @ MIT Media Lab",
     "date": "August 23, 2025",
     "year": 2025,
-    "status": "past",
     "featured": true,
     "links": []
   },
@@ -266,7 +245,6 @@
     "host": "Complexity Global School - Universidad de los Andes TREES & Santa Fe Institute",
     "date": "August 5, 2025",
     "year": 2025,
-    "status": "past",
     "links": [
       {
         "type": "slides (pdf)",
@@ -279,7 +257,6 @@
     "host": "Wolfram Summer Research Institute",
     "date": "July 1, 2025",
     "year": 2025,
-    "status": "past",
     "links": []
   },
   {
@@ -287,7 +264,6 @@
     "host": "Wolfram Summer Research Institute",
     "date": "June 27, 2025",
     "year": 2025,
-    "status": "past",
     "links": [
       {
         "type": "slides (nb)",
@@ -300,7 +276,6 @@
     "host": "XXVI International Conference of the Society for Human Ecology",
     "date": "June 20, 2025",
     "year": 2025,
-    "status": "past",
     "featured": true,
     "links": [
       {
@@ -314,7 +289,6 @@
     "host": "MIT Future Tech Lab",
     "date": "February 11, 2025",
     "year": 2025,
-    "status": "past",
     "links": [
       {
         "type": "slides (nb)",
@@ -327,7 +301,6 @@
     "host": "College of the Atlantic GIS Lab",
     "date": "October 22, 2024",
     "year": 2024,
-    "status": "past",
     "links": [
       {
         "type": "slides (nb)",
@@ -344,7 +317,6 @@
     "host": "College of the Atlantic",
     "date": "October 18, 2024",
     "year": 2024,
-    "status": "past",
     "links": []
   },
   {
@@ -352,7 +324,6 @@
     "host": "College of the Atlantic",
     "date": "October 18, 2024",
     "year": 2024,
-    "status": "past",
     "links": [
       {
         "type": "slides (nb)",
@@ -365,7 +336,6 @@
     "host": "Wolfram Technology Conference",
     "date": "October 16, 2024",
     "year": 2024,
-    "status": "past",
     "featured": true,
     "links": [
       {
@@ -383,7 +353,6 @@
     "host": "MIT Undergraduate Research Technology Conference (MIT URTC - IEEE)",
     "date": "October 12, 2024",
     "year": 2024,
-    "status": "past",
     "featured": true,
     "links": [
       {
@@ -397,7 +366,6 @@
     "host": "College of the Atlantic GIS Lab",
     "date": "September 20, 2024",
     "year": 2024,
-    "status": "past",
     "links": [
       {
         "type": "slides (nb)",
@@ -410,7 +378,6 @@
     "host": "Wolfram U",
     "date": "August 23, 2024",
     "year": 2024,
-    "status": "past",
     "featured": true,
     "links": [
       {
@@ -424,7 +391,6 @@
     "host": "College of the Atlantic",
     "date": "May 14, 2024",
     "year": 2024,
-    "status": "past",
     "links": [
       {
         "type": "slides (pdf)",
@@ -437,7 +403,6 @@
     "host": "University of the West Indies",
     "date": "May 3, 2024",
     "year": 2024,
-    "status": "past",
     "links": [
       {
         "type": "slides (nb)",
@@ -450,7 +415,6 @@
     "host": "Wolfram U",
     "date": "April 26, 2024",
     "year": 2024,
-    "status": "past",
     "links": [
       {
         "type": "recording",
@@ -463,7 +427,6 @@
     "host": "Wolfram U",
     "date": "April 12, 2024",
     "year": 2024,
-    "status": "past",
     "links": [
       {
         "type": "recording",
