@@ -52,6 +52,27 @@ export function themeCss(t) {
   return css;
 }
 
+const escape = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+// The introduction above the posts. No <div> inside: index.html is updated up to the hero's first </div>.
+export function renderIntro(intro, portrait = intro?.portrait) {
+  if (!intro) return '';
+  const links = (intro.links || []).filter((l) => l.label && l.url).map((l) => `<a href="${escape(l.url)}">${escape(l.label)}</a>`).join(' · ');
+  // each line of the introduction sits on its own line, with a little space between
+  const lines = String(intro.text || '').split('\n').map((l) => l.trim()).filter(Boolean);
+  const text = lines.map((l) => `<span class="intro-text">${escape(l)}</span>`).join('') + (links ? `<span class="intro-links">${links}</span>` : '');
+  const img = portrait ? `<img class="intro-portrait" src="${escape(portrait)}" alt="">` : '';
+  // the portrait can be a link too
+  const picture = img && intro.portrait_link ? `<a class="intro-photo" href="${escape(intro.portrait_link)}" aria-label="${escape(intro.portrait_label || 'About me')}">${img}${intro.portrait_label ? `<span class="intro-tip" aria-hidden="true">${escape(intro.portrait_label)}</span>` : ''}</a>` : img;
+  return `<section class="intro">${picture}${text ? `<p>${text}</p>` : ''}</section>`;
+}
+
+// The portrait is shown small, so use the smallest resized copy when there is one
+const smallCopy = (src) => {
+  const small = String(src || '').replace(/([^/]+)(\.\w+)$/, 'responsive/$1-xs$2');
+  return small && fs.existsSync('.' + (small.startsWith('/') ? '' : '/') + small) ? small : src;
+};
+
 const readJson = (p) => (fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null);
 
 export function applyThemeAndSite() {
@@ -61,9 +82,10 @@ export function applyThemeAndSite() {
   const site = readJson('./data/site.json');
   if (!site) return;
   const html = fs.readFileSync('./index.html', 'utf8');
-  const json = JSON.stringify({ title: site.title, footer: site.footer_text, hero: site.home_intro_html }).replace(/</g, '\\u003c');
+  const hero = renderIntro(site.home_intro, smallCopy(site.home_intro?.portrait));
+  const json = JSON.stringify({ title: site.title, footer: site.footer_text, hero }).replace(/</g, '\\u003c');
   const next = html
     .replace(/<script id="site-data">[\s\S]*?<\/script>/, () => `<script id="site-data">window.SITE=${json};</script>`)
-    .replace(/<div class="hero">[\s\S]*?<\/div>/, () => `<div class="hero">${site.home_intro_html || ''}</div>`);
+    .replace(/<div class="hero">[\s\S]*?<\/div>/, () => `<div class="hero">${hero}</div>`);
   if (next !== html) fs.writeFileSync('./index.html', next, 'utf8');
 }

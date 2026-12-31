@@ -58,10 +58,34 @@
   html body .c-card__tags a { flex:none; white-space:nowrap; }
 }
 @media screen {
-  /* Home: keep the "other platforms" line close to the navbar and the cards */
+  /* Home: the introduction sits between the navbar and the cards */
   body.home-template .hero { margin-top:-.85rem; padding-bottom:2.15rem; }
   body.home-template .l-masonry { margin-bottom:-2.5rem; }
   body.home-template .hero > p:first-child { margin-top:0; }
+  .hero .intro { display:flex; justify-content:center; align-items:center; gap:1.25rem 1.75rem; max-width:54rem; margin:0 auto; text-align:left; }
+  .hero .intro-portrait { width:120px; height:120px; border-radius:50%; object-fit:cover; margin:0; box-shadow:0 0 0 4px #fff,0 4px 16px 3px rgba(16,16,17,.13); }
+  .hero .intro p { flex:0 1 auto; min-width:0; max-width:28rem; margin:0; }
+  .hero .intro-text, .hero .intro-links { display:block; }
+  .hero .intro-text { text-wrap:pretty; }
+  .hero .intro-text + .intro-text { margin-top:.45rem; }
+  .hero .intro-links { margin-top:.6rem; font-size:.95rem; }
+  .hero .intro-portrait, .hero .intro-photo { flex:none; }
+  .hero .intro-photo { position:relative; display:block; border-radius:50%; transition:margin .25s; }
+  .hero .intro-photo img { display:block; }
+  .hero .intro-tip { position:absolute; left:50%; top:calc(100% + .6rem); transform:translateX(-50%); white-space:nowrap; font-size:.85rem; line-height:1.35; color:var(--headings-color, #101011); opacity:0; pointer-events:none; transition:opacity .25s; }
+  .hero .intro-photo:focus-visible .intro-tip { opacity:1; }
+  body.home-template .hero { transition:padding-bottom .25s; }
+  body.home-template .hero:has(.intro-photo:focus-visible) { padding-bottom:3.9rem; }
+  /* with a mouse, the words fade in and the posts slide down to make room */
+  @media (hover: hover) {
+    .hero .intro-photo:hover .intro-tip { opacity:1; }
+    body.home-template .hero:has(.intro-photo:hover) { padding-bottom:3.9rem; }
+    @media (max-width: 37.5em) {
+      body.home-template .hero:has(.intro-photo:hover) { padding-bottom:2.15rem; }
+      .hero .intro-photo:hover { margin-bottom:1.6rem; }
+    }
+  }
+  @media (max-width: 37.5em) { .hero .intro { flex-direction:column; text-align:center; } }
 }
 @media screen {
   /* Tiles: close, even spacing, with a title that leads */

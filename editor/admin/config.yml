@@ -1082,10 +1082,24 @@ collections:
             label: Site name
             widget: string
             required: false
-          - name: home_intro_html
-            label: Home page introduction (HTML)
-            widget: text
+          - name: home_intro
+            label: Home page introduction
+            widget: object
             required: false
+            fields:
+              - { name: portrait, label: Portrait, widget: image, required: false }
+              - { name: portrait_link, label: Clicking the portrait opens, widget: string, required: false }
+              - { name: portrait_label, label: Words shown when hovering the portrait, widget: string, required: false }
+              - { name: text, label: Introduction, widget: text, required: false, hint: "Each line is shown on its own line." }
+              - name: links
+                label: Links
+                label_singular: link
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { name: label, label: Text, widget: string }
+                  - { name: url, label: Address, widget: string }
           - name: footer_text
             label: Footer text
             widget: string

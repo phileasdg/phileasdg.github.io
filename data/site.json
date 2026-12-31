@@ -1,5 +1,20 @@
 {
   "title": "Phileas Dazeley-Gaist",
-  "home_intro_html": "<p class=\"align-center\">Check out my work on other platforms:<br/><a href=\"pages/wolfram-contributions-and-publications/\">Wolfram Contributions</a>, <a href=\"https://github.com/phileasdg\">GitHub</a></p>",
+  "home_intro": {
+    "portrait": "/media/pages/about/portrait-new.png",
+    "portrait_link": "pages/about/",
+    "portrait_label": "More about me →",
+    "text": "Research Fellow at the Wolfram Institute, working on complex systems and computational biology, with a background in human ecology.",
+    "links": [
+      {
+        "label": "Wolfram work",
+        "url": "pages/wolfram-contributions-and-publications/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/phileasdg"
+      }
+    ]
+  },
   "footer_text": "Phileas Dazeley-Gaist"
 }

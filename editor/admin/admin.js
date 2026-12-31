@@ -1,7 +1,7 @@
 import { parseMarkdown } from '/src/parser.js';
 import { renderBlockPage, mediaPath } from '/src/blocks.js';
 import { renderResumeHTML } from '/src/renderers.js';
-import { themeCss } from '/src/theme.js';
+import { themeCss, renderIntro } from '/src/theme.js';
 import { createVisualEditor } from '/admin/visual.js';
 import '/admin/fields.js';
 import '/admin/layout.js';
@@ -211,7 +211,7 @@ const SitePreview = createClass({
     const d = data(this.props.entry);
     return h('div', null,
       h('header', { className: 'header', style: { position: 'static' } }, h('span', { className: 'logo' }, d.title)),
-      raw(`<div class="wrapper"><div class="hero">${d.home_intro_html || ''}</div></div>`),
+      raw(`<div class="wrapper"><div class="hero">${renderIntro(d.home_intro, d.home_intro?.portrait && mediaPath(d.home_intro.portrait))}</div></div>`),
       h('footer', { className: 'footer' }, h('div', { className: 'footer__copyright' }, d.footer_text)));
   },
 });
