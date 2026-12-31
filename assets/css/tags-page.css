@@ -1,7 +1,7 @@
 /* The tags page */
 html body .tg { max-width: 66rem; margin: 0 auto; }
 html body .tg button { all: unset; box-sizing: border-box; cursor: pointer; }
-html body .tg .tg-tabs button, html body .tg button.tg-pill, html body .tg .tg-about-head button { box-shadow: none !important; background: transparent !important; transform: none !important; min-height: 0 !important; }
+html body .tg .tg-tabs button, html body .tg button.tg-pill { box-shadow: none !important; background: transparent !important; transform: none !important; min-height: 0 !important; }
 html body .tg button:focus-visible { outline: 2px solid var(--link-color, #007aa5); outline-offset: 2px; }
 
 html body .tg-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 2.2rem; border-bottom: 1px solid #111; padding-bottom: .5rem; margin-bottom: .6rem; }
@@ -51,7 +51,8 @@ html body .tg-about { border-top: 1px solid #111; margin: 1.2rem 0 3rem; padding
 html body .tg-about-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; }
 html body .tg-about h2 { font: 600 1.6rem/1.2 var(--heading-font); margin: 0; }
 html body .tg-about p { margin: 0; color: #6b7580; font-size: .9rem; }
-html body .tg .tg-about p button { color: var(--link-color, #007aa5); }
+html body .tg-about h2 a { color: #111; text-decoration: none; background: none; box-shadow: none; border: 0; }
+html body .tg-about h2 a:hover { color: var(--link-color, #007aa5); }
 html body .tg-near { margin-top: .7rem; }
 html body .tg-near > span { color: #6b7580; font-size: .85rem; margin-right: .7rem; }
 html body .tg-about ul { list-style: none; margin: .8rem 0 0; padding: 0; columns: 3 16rem; column-gap: 2rem; }

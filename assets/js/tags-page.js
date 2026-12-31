@@ -159,8 +159,8 @@ export function renderTagsPage(mainEl, { items, tags, basePath, focus, view }) {
     if (i < 0) { about.innerHTML = ''; return; }
     const under = d.items.filter((t) => i < 0 || t.t.includes(i)).sort((a, b) => new Date(b.date) - new Date(a.date));
     about.innerHTML = `<div class="tg-about-head">
-        <h2>${esc(d.names[i])}</h2>
-        <p>${under.length} ${under.length === 1 ? 'item' : 'items'} · <a href="${basePath}/tags/${d.slugs[i]}/">Tag page →</a> · <button type="button" data-pick="-1">Close</button></p>
+        <h2><a href="${basePath}/tags/${d.slugs[i]}/">${esc(d.names[i])}</a></h2>
+        <p>${under.length} ${under.length === 1 ? 'item' : 'items'}</p>
       </div>
       ${!d.near[i].length ? '' : `<div class="tg-near"><span>Often alongside</span>${d.near[i].slice(0, 6).map(([j, w]) => pill(d, j, w)).join('')}</div>`}
       <ul>${under.map((t) => `<li><a href="${esc(t.url)}">${esc(t.title)}</a><small>${t.kind}, ${new Date(t.date).getFullYear() || ''}</small></li>`).join('')}</ul>`;
