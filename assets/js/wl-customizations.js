@@ -79,6 +79,24 @@
     }
   });
 
+  // Colours code one run of text at a time, leaving the swatches and chips between runs alone. Colouring a box
+  // of thousands of chips as a whole (Prism's keep-markup) freezes the page for seconds.
+  function colourTextNodes(root) {
+    const grammar = window.Prism?.languages.wolfram;
+    if (!grammar) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: (node) => (node.parentElement?.closest('.wl-color-text, .wl-entity-text, .wl-assoc-text, .wl-assoc-pill, .wl-form')
+        || !node.data.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)
+    });
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    const template = document.createElement('template');
+    texts.forEach((node) => {
+      template.innerHTML = window.Prism.highlight(node.data, grammar, 'wolfram');
+      node.replaceWith(template.content);
+    });
+  }
+
   document.addEventListener('keydown', (e) => {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.wl-assoc-pill')) {
       e.preventDefault();
@@ -117,6 +135,11 @@
       }
       
       if (content.classList.contains('wl-assoc-collapsed')) {
+        if (content.wlLater) { // left out of the page until now: colour it and put it in
+          colourTextNodes(content.wlLater);
+          content.append(content.wlLater);
+          content.wlLater = null;
+        }
         content.classList.remove('wl-assoc-collapsed');
         content.classList.add('wl-assoc-expanded');
         content.style.display = '';

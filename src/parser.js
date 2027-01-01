@@ -141,7 +141,7 @@ function processWolframCode(rawCode) {
 
   // A list of chips on its own line flows like text, with every wrapped line indented to the
   // list's starting column. No line breaks are typed into it, so it fits any screen width.
-  code = code.replace(/^([ \t]*)(\{(?:__WIDGET_(?:ENTITY|ICON)_\d+__(?:, )?){4,}\}.*)$/gm, (match, indent, rest) => {
+  code = code.replace(/^([ \t]*)(\{(?:__WIDGET_(?:ENTITY|ICON|COLOR)_\d+__(?:, )?){4,}\}.*)$/gm, (match, indent, rest) => {
     const open = `__WIDGET_FLOW_${widgets.length}__`;
     widgets.push({ id: open, html: `<span class="wl-flow" style="width:calc(100% - ${indent.replace(/\t/g, '  ').length}ch)">` });
     const close = `__WIDGET_FLOW_${widgets.length}__`;

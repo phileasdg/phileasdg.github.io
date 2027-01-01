@@ -382,6 +382,30 @@ document.addEventListener("DOMContentLoaded", () => {
     block.querySelector('.code-block-copy-btn, .wl-result-copy')?.click();
   });
 
+  // A table copies as rows and columns: a real table for documents, tab-separated text for everything else
+  const copyTable = (box) => {
+    const rows = [...box.querySelector('table').rows].map((r) => [...r.cells].map((c) => c.innerText.replace(/\s+/g, ' ').trim()));
+    const button = box.querySelector('.table-copy-btn');
+    const done = (cls, word) => {
+      box.classList.add(cls);
+      button.textContent = word;
+      setTimeout(() => { box.classList.remove(cls); button.textContent = 'Copy table'; }, 2000);
+    };
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const html = `<table>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+    navigator.clipboard.write([new ClipboardItem({
+      'text/plain': new Blob([rows.map((r) => r.join('\t')).join('\n')], { type: 'text/plain' }),
+      'text/html': new Blob([html], { type: 'text/html' })
+    })]).then(() => done('is-copied', 'Copied'), (err) => { console.error('Failed to copy table: ', err); done('is-failed', 'Couldn’t copy'); });
+  };
+  document.addEventListener('click', (e) => {
+    const box = e.target.closest('.copy-table');
+    // the button itself, or anywhere on the table that is not a link or another control
+    if (!box || String(window.getSelection())) return;
+    if (!e.target.closest('.table-copy-btn') && e.target.closest('a, button, summary')) return;
+    copyTable(box);
+  });
+
   // A picture that came out of a cell copies as a picture. The clipboard only takes PNG, so it is redrawn as one.
   const copyImage = (figure) => {
     const img = figure.querySelector('img');
@@ -420,6 +444,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const selection = window.getSelection();
     if (summary && e.detail > 0 && !e.target.closest('.fold-handle') && !selection.isCollapsed && summary.contains(selection.anchorNode)) e.preventDefault();
   });
+
+  // What sits in a closed chip can run to thousands of elements (a long list of colours). Keeping it out of the
+  // page until the chip is opened leaves the page light; wl-customizations.js puts it back.
+  const deferBigChips = (root) => {
+    root.querySelectorAll('.wl-assoc-content.wl-assoc-collapsed').forEach((content) => {
+      if (!root.contains(content) || content.getElementsByTagName('*').length < 300) return;
+      const later = document.createDocumentFragment();
+      later.append(...content.childNodes);
+      content.wlLater = later;
+    });
+  };
 
   const setupCodeBlocks = (container) => {
     // Inline code: coloured like the code cells on Wolfram pages, and copied with a click
@@ -506,6 +541,19 @@ document.addEventListener("DOMContentLoaded", () => {
       if (isWolfram) makeCell(wrapper);
     });
     addPeeks(container);
+
+    container.querySelectorAll('.content__entry .post__table-wrapper').forEach((wrapper) => {
+      const table = wrapper.querySelector('table');
+      if (wrapper.parentElement.classList.contains('copy-table') || !table || table.rows.length < 2) return;
+      const box = document.createElement('div');
+      box.className = 'copy-table';
+      wrapper.before(box);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'table-copy-btn';
+      button.textContent = 'Copy table';
+      box.append(wrapper, button);
+    });
 
     // pictures in a cell's output, except those where a click already does something (a link, a larger view)
     container.querySelectorAll('.wl-out figure:not(.copy-image)').forEach((figure) => {
@@ -907,6 +955,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <figure class="lightbox__figure">
               <img id="lightbox-img" class="lightbox__img" src="" alt="" />
               <figcaption id="lightbox-caption" class="lightbox__caption"></figcaption>
+              <button id="lightbox-copy" class="lightbox__copy" type="button" aria-label="Copy image"></button>
             </figure>
             <button id="lightbox-next" class="lightbox__nav lightbox__nav--next" aria-label="Next image">&#10095;</button>
           </div>
@@ -935,6 +984,10 @@ document.addEventListener("DOMContentLoaded", () => {
           caption.textContent = active.title || '';
         }
         counter.textContent = `${idx + 1} / ${items.length}`;
+        dialog.querySelector('.lightbox__figure').classList.remove('is-copied', 'is-failed');
+        dialog.classList.toggle('is-animated', /\.gif(\?|$)/i.test(active.src));
+        // fetch the pictures on either side, so moving to them doesn't wait
+        [1, items.length - 1].forEach((step) => { new Image().src = items[(idx + step) % items.length].src; });
         if (items.length <= 1) {
           prevBtn.style.display = 'none';
           nextBtn.style.display = 'none';
@@ -959,6 +1012,8 @@ document.addEventListener("DOMContentLoaded", () => {
       };
 
       closeBtn.addEventListener('click', () => dialog.close());
+      // only the words copy: the picture itself is left free for zooming and panning later
+      dialog.querySelector('#lightbox-copy').addEventListener('click', () => copyImage(dialog.querySelector('.lightbox__figure')));
       
       prevBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1242,9 +1297,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     window.scrollOnSwap.observe(mainEl, { childList: true });
 
-    const posts = await getPostsData();
-    const pages = await getPagesData();
-    const playgrounds = await getPlaygroundsData();
+    // ask for everything at once: one after another, each file waits a round trip for the one before
+    const earlyPost = cleanRoute.startsWith('posts/')
+      ? fetch(`${basePath}/content/${cleanRoute}.html?v=${Date.now()}`)
+      : null;
+    if (earlyPost) earlyPost.catch(() => {}); // reported where it is awaited
+    const [posts, pages, playgrounds] = await Promise.all([getPostsData(), getPagesData(), getPlaygroundsData()]);
 
     if (cleanRoute === '' || cleanRoute === 'index.html' || cleanRoute === 'graph') {
       if (cleanRoute === 'graph') {
@@ -1280,7 +1338,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const postMeta = posts.find(p => p.slug === slug);
       if (postMeta) {
         try {
-          const contentRes = await fetch(`${basePath}/content/posts/${slug}.html?v=${Date.now()}`);
+          const contentRes = await earlyPost;
           if (!contentRes.ok) throw new Error(`Failed to load content for post: ${slug}`);
           const contentHtml = await contentRes.text();
           await updateStyleSheets('post', 'post-template', slug);
@@ -1290,6 +1348,7 @@ document.addEventListener("DOMContentLoaded", () => {
           mainEl.innerHTML = renderPost(postMeta, contentHtml);
           mainEl.setAttribute('data-rendered-route', `posts/${slug}`);
           if (window.Prism) {
+            deferBigChips(mainEl);
             Prism.highlightAllUnder(mainEl);
             setupCodeBlocks(mainEl);
           }
@@ -1720,6 +1779,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
           }
           if (window.Prism) {
+            deferBigChips(mainEl);
             Prism.highlightAllUnder(mainEl);
             setupCodeBlocks(mainEl);
           }

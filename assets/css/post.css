@@ -1054,3 +1054,37 @@ figure.copy-image:hover::after,figure.copy-image:focus-visible::after{opacity:1}
 figure.copy-image.is-copied::after{content:"Copied";color:#007aa5;opacity:1}
 figure.copy-image.is-failed::after{content:"Couldn’t copy";color:#b00020;opacity:1}
 .content__entry :not(pre)>code[role="button"]:hover{color:#007aa5}
+
+/* Tables copy like pictures do: the table's own border turns link blue, and room for the word opens under it */
+.copy-table{position:relative;cursor:pointer;transition:margin-bottom .2s ease}
+.copy-table>.post__table-wrapper{transition:border-color .18s}
+.copy-table:is(:hover,:focus-within,.is-copied)>.post__table-wrapper{border-color:#007aa5!important}
+.copy-table:is(:hover,:focus-within,.is-copied,.is-failed){margin-bottom:1.5rem!important}
+.copy-table>.table-copy-btn.table-copy-btn{position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);width:auto;height:auto;margin:0;padding:0!important;border:0;background:none!important;box-shadow:none!important;font:italic .85rem/1.3 var(--heading-font,Georgia,serif)!important;color:#8b9096!important;white-space:nowrap;opacity:0;transition:opacity .15s;cursor:pointer}
+.copy-table:hover>.table-copy-btn,.copy-table>.table-copy-btn:focus-visible{opacity:1}
+.copy-table.is-copied>.table-copy-btn.table-copy-btn{opacity:1;color:#007aa5!important}
+.copy-table.is-failed>.table-copy-btn.table-copy-btn{opacity:1;color:#b00020!important}
+@media (hover:none){.copy-table>.table-copy-btn{pointer-events:none}}
+@media (prefers-reduced-motion:reduce){.copy-table{transition:none}}
+
+/* Grid pictures: a click opens the larger view, where they can be copied. */
+.gallery__item.gallery__item{align-self:flex-start}
+.gallery__item.gallery__item a{height:auto}
+/* on hover they lift like the tiles on the home page: a little larger, a soft shadow, a faint grey edge.
+   No blue, which here means "copy". (The dark shade is kept only under captions.) */
+.gallery__item:not(:has(figcaption)) a{position:relative;cursor:zoom-in;transition:transform .2s ease,box-shadow .2s ease}
+.gallery__item:not(:has(figcaption)) a::after{background:none;border:1px solid rgba(0,0,0,.14);box-sizing:border-box;inset:0;width:auto;height:auto;pointer-events:none;transition:opacity .2s}
+.gallery__item:not(:has(figcaption)) a:is(:hover,:focus-visible){transform:scale(1.02);box-shadow:rgba(0,0,0,.14) 1px 18px 20px -8px}
+.gallery__item:not(:has(figcaption)) a:focus-visible::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.gallery__item a{transition:none}.gallery__item:not(:has(figcaption)) a:is(:hover,:focus-visible){transform:none}}
+.lightbox__caption:empty{display:none}
+/* the copy style of the posts: a hairline link-blue outline and italic words under the picture.
+   Only the words bring it up, so the picture itself stays free. */
+.lightbox__img{outline:1px solid transparent;outline-offset:5px;transition:outline-color .18s}
+.lightbox__figure:has(.lightbox__copy:is(:hover,:focus-visible)) .lightbox__img,.lightbox__figure.is-copied .lightbox__img{outline-color:#007aa5}
+.lightbox__copy.lightbox__copy{width:auto;height:auto;margin:.45rem 0 0;padding:.35rem .75rem!important;border:0;background:none!important;box-shadow:none!important;font:italic .85rem/1.3 var(--heading-font,Georgia,serif)!important;color:#8b9096!important;cursor:pointer}
+.lightbox__copy::after{content:"Copy image"}
+.lightbox.is-animated .lightbox__copy::after{content:"Copy still image"}
+.lightbox__figure.is-copied>.lightbox__copy::after{content:"Copied"}
+.lightbox__figure.is-failed>.lightbox__copy::after{content:"Couldn’t copy"}
+.lightbox__figure.is-copied>.lightbox__copy.lightbox__copy{color:#3fa9cc!important}

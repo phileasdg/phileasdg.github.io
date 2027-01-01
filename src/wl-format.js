@@ -87,7 +87,9 @@ function breakLong(code, width) {
   const closer = code.substr(best.end, size(best.end));
   const cuts = [start - 1, ...best.commas, best.end];
   const parts = cuts.slice(1).map((end, n) => breakLong(code.slice(cuts[n] + 1, end).trim(), width) + (end === best.end ? '' : code[end]));
-  return `${code.slice(0, start)}\n${parts.join('\n')}${closer}${breakLong(code.slice(best.end + closer.length), width)}`;
+  // colours show as small swatches, so a list of them stays flat and wraps like text
+  const flat = parts.every((p) => /^(RGBColor|Hue|GrayLevel|CMYKColor)\[[^[\]]*\],?$/.test(p));
+  return `${code.slice(0, start)}${flat ? parts.join(' ') : `\n${parts.join('\n')}`}${closer}${breakLong(code.slice(best.end + closer.length), width)}`;
 }
 
 // A whole code block, "(*iconize:Label*)" markers included

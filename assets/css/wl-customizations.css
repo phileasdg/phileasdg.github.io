@@ -598,3 +598,6 @@ main .code-block-wrapper > .code-block-header .code-block-lang::after { content:
 main .code-block-wrapper > .code-block-header .code-block-copy-btn { opacity: 1; margin-left: auto; }
 main .code-block-wrapper > pre { padding-right: 1rem !important; }
 main.post .content__entry .wl-cell:not(.hide-code)>.cell-arrow { top: 39px; } /* level with the first line of code, below the strip */
+
+/* an opened box sits inside one of the highlighter's tokens: keep the code colour, not that token's */
+.code-block-wrapper pre .wl-assoc-content{color:rgb(36,41,46)}
