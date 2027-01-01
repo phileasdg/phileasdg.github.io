@@ -19,14 +19,17 @@ function day(s) {
   return isNaN(at) ? null : { at };
 }
 
+// the same name common.js gives each talk's row on the speaking page
+const talkId = (t) => 'talk-' + `${t.date} ${t.title} ${t.host || ''}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 function sources() {
   const dated = (list, date, title, url) => list.map((x) => ({ ...day(date(x)), title: title(x), url: url(x) }))
     .filter((x) => x.at).sort((a, b) => a.at - b.at);
   const talksPage = 'pages/guest-lectures-and-public-speaking-events/';
   return {
     posts: dated(read('data/posts.json', []), (p) => p.date, (p) => p.name, (p) => `posts/${p.slug}/`),
-    talks: dated(read('data/speaking.json', []), (t) => t.date, (t) => t.title, (t) => t.links?.find((l) => !/nb/.test(l.type))?.url || talksPage),
-    publications: dated(read('data/publications.json', []), (p) => p.publicationDate, (p) => p.title, (p) => p.doiUrl || p.url || 'pages/publications/'),
+    talks: dated(read('data/speaking.json', []), (t) => t.date, (t) => t.title, (t) => `${talksPage}#${talkId(t)}`),
+    publications: dated(read('data/publications.json', []).map((p, i) => ({ ...p, row: p.putCode || i })), (p) => p.publicationDate, (p) => p.title, (p) => `pages/publications/#pub-${p.row}`),
     playgrounds: dated(read('data/playgrounds.json', []), (p) => p.date, (p) => p.title, (p) => p.url),
   };
 }

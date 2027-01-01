@@ -56,6 +56,13 @@
   border-bottom: 1px solid var(--lighter, #F3F3F3);
 }
 
+/* the talk you came for, from the "All links" page */
+.speaking-event-row.is-sought {
+  background: var(--lighter, #F3F3F3);
+  box-shadow: 0 0 0 0.6rem var(--lighter, #F3F3F3);
+  clip-path: inset(0 -0.6rem);
+}
+
 .speaking-event-row:last-child {
   border-bottom: none;
 }

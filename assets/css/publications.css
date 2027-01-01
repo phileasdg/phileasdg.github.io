@@ -163,3 +163,10 @@ body.dark-theme .pub-entry__venue {
 body.dark-theme .pub-meta-sep {
   color: #475569;
 }
+
+/* the publication you came for, from the "All links" page */
+.pub-entry.is-sought {
+  background: var(--lighter, #F3F3F3);
+  box-shadow: 0 0 0 0.6rem var(--lighter, #F3F3F3);
+  clip-path: inset(0 -0.6rem);
+}

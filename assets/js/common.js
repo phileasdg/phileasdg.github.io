@@ -284,6 +284,9 @@ document.addEventListener("DOMContentLoaded", () => {
   let speakingData = null;
   // The end of an event's last day, from text like "October 27–28, 2026", "May 1st, 2027" or "June 2026".
   // Without a day it lasts to the end of the month, and without a month to the end of the year.
+  // the same name src/links-page.js links to from the "All links" page
+  const talkId = (t) => 'talk-' + `${t.date} ${t.title} ${t.host || ''}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
   const eventEnd = (e) => {
     const text = String(e.date || '');
     const year = +((text.match(/\b(19|20)\d\d\b/g) || []).pop() || e.year || 0);
@@ -1707,7 +1710,7 @@ document.addEventListener("DOMContentLoaded", () => {
                   upcoming.forEach(item => {
                     const linksHtml = (item.links || []).map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="speaking-event__link">${l.type}</a>`).join('');
                     html += `
-                      <div class="speaking-event-row">
+                      <div class="speaking-event-row" id="${talkId(item)}">
                         <div class="speaking-event__content">
                           <div class="speaking-event__title">${item.title || ''}</div>
                           <div class="speaking-event__meta">
@@ -1751,7 +1754,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     yearEvents.forEach(item => {
                       const linksHtml = (item.links || []).map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="speaking-event__link">${l.type}</a>`).join('');
                       html += `
-                        <div class="speaking-event-row">
+                        <div class="speaking-event-row" id="${talkId(item)}">
                           <div class="speaking-event__content">
                             <div class="speaking-event__title">${item.title || ''}</div>
                             <div class="speaking-event__meta">
@@ -1929,7 +1932,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (window.location.hash && !window.location.hash.startsWith('#/')) {
       const hashId = window.location.hash.substring(1);
       const hashEl = document.getElementById(hashId);
-      if (hashEl) {
+      if (hashEl && /^(talk|pub)-/.test(hashId)) {
+        // arrive already in place, a third of the way down, once the type has its final size
+        document.fonts.ready.then(() => requestAnimationFrame(() => {
+          const top = hashEl.getBoundingClientRect().top + window.pageYOffset;
+          window.scrollTo({ top: Math.max(0, top - window.innerHeight * 0.3), behavior: 'instant' });
+          hashEl.classList.add('is-sought');
+        }));
+      } else if (hashEl) {
         setTimeout(() => {
           const header = document.getElementById('js-header') || document.querySelector('.header');
           if (header) {
