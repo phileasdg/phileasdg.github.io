@@ -1017,3 +1017,40 @@ pre code, pre code[class*="language-"], .post pre code[class*="language-"], .wl-
 pre code sub, pre code sup { font-size: .72em; line-height: 0; }
 pre code sub .token, pre code sup .token, pre code .wl-arrow .token { color: inherit !important; }
 .wl-unit { color: #8a7560; }
+
+/* Copying: the block is the button. On hover its own hairline turns link blue, and a quiet word says what a click takes */
+.code-block-wrapper,.wl-result{cursor:pointer}
+.wl-result{padding:.2rem 2.6rem}
+.code-block-wrapper::after,.wl-result::after,figure.copy-image::before{content:"";position:absolute;pointer-events:none;border:1px solid #007aa5;border-radius:6px;opacity:0;transition:opacity .18s;z-index:8}
+.code-block-wrapper::after{inset:-1px;border-radius:4px}
+.wl-cell>.code-block-wrapper::after{border-radius:6px}
+.wl-cell.has-output:not(.hide-output)>.code-block-wrapper::after{border-radius:6px 6px 0 0}
+.wl-result::after{inset:-1px}
+/* inside a cell the outline is the cell's own edge, not a second box within it: it reaches out over the output's padding */
+.wl-out>.wl-result::after{inset:-.45rem calc(-.6rem - 1px);border-radius:0}
+.wl-out>.wl-result:first-child::after{top:calc(-.9rem - 1px)}
+.wl-out>.wl-result:last-child::after{bottom:calc(-.9rem - 1px);border-radius:0 0 6px 6px}
+.wl-cell.hide-code>.wl-out>.wl-result:first-child::after{border-top-left-radius:6px;border-top-right-radius:6px}
+figure.copy-image::before{inset:0}
+.code-block-wrapper:hover::after,.wl-result:hover::after,figure.copy-image:hover::before,figure.copy-image:focus-visible::before,
+.code-block-wrapper:has(.copied)::after,.wl-result:has(.copied)::after,figure.copy-image.is-copied::before{opacity:1}
+
+.code-block-wrapper .code-block-copy-btn.code-block-copy-btn,.wl-result>.wl-result-copy.wl-result-copy{opacity:1;width:auto!important;height:auto!important;padding:0!important;line-height:1.2!important;color:#8b9096!important;font:10.5px/1.2 system-ui,-apple-system,sans-serif!important;letter-spacing:.21px!important;text-decoration:none!important}
+main.post .wl-result>.wl-result-copy.wl-result-copy{top:8px;right:14px}
+.wl-result>.wl-result-copy::before{content:"Copy";width:auto;height:auto;margin:0;background:none;-webkit-mask:none;mask:none}
+.wl-result>.wl-result-copy.copied::before{content:"Copied"}
+.wl-result>.wl-result-copy.failed::before{content:"Couldn’t copy"}
+:is(.code-block-wrapper,.wl-result):hover :is(.code-block-copy-btn,.wl-result-copy),:is(.code-block-copy-btn,.wl-result-copy):is(.copied,:focus-visible){color:#007aa5!important}
+
+/* at rest the picture sits exactly where it would without copying (the 6px for the frame is taken back by the margins);
+   room for the word opens under it only while it is wanted */
+.wl-out>figure.copy-image{position:relative;width:fit-content;max-width:calc(100% + 12px);margin:-6px auto!important;padding:6px;cursor:pointer;transition:margin-bottom .2s ease}
+.wl-out>*+figure.copy-image{margin-top:calc(.9rem - 6px)!important}
+.wl-out>figure.copy-image:is(:hover,:focus-visible,.is-copied,.is-failed){margin-bottom:calc(1.5rem - 6px)!important}
+@media (prefers-reduced-motion:reduce){.wl-out>figure.copy-image{transition:none}}
+figure.copy-image::after{content:"Copy image";position:absolute;left:50%;top:100%;transform:translateX(-50%);font:italic .85rem/1.3 var(--heading-font,Georgia,serif);color:#8b9096;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
+figure.copy-image.is-animated::after{content:"Copy still image"}
+figure.copy-image:hover::after,figure.copy-image:focus-visible::after{opacity:1}
+figure.copy-image.is-copied::after{content:"Copied";color:#007aa5;opacity:1}
+figure.copy-image.is-failed::after{content:"Couldn’t copy";color:#b00020;opacity:1}
+.content__entry :not(pre)>code[role="button"]:hover{color:#007aa5}

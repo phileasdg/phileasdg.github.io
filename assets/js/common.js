@@ -375,6 +375,45 @@ document.addEventListener("DOMContentLoaded", () => {
       .then(() => done('copied'), (err) => { console.error('Failed to copy output: ', err); done('failed'); });
   });
 
+  // The whole block is the button: a click on code or on a data result does what its "Copy" does
+  document.addEventListener('click', (e) => {
+    const block = e.target.closest('.code-block-wrapper, .wl-result');
+    if (!block || e.target.closest('a, button') || String(window.getSelection())) return;
+    block.querySelector('.code-block-copy-btn, .wl-result-copy')?.click();
+  });
+
+  // A picture that came out of a cell copies as a picture. The clipboard only takes PNG, so it is redrawn as one.
+  const copyImage = (figure) => {
+    const img = figure.querySelector('img');
+    const url = new URL(img.getAttribute('src'), document.baseURI);
+    const png = new Promise((resolve, reject) => {
+      const copy = new Image();
+      copy.crossOrigin = 'anonymous';
+      copy.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = copy.naturalWidth;
+        canvas.height = copy.naturalHeight;
+        canvas.getContext('2d').drawImage(copy, 0, 0);
+        canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('no image'))), 'image/png');
+      };
+      copy.onerror = reject;
+      // the site's own pictures are written with its full address; read them from wherever the page is
+      copy.src = url.hostname === 'phileasdg.github.io' ? url.pathname : url.href;
+    });
+    const done = (cls) => { figure.classList.add(cls); setTimeout(() => figure.classList.remove(cls), 2000); };
+    navigator.clipboard.write([new ClipboardItem({ 'image/png': png })])
+      .then(() => done('is-copied'), (err) => { console.error('Failed to copy image: ', err); done('is-failed'); });
+  };
+  document.addEventListener('click', (e) => {
+    const figure = e.target.closest('figure.copy-image');
+    if (figure && !String(window.getSelection())) copyImage(figure);
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches('figure.copy-image')) return;
+    e.preventDefault();
+    copyImage(e.target);
+  });
+
   // Clicking a heading opens or closes its section; dragging across it to select the words does not
   document.addEventListener('click', (e) => {
     const summary = e.target.closest('.post__fold > summary');
@@ -437,23 +476,21 @@ document.addEventListener("DOMContentLoaded", () => {
       const isWolfram = lang === 'wl' || lang === 'wolfram' || lang === 'mathematica';
       const header = document.createElement('div');
       header.className = 'code-block-header';
-      const copyIcon = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="9" rx="1.5"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v6A1.5 1.5 0 0 0 4 10.5h.2"/></svg>';
-      const doneIcon = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
       // a strip above the code: the language on the left, copying on the right
       const langLabel = lang !== 'plaintext' && lang !== 'text' ? displayLang : '';
       header.innerHTML = `
         <span class="code-block-lang">${langLabel}</span>
-        <button class="code-block-copy-btn" type="button" title="Copy code" aria-label="Copy code">${copyIcon}</button>
+        <button class="code-block-copy-btn" type="button" aria-label="Copy code">Copy</button>
       `;
 
       const copyBtn = header.querySelector('.code-block-copy-btn');
       copyBtn.addEventListener('click', () => {
         const textToCopy = code.dataset.rawCode || code.innerText;
         navigator.clipboard.writeText(textToCopy).then(() => {
-          copyBtn.innerHTML = doneIcon;
+          copyBtn.textContent = 'Copied';
           copyBtn.classList.add('copied');
           setTimeout(() => {
-            copyBtn.innerHTML = copyIcon;
+            copyBtn.textContent = 'Copy';
             copyBtn.classList.remove('copied');
           }, 2000);
         }).catch(err => {
@@ -469,6 +506,17 @@ document.addEventListener("DOMContentLoaded", () => {
       if (isWolfram) makeCell(wrapper);
     });
     addPeeks(container);
+
+    // pictures in a cell's output, except those where a click already does something (a link, a larger view)
+    container.querySelectorAll('.wl-out figure:not(.copy-image)').forEach((figure) => {
+      const images = figure.querySelectorAll('img');
+      if (images.length !== 1 || figure.querySelector('a') || figure.closest('a')) return;
+      figure.classList.add('copy-image');
+      if (/\.gif(\?|$)/i.test(images[0].getAttribute('src'))) figure.classList.add('is-animated');
+      figure.tabIndex = 0;
+      figure.setAttribute('role', 'button');
+      figure.setAttribute('aria-label', `Copy image: ${images[0].alt || 'output'}`);
+    });
 
     if (window.applyWLCustomizations) {
       window.applyWLCustomizations(container);
