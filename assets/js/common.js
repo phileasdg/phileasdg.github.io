@@ -1838,3 +1838,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Card heights change when web fonts arrive, so let the grid lay itself out again.
 if (document.fonts) document.fonts.addEventListener('loadingdone', () => window.dispatchEvent(new Event('resize')));
+
+// The "All links" page: pointing at a dot names it under its row.
+const nameDot = (event) => {
+  const dot = event.target.closest?.('.k-dot');
+  const note = dot?.closest('.k-row').querySelector('.k-note[data-rest]');
+  if (!note) return;
+  note.textContent = `${dot.dataset.when} · ${dot.dataset.what}`;
+  note.classList.add('on');
+};
+document.addEventListener('mouseover', nameDot);
+document.addEventListener('focusin', nameDot);
+document.addEventListener('mouseout', (event) => {
+  const row = event.target.closest?.('.k-row');
+  if (!row || row.contains(event.relatedTarget)) return;
+  const note = row.querySelector('.k-note[data-rest]');
+  if (note) { note.textContent = note.dataset.rest; note.classList.remove('on'); }
+});

@@ -1074,6 +1074,34 @@ collections:
             label: Extra CSS (optional)
             widget: text
             required: false
+      - name: links_page
+        label: All links page
+        file: data/links-page.json
+        fields:
+          - { name: title, label: Page title, widget: string }
+          - name: sections
+            label: Sections
+            widget: list
+            summary: "{{fields.heading}}"
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - name: rows
+                label: Rows
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { name: label, label: Name, widget: string }
+                  - { name: url, label: Address, widget: string }
+                  - { name: timeline, label: Timeline of, widget: select, options: [none, talks, publications, posts, playgrounds] }
+                  - { name: note, label: Line underneath, widget: string, required: false, hint: "Left empty, a timeline row shows its latest item." }
+          - { name: more_heading, label: Last heading, widget: string }
+          - name: more
+            label: Last links
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { name: label, label: Name, widget: string }
+              - { name: url, label: Address, widget: string }
       - name: site
         label: Name, home intro, footer
         file: data/site.json

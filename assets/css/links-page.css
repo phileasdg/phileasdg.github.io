@@ -1,0 +1,33 @@
+/* The "All links" page (src/links-page.js) */
+.k{max-width:44rem;margin:0 auto;padding:1rem 0 4rem;--name:12rem;--fig:2.4rem;--gap:1rem}
+.k h1{font:400 2.1rem/1.2 var(--heading-font);text-align:center;margin:0;padding-bottom:1.5rem;border-bottom:3px double #c9cfd6}
+.k h2{display:flex;align-items:baseline;font:400 .78rem/1 var(--body-font);text-transform:uppercase;letter-spacing:.2em;color:#8a949e;margin:2.6rem 0 .4rem}
+.k .k-part{flex:0 0 calc(var(--name) + var(--gap))}
+.k-axis{flex:1;position:relative;height:1em;margin-right:calc(var(--fig) + var(--gap));letter-spacing:.04em}
+.k-axis i{position:absolute;top:0;font-style:normal}
+.k ul{list-style:none;margin:0;padding:0}
+.k .k-row{display:grid;grid-template-columns:var(--name) 1fr var(--fig);column-gap:var(--gap);align-items:end;margin:0;padding:.7rem 0 0}
+.k a{text-decoration:none;background:none;box-shadow:none;border:0}
+.k .k-name{font:400 1.3rem/1.1 var(--heading-font);color:#111}
+.k .k-name:hover,.k .k-links a:hover{color:var(--link-color,#007aa5)}
+.k-track{position:relative;border-bottom:1px solid #d9dde2;margin-bottom:.2rem}
+.k .k-dot{position:absolute;width:6px;height:6px;margin:0 0 1px -3px;border-radius:50%;background:#111;min-width:0;padding:0}
+.k .k-dot::after{content:"";position:absolute;inset:-1px -2px}
+.k .k-dot:hover,.k .k-dot:focus-visible{background:var(--link-color,#007aa5);box-shadow:0 0 0 2px var(--link-color,#007aa5);z-index:1}
+.k-dots{border-bottom:1px dotted #c3c9d0;margin-bottom:.3rem}
+.k-fig{text-align:right;color:#6b7580;font:1rem/1.1 var(--heading-font)}
+.k-note{grid-column:1/-1;font:italic .9rem/1.45 var(--heading-font);color:#8a949e;padding-top:.3rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.k-note.on{color:#111}
+.k-links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:.9rem 0 0;font:400 1.15rem/1.3 var(--heading-font)}
+.k .k-links a{color:#111}
+.k-links span{font-size:.7em;color:#9aa3ab}
+@media (max-width:40em){
+  .k h2{display:block}
+  .k-axis{display:block;margin:.9rem 0 0}
+  .k .k-row{grid-template-columns:1fr var(--fig)}
+  .k .k-name{grid-column:1;grid-row:1}
+  .k-fig{grid-column:2;grid-row:1}
+  .k-track{grid-column:1/-1;grid-row:2;margin-top:.5rem}
+  .k-dots{display:none}
+  .k-note{grid-row:3;white-space:normal}
+}

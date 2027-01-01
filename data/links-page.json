@@ -1,0 +1,29 @@
+{
+  "title": "All links",
+  "sections": [
+    {
+      "heading": "Research",
+      "rows": [
+        { "label": "Public speaking", "url": "pages/guest-lectures-and-public-speaking-events/", "timeline": "talks" },
+        { "label": "Publications", "url": "pages/publications/", "timeline": "publications" },
+        { "label": "Wolfram work", "url": "pages/wolfram-contributions-and-publications/", "timeline": "none", "note": "Technical articles and contributions" }
+      ]
+    },
+    {
+      "heading": "Writing and making",
+      "rows": [
+        { "label": "Posts", "url": "./", "timeline": "posts" },
+        { "label": "Playgrounds", "url": "pages/playgrounds/", "timeline": "playgrounds" }
+      ]
+    }
+  ],
+  "more_heading": "About and elsewhere",
+  "more": [
+    { "label": "About", "url": "pages/about/" },
+    { "label": "CV", "url": "pages/resume-cv/" },
+    { "label": "GitHub", "url": "https://github.com/phileasdg" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/phileas/" },
+    { "label": "Instagram", "url": "https://www.instagram.com/phileasdg/" },
+    { "label": "YouTube", "url": "https://www.youtube.com/@phileasdg" }
+  ]
+}

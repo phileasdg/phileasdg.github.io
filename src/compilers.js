@@ -1,4 +1,5 @@
 import { renderWolframPage } from './wolfram-page.js';
+import { renderLinksPage } from './links-page.js';
 import fs from 'fs';
 import path from 'path';
 import { 
@@ -368,6 +369,14 @@ export function compilePages() {
     updatedPages.push({ slug, title: page.title || slug, body_class: 'post-template', main_class: 'post', ...(page.draft && { draft: true }) });
     console.log(`  Compiled block page: ${file} -> ${slug}.html`);
   });
+  // 4. The "All links" page
+  const linksHtml = updatedPages.some(p => p.slug === 'links') ? null : renderLinksPage();
+  if (linksHtml) {
+    const { title = 'All links' } = JSON.parse(fs.readFileSync('./data/links-page.json', 'utf8'));
+    fs.writeFileSync(path.join(PAGES_OUTPUT_HTML_DIR, 'links.html'), linksHtml, 'utf8');
+    updatedPages.push({ slug: 'links', title, body_class: 'post-template', main_class: 'post' });
+    console.log('  Compiled links page -> links.html');
+  }
   existingPages
     .filter(p => !updatedPages.some(u => u.slug === p.slug))
     .forEach(p => removeOutput('pages', PAGES_OUTPUT_HTML_DIR, p.slug));

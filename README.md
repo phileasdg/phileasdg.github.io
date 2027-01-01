@@ -2,7 +2,7 @@
 
 Welcome to the development repository for the Phileas Dazeley-Gaist personal blog website. This codebase generates a highly responsive, custom static website designed with a **dual-mode architecture**: it functions as a Single Page Application (SPA) for dynamic client-side navigation while serving full, pre-rendered static HTML pages for direct URLs, search engines, and social media preview bots.
 
-This documentation serves as a comprehensive reference guide for human developers and AI coding assistants (like Antigravity) to understand the site structure, compilation mechanics, Wolfram Language parser engine, validation suite, and standard developer workflows.
+This documentation serves as a comprehensive reference guide for human developers and AI coding assistants to understand the site structure, compilation mechanics, Wolfram Language parser engine, validation suite, and standard developer workflows.
 
 > [!IMPORTANT]
 > **Documentation Maintenance:** This documentation is a living document. Any significant changes to the directory layout, build system config/scripts, styling conventions, or routing mechanisms must be immediately updated in this `README.md` to ensure a consistent, accurate source of truth.
