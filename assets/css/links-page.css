@@ -7,7 +7,7 @@
 .k-axis i{position:absolute;top:0;font-style:normal}
 .k ul{list-style:none;margin:0;padding:0}
 .k .k-row{display:grid;grid-template-columns:var(--name) 1fr var(--fig);column-gap:var(--gap);align-items:end;margin:0;padding:.7rem 0 0}
-.k a{text-decoration:none;background:none;box-shadow:none;border:0}
+.k a{text-decoration:none;background:none;box-shadow:none;border:0;transition:color .12s,background-color .12s,box-shadow .12s}
 .k .k-name{font:400 1.3rem/1.1 var(--heading-font);color:#111}
 .k .k-name:hover,.k .k-links a:hover{color:var(--link-color,#007aa5)}
 .k-track{position:relative;border-bottom:1px solid #d9dde2;margin-bottom:.2rem}

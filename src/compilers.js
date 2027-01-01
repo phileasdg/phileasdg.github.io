@@ -449,6 +449,9 @@ export function compilePages() {
       if (p.slug === 'guest-lectures-and-public-speaking-events') {
         extraCss.push('<link href="assets/css/speaking.css" rel="stylesheet"/>');
       }
+      if (p.slug === 'links') {
+        extraCss.push('<link href="assets/css/links-page.css" rel="stylesheet"/>');
+      }
       if (p.body_class === 'post-template' || (p.main_class && p.main_class.includes('post'))) {
         extraCss.push('<link href="assets/css/post.css" rel="stylesheet"/>');
       }

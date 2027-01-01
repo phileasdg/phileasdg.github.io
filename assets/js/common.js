@@ -697,6 +697,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
+    // Addresses written from the top of the site (a page opened directly reads them that way, through <base>)
+    // must not be read as relative to the page they are on
+    const isSiteRootPath = (href) => href === './' || /^(posts|pages|tags|authors|media|assets|data)\//.test(href);
+
     const links = tempDiv.querySelectorAll('a');
     links.forEach(a => {
       let href = a.getAttribute('href');
@@ -711,13 +715,13 @@ document.addEventListener("DOMContentLoaded", () => {
         if (isInternalBlogUrl) {
           href = href.replace(/^https?:\/\/phileasdg\.github\.io\//, '');
           if (!href.startsWith('http') && !href.startsWith('/') && !href.startsWith('#') && !href.startsWith('mailto:') && !href.startsWith('tel:')) {
-            if (!href.startsWith('media/') && !href.startsWith('assets/') && !href.startsWith('data/')) {
+            if (!isSiteRootPath(href)) {
               href = resolveRelativePath(href, originalPathContext);
             }
           }
           a.setAttribute('href', getAbsoluteUrl(href));
         } else if (!href.startsWith('http') && !href.startsWith('/') && !href.startsWith('#') && !href.startsWith('mailto:') && !href.startsWith('tel:') && !href.startsWith('javascript:')) {
-          if (!href.startsWith('media/') && !href.startsWith('assets/') && !href.startsWith('data/')) {
+          if (!isSiteRootPath(href)) {
             href = resolveRelativePath(href, originalPathContext);
           }
           a.setAttribute('href', getAbsoluteUrl(href));
@@ -1086,6 +1090,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (loadSpeaking) {
       loads.push(loadCssFile(`${basePath}/assets/css/speaking.css`));
+    }
+
+    if (slug === 'links') {
+      loads.push(loadCssFile(`${basePath}/assets/css/links-page.css`));
     }
 
     if (loadTags) {

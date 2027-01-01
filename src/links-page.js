@@ -67,5 +67,5 @@ export function renderLinksPage() {
   }).join('');
   const more = (page.more || []).map((l) => link(l.url, esc(l.label) + (out(l.url) ? ' <span>↗</span>' : ''))).join('');
 
-  return `<link rel="stylesheet" href="assets/css/links-page.css"><div class="wrapper"><div class="k"><h1>${esc(page.title || 'All links')}</h1>${sections}${more ? `<section><h2><span class="k-part">${esc(page.more_heading)}</span></h2><p class="k-links">${more}</p></section>` : ''}</div></div>`;
+  return `<div class="wrapper"><div class="k"><h1>${esc(page.title || 'All links')}</h1>${sections}${more ? `<section><h2><span class="k-part">${esc(page.more_heading)}</span></h2><p class="k-links">${more}</p></section>` : ''}</div></div>`;
 }
