@@ -19,16 +19,18 @@
 
 /* One design for every tag and label: a thin pill (post header, cards, post footer, tag pages, playgrounds, art, CV). */
 @media screen {
-  html body :is(.content__maintag, .c-card__tags a, .content__tag li>a, .c-tag-pill, .c-tag-directory-pill, .art-card__tag, .resume__skill-tag) {
+  html body :is(.c-card__tags a, .content__tag li>a, .c-tag-pill, .c-tag-directory-pill, .art-card__tag, .resume__skill-tag) {
     display:inline-flex !important; align-items:center; gap:.35rem; width:fit-content;
     background:transparent !important; border:1px solid #dde1e6 !important; border-radius:999px !important; box-shadow:none !important; transform:none !important;
     color:#4a5866 !important; font-family:var(--body-font) !important; font-size:.74rem !important; font-weight:400 !important; font-variation-settings:"wght" 400 !important;
     line-height:1.5 !important; letter-spacing:0; text-transform:none !important; text-decoration:none !important; padding:.12rem .7rem !important;
   }
-  html body :is(a.content__maintag, .c-card__tags a, .content__tag li>a, a.c-tag-pill, .c-tag-directory-pill, a.resume__skill-tag):hover {
+  html body :is(.c-card__tags a, .content__tag li>a, a.c-tag-pill, .c-tag-directory-pill, a.resume__skill-tag):hover {
     color:var(--link-color, #007aa5) !important; border-color:currentColor !important;
   }
-  html body .content__maintag { display:flex !important; margin-bottom:.6rem; }
+  /* The main tag above a post title: a small-capitals link, so it reads as somewhere to go */
+  html body a.content__maintag { display:table; margin:0 auto .9rem; font:400 .78rem/1.5 var(--body-font); font-variation-settings:"wght" 400; text-transform:uppercase; letter-spacing:.2em; color:var(--link-color, #007aa5); text-decoration:none; background:none; box-shadow:none; border:0; border-bottom:1px solid transparent; transition:border-color .12s; }
+  html body a.content__maintag:hover, html body a.content__maintag:focus-visible { border-bottom-color:currentColor; }
   html body .content__tag { display:flex; flex-wrap:wrap; gap:.4rem; padding:0; }
   html body .content__tag li { margin:0 !important; padding:0 !important; }
   html body :is(.c-tag-pill__count, .c-tag-directory-pill__count) { background:none !important; padding:0 !important; color:#9aa3ab !important; font-size:.85em !important; font-weight:400 !important; }
@@ -38,16 +40,19 @@
   html body .resume__skill-tag { margin:.2rem; }
 }
 @media screen {
-  /* "View in Network": the same pill, in the link colour so it reads as an action */
-  html body .c-tag-network-link {
-    display:inline-flex !important; align-items:center; gap:.35rem; background:transparent !important; border:1px solid var(--link-color, #007aa5) !important; border-radius:999px !important; box-shadow:none !important; transform:none !important;
-    color:var(--link-color, #007aa5) !important; font-family:var(--body-font) !important; font-size:.74rem !important; font-weight:400 !important; font-variation-settings:"wght" 400 !important; line-height:1.5 !important; padding:.12rem .7rem !important; text-decoration:none !important;
-  }
-  html body .c-tag-network-link:hover { background:rgba(0,122,165,.08) !important; }
-  html body .c-tag-network-link svg { width:.9em; height:.9em; }
+  /* Tag page heading, in the same voice as the All links page */
+  html body .t-head { max-width:44rem; margin:0 auto 2.6rem; padding-top:1rem; text-align:center; }
+  html body .t-head h1 { font:400 2.1rem/1.2 var(--heading-font); margin:0; }
+  html body .t-head .t-count { font:italic .95rem/1.5 var(--heading-font); color:#8a949e; margin:.4rem 0 0; padding-bottom:1.3rem; border-bottom:3px double #c9cfd6; }
+  html body .t-head h2 { font:400 .78rem/1 var(--body-font); text-transform:uppercase; letter-spacing:.2em; color:#8a949e; margin:1.8rem 0 .9rem; }
+  html body .t-head .t-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem 1.5rem; margin:0; font:400 1.15rem/1.3 var(--heading-font); }
+  html body .t-head a { text-decoration:none; background:none; box-shadow:none; border:0; transition:color .12s; }
+  html body .t-head .t-links a { color:#111; }
+  html body .t-head .t-links span { font-size:.7em; color:#9aa3ab; }
+  html body .t-head a:hover { color:var(--link-color, #007aa5); }
+  html body .t-head .t-network { font:italic .95rem/1.5 var(--heading-font); margin:1.3rem 0 0; }
+  html body .t-head .t-network a { color:var(--link-color, #007aa5); }
 }
-@media screen { html body .c-tag-header-meta { align-items:center; } }
-@media screen { html body .c-tag-header-meta .c-tag-actions { display:flex; justify-content:center; align-self:stretch; width:100%; margin:0; } }
 @media screen {
   /* Card footer: date, then the post's tags on one line, fading out to the right */
   html body .c-card__meta { display:flex; align-items:center; gap:.7rem; min-width:0; }

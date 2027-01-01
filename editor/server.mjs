@@ -68,7 +68,7 @@ function json(res, status, body) {
   res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
   res.end(JSON.stringify(body));
 }
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
   try {
     if (!['127.0.0.1:8102', 'localhost:8102'].includes(req.headers.host)) { res.writeHead(403); return res.end(); }
     const url = decodeURIComponent(new URL(req.url, SITE_URL).pathname);
@@ -91,6 +91,13 @@ const server = http.createServer((req, res) => {
     // A local scratch page for trying designs. It sits outside the site folder, so it is never published.
     if (url === '/scratch') { res.writeHead(301, { Location: '/scratch/' }); return res.end(); }
     if (rel.startsWith('/scratch/')) { base = path.resolve(SITE, '..', 'design-tries'); rel = rel.slice('/scratch'.length); }
+    // A local dashboard, also outside the site folder. It re-reads the site each time it is opened.
+    if (url === '/dashboard') { res.writeHead(301, { Location: '/dashboard/' }); return res.end(); }
+    if (rel.startsWith('/dashboard/')) {
+      base = path.resolve(SITE, '..', 'dashboard'); rel = rel.slice('/dashboard'.length);
+      const make = path.join(base, 'build.mjs');
+      if (rel === '/' && fs.existsSync(make)) await new Promise((done) => execFile(process.execPath, [make], { env: { ...process.env, ADDRESS: `http://${req.headers.host}` } }, done));
+    }
     let file = path.join(base, rel);
     const hidden = rel.split('/').some((p) => p.startsWith('.')) || (base === SITE && /^\/(node_modules|editor)(\/|$)/.test(rel));
     if (!hidden && (file === base || file.startsWith(base + path.sep)) && fs.existsSync(file)) {

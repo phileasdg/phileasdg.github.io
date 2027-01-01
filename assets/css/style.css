@@ -859,48 +859,6 @@ a.resume__skill-tag:hover {
    Tag Network Graph & Tag Navigation Styles
    ========================================================================== */
 
-.c-tag-actions {
-  display: inline-flex;
-  align-items: center;
-  margin: 0;
-}
-
-.c-tag-header-meta {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin: 0.75rem 0 1.25rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--gray-4);
-}
-
-.c-tag-connected {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-}
-
-.c-tag-connected__title {
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--gray-2);
-  white-space: nowrap;
-}
-
-.c-tag-connected__pills {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.35rem;
-  flex-wrap: wrap;
-}
-
 .c-tag-pill {
   display: inline-flex;
   align-items: center;
@@ -936,48 +894,6 @@ a.resume__skill-tag:hover {
 .c-tag-pill:hover .c-tag-pill__count {
   background: rgba(255, 255, 255, 0.25);
   color: #ffffff;
-}
-
-.c-tag-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-}
-
-.c-tag-network-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  background: var(--color, #007AA5);
-  color: #ffffff !important;
-  border: 1px solid var(--color, #007AA5);
-  padding: 0.32rem 0.8rem;
-  border-radius: 9999px;
-  line-height: 1.4;
-  text-decoration: none;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 6px rgba(0, 122, 165, 0.25);
-}
-
-.c-tag-network-link:hover {
-  background: #006080;
-  border-color: #006080;
-  color: #ffffff !important;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(0, 122, 165, 0.35);
-}
-
-.c-tag-network-link svg {
-  display: block;
-  width: 14px;
-  height: 14px;
-  stroke: currentColor;
-  fill: none;
-  flex-shrink: 0;
 }
 
 /* Dedicated Tags Page */
@@ -1213,13 +1129,6 @@ a.resume__skill-tag:hover {
 }
 
 @media all and (max-width: 48em) {
-  .c-tag-header-meta {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .c-tag-actions {
-    width: 100%;
-  }
   .c-tag-network-stage {
     height: 520px;
   }

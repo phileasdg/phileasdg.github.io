@@ -72,6 +72,9 @@ export function compilePosts() {
         postShell = postShell.replace(/<\/head>/, `<meta property="og:image" content="${imgUrl}"/><meta name="twitter:image" content="${imgUrl}"/></head>`);
       }
 
+      // the post styles are linked up front, so they are there when the post appears
+      postShell = postShell.replace(/<\/head>/, '<link href="assets/css/post.css" rel="stylesheet"/></head>');
+
       // Add base path script for nested routes so asset paths resolve correctly
       postShell = postShell.replace(/<head>/, `<head><script>window._PRE_RENDERED = true;</script>`);
       

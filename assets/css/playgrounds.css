@@ -108,52 +108,8 @@
     padding: 0;
 }
 
-.playgrounds-nav__link.c-tag-pill,
-.playgrounds-nav__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.82rem;
-    font-weight: 500;
-    padding: 0.25rem 0.65rem;
-    border-radius: 9999px;
-    background: rgba(0, 0, 0, 0.04);
-    color: var(--headings-color, #1a1a1a);
-    border: 1px solid var(--gray-4, #e2e8f0);
-    text-decoration: none;
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.playgrounds-nav__link.c-tag-pill:hover,
-.playgrounds-nav__link:hover {
-    background: var(--color, #007AA5);
-    color: #ffffff !important;
-    border-color: var(--color, #007AA5);
-    transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(0, 122, 165, 0.25);
-}
-
-.playgrounds-nav__link:active {
-    transform: translateY(0);
-}
-
-.playgrounds-nav__count.c-tag-pill__count,
-.playgrounds-nav__count {
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 0.05rem 0.4rem;
-    border-radius: 9999px;
-    background: rgba(0, 0, 0, 0.07);
-    color: inherit;
-    transition: all 0.2s ease;
-}
-
-.playgrounds-nav__link:hover .playgrounds-nav__count,
-.playgrounds-nav__link.c-tag-pill:hover .c-tag-pill__count {
-    background: rgba(255, 255, 255, 0.25);
-    color: #ffffff;
-}
+/* The pills themselves use the site-wide tag style in blocks.css. */
+.playgrounds-nav__link { cursor: pointer; }
 
 /* --- SECTION HEADERS & GROUPINGS --- */
 .playgrounds-section {

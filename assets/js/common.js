@@ -1844,36 +1844,21 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.className = 'tag-template';
         mainEl.className = 'page page--tag';
 
-        const connectedPillsHtml = connectedTags.length > 0
-          ? `
-            <div class="c-tag-connected">
-              <span class="c-tag-connected__title">Connected tags:</span>
-              <div class="c-tag-connected__pills">
-                ${connectedTags.slice(0, 6).map(t => `
-                  <a href="${basePath}/tags/${t.slug}/" class="c-tag-pill" title="${t.name}: ${t.weight} shared item${t.weight === 1 ? '' : 's'}">
-                    <span class="c-tag-pill__name">${t.name}</span>
-                    <span class="c-tag-pill__count">${t.weight}</span>
-                  </a>
-                `).join('')}
-              </div>
-            </div>
-          `
+        const countOf = (n, word) => n ? `${n} ${word}${n === 1 ? '' : 's'}` : '';
+        const countLine = [countOf(filteredPosts.length, 'post'), countOf(filteredPlaygrounds.length, 'playground')].filter(Boolean).join(' · ');
+        const connectedHtml = connectedTags.length
+          ? `<h2>Connected tags</h2>
+              <p class="t-links">${connectedTags.slice(0, 6).map(t => `<a href="${basePath}/tags/${t.slug}/" title="${t.weight} shared item${t.weight === 1 ? '' : 's'}">${t.name} <span>${t.weight}</span></a>`).join('')}</p>`
           : '';
 
         mainEl.innerHTML = `
           <div class="wrapper">
-            <div class="hero">
-              <h1>${tagName} <sup>(${combinedItems.length})</sup></h1>
-              <div class="c-tag-header-meta">
-                ${connectedPillsHtml}
-                <div class="c-tag-actions">
-                  <a href="${basePath}/tags/graph/?focus=${slug}" class="c-tag-network-link" title="View ${tagName} in Network">
-                    <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="8.5" y1="7.5" x2="15.5" y2="16.5"></line><line x1="8.5" y1="16.5" x2="15.5" y2="7.5"></line><line x1="6" y1="9" x2="6" y2="15"></line><line x1="18" y1="9" x2="18" y2="15"></line></svg>
-                    <span>View in Network &rarr;</span>
-                  </a>
-                </div>
-              </div>
-            </div>
+            <header class="t-head">
+              <h1>${tagName}</h1>
+              <p class="t-count">${countLine}</p>
+              ${connectedHtml}
+              <p class="t-network"><a href="${basePath}/tags/graph/?focus=${slug}">See ${tagName} in the tag network &rarr;</a></p>
+            </header>
             <div class="l-masonry l-masonry--3">
               <div class="gutter-sizer"></div>
             </div>
@@ -1937,7 +1922,6 @@ document.addEventListener("DOMContentLoaded", () => {
         document.fonts.ready.then(() => requestAnimationFrame(() => {
           const top = hashEl.getBoundingClientRect().top + window.pageYOffset;
           window.scrollTo({ top: Math.max(0, top - window.innerHeight * 0.3), behavior: 'instant' });
-          hashEl.classList.add('is-sought');
         }));
       } else if (hashEl) {
         setTimeout(() => {
